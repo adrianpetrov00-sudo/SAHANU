@@ -67,7 +67,7 @@ def write(path, title, text, body, kind="WebPage", main=True, extra=None, head="
 """
     f = DOCS / path
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(full, "utf-8")
+    f.write_text(full, "utf-8", newline="\n")
     if path != "404.html":
         pages.append((clean, title, text))
 
@@ -269,7 +269,7 @@ def build():
     steps = "".join(f'<li><button type="button" aria-pressed="{"true" if i == 0 else "false"}" data-n="{esc(s["number"])}" data-a="{s["degrees"]}"><b>{esc(s["title"])}</b><code>{esc(s["address"])}</code><span>{esc(s["text"])}</span></button></li>' for i, s in enumerate(trip))
     flowers = [{"x": x, "t": round(R("orbit", x)["turns_flown"], 3), "p": [[round(u, 3), round(v, 3)] for u, v in (lambda p: p[::max(1, len(p) // 2600)])(R("orbit_path", x, turns=t)["points"])]}
                for x, t in ((0, 1), (0.1, 21), (0.33, 15), (0.5625, 10), (1.4, 24), (2.7, 14), (4.5, 26), (7.1, 28), (19.87, 34), (42, 40), (70, 40), (100, 40))]
-    (DOCS / "flowers.js").write_text("// Calculated by the SAHANU engine " + __version__ + ". SPDX-License-Identifier: AGPL-3.0-only\nconst FLOWERS=" + json.dumps(flowers, separators=(",", ":")) + ";\n", "utf-8")
+    (DOCS / "flowers.js").write_text("// Calculated by the SAHANU engine " + __version__ + ". SPDX-License-Identifier: AGPL-3.0-only\nconst FLOWERS=" + json.dumps(flowers, separators=(",", ":")) + ";\n", "utf-8", newline="\n")
     li = lambda: "".join(f'<li><a href="@/experiments/{e["slug"]}.html"><strong>{esc(e["q"])}</strong><span>{esc(e["a"])}</span></a></li>' for e in ex)
     write("index.html", "SAHANU: infinity is only the inside of a number", "A virtual mathematical world you can explore in your browser or with your AI. Numbers, dimensions, universes and multiverses follow one rule, and every result is calculated.", f"""
 <div class="sky"><picture><source media="(max-width: 52rem)" srcset="img/sky-tall.webp"><source media="(max-width: 87rem)" srcset="img/sky-wide-small.webp"><img src="img/sky-wide.webp" alt="An astronaut stands on dark water in front of a huge glowing 8 that lies on its side" width="2560" height="1440" fetchpriority="high"></picture>
@@ -379,11 +379,11 @@ python ladder.py --test</code></pre><p>The files in the root need nothing but Py
 <p class="basis" style="margin-top:3rem">Your input stays in this browser. The page loads Python (Pyodide) from cdn.jsdelivr.net.</p><script src="app.js"></script>"""
     write("app/index.html", "SAHANU Lab: calculate in any dimension", "Run the SAHANU engine in your browser: jump between dimensions, grow orbits between 3D and 4D, draw fractional dimensions, or write your own Python.", app, "WebApplication")
     f = DOCS / "app/index.html"                      # this folder is also the Hugging Face Space, so its links must stand alone
-    f.write_text(f.read_text("utf-8").replace("../app/assets/", "assets/").replace('href="../', f'href="{SITE}'), "utf-8")
+    f.write_text(f.read_text("utf-8").replace("../app/assets/", "assets/").replace('href="../', f'href="{SITE}'), "utf-8", newline="\n")
 
-    (DOCS / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{DATE}</lastmod></url>\n" for u, *_ in pages) + "</urlset>\n", "utf-8")
-    (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", "utf-8")
-    (DOCS / ".nojekyll").write_text("", "utf-8")
+    (DOCS / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{DATE}</lastmod></url>\n" for u, *_ in pages) + "</urlset>\n", "utf-8", newline="\n")
+    (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", "utf-8", newline="\n")
+    (DOCS / ".nojekyll").write_text("", "utf-8", newline="\n")
     (DOCS / "llms-full.txt").write_bytes((ROOT / "SAHANU-START.txt").read_bytes())
     (DOCS / "llms.txt").write_text(f"""# SAHANU
 
@@ -413,7 +413,7 @@ SAHANU is a model. It makes no claim about physical dimensions or universes. Pre
 
 - [Definitions, known mathematics and limits]({SITE}science.html)
 - [Technical paper]({SITE}paper/SAHANU-whitepaper.pdf)
-""", "utf-8")
+""", "utf-8", newline="\n")
     print(f"Website: {len(pages)} pages")
 
 

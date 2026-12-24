@@ -44,7 +44,7 @@ def set_version(new):
         f = ROOT / name
         text, n = re.subn(pattern, lambda m: m[1] + new + m[3], f.read_text("utf-8"))
         assert n, f"No version found in {name}"
-        f.write_text(text, "utf-8")
+        f.write_text(text, "utf-8", newline="\n")
 
 
 def copy(names, target):
@@ -62,7 +62,7 @@ def skill(target):
     copy(ENGINE, target / "scripts/sahanu/engine")
     (target / "scripts/run.py").write_text(
         "# SPDX-License-Identifier: AGPL-3.0-only\n# SAHANU was created by Petrov Adrian-Marian.\n"
-        "import sys\nsys.dont_write_bytecode = True\nfrom sahanu.cli import main\nraise SystemExit(main())\n", "utf-8")
+        "import sys\nsys.dont_write_bytecode = True\nfrom sahanu.cli import main\nraise SystemExit(main())\n", "utf-8", newline="\n")
 
 
 def pack(folder, archive, prefix="", names=None):
@@ -109,7 +109,7 @@ def build():
     shutil.copytree(ROOT / "packaging/clawhub", DIST / "clawhub")
     copy([IMPORT, "SAHANU-START.txt", "SAHANU-AI.zip"], DIST / "ai-import")
     sums = sorted(p for p in DIST.rglob("*") if p.is_file())
-    (DIST / "SHA256SUMS.txt").write_text("".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(DIST).as_posix()}\n" for p in sums), "utf-8")
+    (DIST / "SHA256SUMS.txt").write_text("".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(DIST).as_posix()}\n" for p in sums), "utf-8", newline="\n")
     print(f"SAHANU {v}: {len(sums)} files in dist/")
 
 
