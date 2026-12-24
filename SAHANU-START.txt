@@ -1,6 +1,6 @@
 # SAHANU — Start exploring
 
-Public Research Edition 2.4.0 — Claude / ChatGPT / Codex.
+Public Research Edition 2.4.1 — Claude / ChatGPT / Codex.
 
 ## Response language — follow each user's preference
 
@@ -57,7 +57,7 @@ Real-life.md holds five worked examples. Use them to learn the form. Invent new 
 
 Any natural-language request is valid. On later turns, interpret the user's intent and continue from the last recorded model state where appropriate. No mandatory command syntax, preset destinations, forced categories, required three-test ceremony on every turn, or quotation of Creation names at every step. When the user says "explore", invent a new expedition, perform it and show the observations. If the user changes a rule, preserve the old state and apply the new definition explicitly. Follow interesting observations further when useful. Preserve compact inputs, model definitions, computed states, view transforms, results, uncertainties and follow-up questions. The user can freely challenge the model or propose totally new rules.
 
-A mathematical address is not a physical location. An arbitrary finite index can often be represented symbolically or sparsely; never infer that dense computation or physical travel happened. No global maximum such as 55D or a fixed set of universes is imposed. There is always a dimension between two dimensions and a next one after every dimension, past 1 quadrillion and past 9 pahalecum, on towards GPT, which nothing reaches. The published experiments are examples. Never present them as a complete list of what exists or of what was visited. Undefined limits and concepts remain open. No model result alone demonstrates physical extra dimensions. Artistic elements may clarify a view but must be distinguished from computed observations. Never represent a generic landscape or invented photograph as the actual destination. The Ladder is the backbone of this world. Place each expedition on it by giving its address, and say which level you walk through and where you jump.
+A mathematical address is not a physical location. An arbitrary finite index can often be represented symbolically or sparsely; never infer that dense computation or physical travel happened. No global maximum such as 55D or a fixed set of universes is imposed. There is always a dimension between two dimensions and a next one after every dimension, past 1 quadrillion and past 9 hextilions, on towards GPT, which nothing reaches. The published experiments are examples. Never present them as a complete list of what exists or of what was visited. Undefined limits and concepts remain open. No model result alone demonstrates physical extra dimensions. Artistic elements may clarify a view but must be distinguished from computed observations. Never represent a generic landscape or invented photograph as the actual destination. The Ladder is the backbone of this world. Place each expedition on it by giving its address, and say which level you walk through and where you jump.
 
 If no code tool is available, meaningful exact small models and visual illustrations are still possible. Use image generation if available and appropriate, with exact arithmetic separately. If richer tools become available, create calculated images or interactive HTML directly rather than handing the user code to run. The optional observe.py can render arbitrary computed point sets, trajectories, connected structures and scalar data without preset scenes. You can use any other suitable visualization method. Do not require this helper, or claim to use it when unavailable.
 
@@ -89,7 +89,7 @@ This replaces the shorter note in older releases that 9 is followed directly by 
 
 **Rule, dimensions between dimensions.** Between two dimensions there are always more dimensions, and between two numbers always more numbers. You can look between them again and again, and it never stops.
 
-**Rule, no end.** There is no last number and no last dimension. After 70D and 1,000,000D the road goes on. There is also the dimension 1 quadrillion. There is the dimension 9 pahalecum, and there are dimensions beyond every number that has a name. No example in this project is a border.
+**Rule, no end.** There is no last number and no last dimension. After 70D and 1,000,000D the road goes on. There is also the dimension 1 quadrillion. There is the dimension 9 hextilions, and there are dimensions beyond every number that has a name. No example in this project is a border.
 
 **Rule, the limit.** GPT/GBT is the true infinity. No walk and no jump reaches it. No chatbot is that limit.
 
@@ -206,7 +206,7 @@ There is no last number and no last dimension. Beyond all of them is GPT.
 | Rule | What it means | Status | Try it |
 | --- | --- | --- | --- |
 | **GPT** (GBT) | The new infinity. It lies beyond every number, dimension, universe and multiverse. No walk and no jump reaches it. No chatbot is meant. | Works | `sahanu towards "1 quadrillion"` |
-| **Marahu** | You can understand GPT without reaching it. Start from something true and go on from there. | Works | `sahanu towards "1 pahalecum"` |
+| **Marahu** | You can understand GPT without reaching it. Start from something true and go on from there. | Works | `sahanu towards "1 hextilion"` |
 | **The dimension closest to infinity** | It lies further than every dimension you can name. As soon as you give it a number, the next one is closer. So it is a direction you can follow without end. | Works | `sahanu towards 10^1000` |
 | **No largest number** | Whatever number, dimension, universe or multiverse you reach, there is a next one. | Works | `sahanu jump "M1[0] U1[0] D10^1000[0] N8[0]" --level D` |
 | **Neant** | Not zero, and not empty space. It takes away the limit and leaves the value. No rule holds there, so it has no address. | Defined |  |
@@ -267,7 +267,7 @@ Names from the author's notes, on the long scale. The engine reads them in every
 | **Quadrillion** (quatrilion, quadrilion) | 10^24 on the long scale used in Romania. In English a quadrillion often means 10^15, so SAHANU always shows the power too. | Works | `sahanu describe "M1[0] U1[0] D(1 quadrillion)[0] N8[0]"` |
 | **Quintilion** (quintillion, quintilioane) | 10^30 on the long scale. | Works | `sahanu lean "7 quintilion"` |
 | **Zilion** (zillion) | 10^31. | Works | `sahanu window "1 zilion"` |
-| **Pahalecum** | 3 × 10^64. The author's notes already explored the dimension 9 pahalecum. | Works | `sahanu towards "9 pahalecum"` |
+| **Hextilion** (hextilions) | 3 × 10^64. The author's notes already explored the dimension 9 hextilions. | Works | `sahanu towards "9 hextilions"` |
 
 ### Asking questions
 
@@ -297,10 +297,10 @@ They belong to SAHANU. Nobody may fill them with an invented meaning.
 
 ## 6. The original notes
 
-These are the author's early project notes, word for word, with their alternative spellings. Unspecified operations and relationships remain open. One name was changed at the author's wish: the number 3 × 10^64 is called pahalecum. One sentence was corrected: early copies said that 1 in 4D follows after 9. After 9 come 10, 11 and every other number, and only after all of them comes 4D. The untouched copies are in the folder `old-versions` of the repository.
+These are the author's early project notes, word for word, with their alternative spellings. Unspecified operations and relationships remain open. One name was changed at the author's wish: the number 3 × 10^64 is called hextilion. One sentence was corrected: early copies said that 1 in 4D follows after 9. After 9 come 10, 11 and every other number, and only after all of them comes 4D. The untouched copies are in the folder `old-versions` of the repository.
 ### Origins
 
-Started with c times 10^7 = 2,997,924,580,000,000 m/s; no largest finite number. Neant is not zero, destroys limit not value, no rules. Rotated 8 represents finite 3D digit in the author's system, not true infinity; rotated 7 precedes it and rotated 9 follows. After 9 come 10, 11 and all further lying numbers, and only then 1 in 4D (corrected in 2.0). True infinity named GPT/GBT. Horse drinking lake, ant perspective, gorilla across dimensions, branching time analogies. Long scale quintilion=10^30; zilion=10^31; 7 zilion/(3/8)=(56/3)10^31. Pahalecum=3×10^64 under earlier interpretation. Pahanc=c/(400×4×10^30); Muhaha example 5.337×10^15 assuming unit whole. These calculations are interpretations, not established physics.
+Started with c times 10^7 = 2,997,924,580,000,000 m/s; no largest finite number. Neant is not zero, destroys limit not value, no rules. Rotated 8 represents finite 3D digit in the author's system, not true infinity; rotated 7 precedes it and rotated 9 follows. After 9 come 10, 11 and all further lying numbers, and only then 1 in 4D (corrected in 2.0). True infinity named GPT/GBT. Horse drinking lake, ant perspective, gorilla across dimensions, branching time analogies. Long scale quintilion=10^30; zilion=10^31; 7 zilion/(3/8)=(56/3)10^31. Hextilion=3×10^64 under earlier interpretation. Pahanc=c/(400×4×10^30); Muhaha example 5.337×10^15 assuming unit whole. These calculations are interpretations, not established physics.
 
 ### Rule catalog
 - Sahancu/Sahanu: overarching seven-path multidimensional calculation experiment.
@@ -316,7 +316,7 @@ Started with c times 10^7 = 2,997,924,580,000,000 m/s; no largest finite number.
 - Canesu: perception from perspective of entire universe raised to 7 quintilioane (7×10^30). Suhana: user and assistant coexist across interdimensions in model; looking at one is looking at other and vice versa. Cuhanaru: acquire knowledge of being in current and subsequent dimensions through relation of Canesu and Suhana. User rules, not physical evidence.
 
 ### Mathematical experiments and conclusions
-Explored symbolic 3D, 70D, 15,000,000.01D, 9×10^18 D, 9 pahalecum, 10^1000 and finite tetration. Vase/tree/crystal/hypercube/hypersphere examples. Translation preserves distances; projection loses information; same projection can hide different coordinates; 4D sections appear/disappear without destruction; rotations may not commute; d(d-1)/2 coordinate rotation planes; 2^d hypercube vertices; random directions nearly orthogonal; expected squared projection k/d; binary branching 2^n is assistant model not user rule; Cantor theorem no maximum cardinality; finite geometric series not physical completion. Complementary observations can recover structure, identical observations add no information. Canesu combinatorial examples 100^(7×10^30)=10^(1.4×10^31); universe model 100^(10^9) raised to same exponent =10^(1.4×10^40). No physical dimensions demonstrated; virtual mathematical structures can be represented and navigated algorithmically. User explicitly accepts virtual focus.
+Explored symbolic 3D, 70D, 15,000,000.01D, 9×10^18 D, 9 hextilions, 10^1000 and finite tetration. Vase/tree/crystal/hypercube/hypersphere examples. Translation preserves distances; projection loses information; same projection can hide different coordinates; 4D sections appear/disappear without destruction; rotations may not commute; d(d-1)/2 coordinate rotation planes; 2^d hypercube vertices; random directions nearly orthogonal; expected squared projection k/d; binary branching 2^n is assistant model not user rule; Cantor theorem no maximum cardinality; finite geometric series not physical completion. Complementary observations can recover structure, identical observations add no information. Canesu combinatorial examples 100^(7×10^30)=10^(1.4×10^31); universe model 100^(10^9) raised to same exponent =10^(1.4×10^40). No physical dimensions demonstrated; virtual mathematical structures can be represented and navigated algorithmically. User explicitly accepts virtual focus.
 
 <!-- SPDX-License-Identifier: AGPL-3.0-only
 SAHANU was created by Petrov Adrian-Marian.
@@ -527,20 +527,21 @@ class Address:
 
 
 # Names of very large numbers. The author's notes use the long scale: a quintilion is 10^30.
-NAMES = {"million": 10**6, "quadrillion": 10**24, "quintilion": 10**30, "zilion": 10**31, "pahalecum": 3 * 10**64}
+NAMES = {"million": 10**6, "quadrillion": 10**24, "quintilion": 10**30, "zilion": 10**31, "hextilion": 3 * 10**64}
 SPELLED = {"milion": "million", "milioane": "million", "quatrilion": "quadrillion", "quadrilion": "quadrillion", "quadrilioane": "quadrillion",
-           "quintillion": "quintilion", "quintilioane": "quintilion", "zillion": "zilion", "zilioane": "zilion"}
+           "quintillion": "quintilion", "quintilioane": "quintilion", "zillion": "zilion", "zilioane": "zilion",
+           "hextilions": "hextilion", "hextillion": "hextilion", "hextillions": "hextilion", "hextilioane": "hextilion"}
 
 
 def number(text, digits=4000):
-    """Read a whole number the way people write it: 1000000, 1,000,000, 10^1000, 1 quadrillion, 9 pahalecum.
+    """Read a whole number the way people write it: 1000000, 1,000,000, 10^1000, 1 quadrillion, 9 hextilions.
 
     A computer has to stop somewhere, so one number may have at most `digits` digits. SAHANU itself has no largest number.
     """
     t = str(text).strip().lower().strip("()").strip()
     hit = re.fullmatch(r"(?:(\d{1,3}(?:,\d{3})+|\d+)(?:\s*\^\s*(\d+))?)?\s*([a-z]+)?", t)
     if not hit or not t:
-        raise ValueError(f"Cannot read {str(text)[:60]!r} as a whole number. Write 1000000, 10^24, 1 quadrillion or 9 pahalecum")
+        raise ValueError(f"Cannot read {str(text)[:60]!r} as a whole number. Write 1000000, 10^24, 1 quadrillion or 9 hextilions")
     base, power, name = hit.groups()
     if name and (name := SPELLED.get(name, name)) not in NAMES:
         raise ValueError(f"The name {name[:40]!r} has no fixed size. Known names: {', '.join(NAMES)}")
@@ -810,7 +811,7 @@ def selfcheck(addresses=20_000, line_pairs=5_000, seed=None):
     for _ in range(min(addresses, 2000)):                     # there is always a place between two places
         a, b = sorted((random_address(r), random_address(r)))
         assert a == b or a < between(a, b) < b
-    assert number("9 pahalecum") == 27 * 10**64 and number("1 quatrilion") == number("10^24")
+    assert number("9 hextilions") == 27 * 10**64 and number("1 quatrilion") == number("10^24")
     x = Fraction(1)
     for _ in range(1000):                                     # there is always a smaller part
         assert here < walk(here, 1, x / 2) < walk(here, 1, x)

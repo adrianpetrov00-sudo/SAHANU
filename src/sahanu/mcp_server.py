@@ -36,7 +36,7 @@ HINTS = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_
 Address = Annotated[str, Field(description="Full address, for example M1[0] U1[0] D3[0] N8[0.1]", max_length=core.MAX_TEXT)]
 Level = Annotated[Literal["M", "U", "D", "N"], Field(description="M multiverse, U universe, D dimension, N number")]
 Seed = Annotated[int | None, Field(description="Give a seed to repeat a run exactly", ge=0, le=2**64 - 1)]
-Big = Annotated[int | str, Field(description="Whole number. Send large ones as text: 10^24, 1 quadrillion (long scale, 10^24), 1 pahalecum (3 x 10^64)")]
+Big = Annotated[int | str, Field(description="Whole number. Send large ones as text: 10^24, 1 quadrillion (long scale, 10^24), 1 hextilion (3 x 10^64)")]
 
 
 def _big(v):
@@ -96,7 +96,7 @@ def arderea(numbers: Annotated[list[Big], Field(min_length=2, max_length=100)], 
 
 
 @tool("Look up a SAHANU rule")
-def rule(name: Annotated[str | None, Field(description="Name such as Marahu, Kahan or pahalecum. Leave out to list all rules", max_length=100)] = None) -> Answer:
+def rule(name: Annotated[str | None, Field(description="Name such as Marahu, Kahan or hextilion. Leave out to list all rules", max_length=100)] = None) -> Answer:
     """The complete rulebook: the author's words, their meaning, and whether the engine calculates with the rule."""
     return answer(core.rule(name))
 

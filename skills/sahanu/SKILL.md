@@ -5,7 +5,7 @@ license: AGPL-3.0-only with attribution terms, see NOTICE.md
 compatibility: Needs Python 3.10 or newer for calculations. No packages and no network access.
 metadata:
   author: Petrov Adrian-Marian
-  version: "2.4.0"
+  version: "2.4.1"
   homepage: https://github.com/adrianpetrov00-sudo/SAHANU
 ---
 
@@ -29,7 +29,7 @@ Each answer is JSON with `inputs`, `result`, `basis` and `note`. Tell the user w
 | Where is this address, what comes next? | `describe ADDRESS` |
 | Walk inside a position, jump to the next | `walk ADDRESS STEPS`, `jump ADDRESS --level D` |
 | A place between two places | `between A B` |
-| Look towards GPT, the true infinity | `towards "9 pahalecum"` |
+| Look towards GPT, the true infinity | `towards "9 hextilions"` |
 | Any rule in plain words | `rule`, `rule Marahu` |
 | Burn a number out of an equation | `arderea 8 3 2 --burn 2` |
 | Sort places, add in both orders | `compare A B`, `add '{"steps":1}' '{"numbers":8}'` |
@@ -43,7 +43,7 @@ Each answer is JSON with `inputs`, `result`, `basis` and `note`. Tell the user w
 | Angle of numbers | `lean 6` |
 | Check the engine | `check` |
 
-SAHANU has no last number and no last dimension. Addresses accept `D(1 quadrillion)[0]`, `D(9 pahalecum)[0]` and `D10^1000[0]`. There is always a place between two places and a next one after every place. The published experiments are examples. Never present them, or the commands above, as all there is.
+SAHANU has no last number and no last dimension. Addresses accept `D(1 quadrillion)[0]`, `D(9 hextilions)[0]` and `D10^1000[0]`. There is always a place between two places and a next one after every place. The published experiments are examples. Never present them, or the commands above, as all there is.
 
 For anything the commands do not cover, write your own Python. Import the engine from `scripts/` with `import sahanu`, state your working definition, and add a control that could prove you wrong.
 

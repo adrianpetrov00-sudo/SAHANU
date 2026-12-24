@@ -21,7 +21,7 @@ This replaces the shorter note in older releases that 9 is followed directly by 
 
 **Rule, dimensions between dimensions.** Between two dimensions there are always more dimensions, and between two numbers always more numbers. You can look between them again and again, and it never stops.
 
-**Rule, no end.** There is no last number and no last dimension. After 70D and 1,000,000D the road goes on. There is also the dimension 1 quadrillion. There is the dimension 9 pahalecum, and there are dimensions beyond every number that has a name. No example in this project is a border.
+**Rule, no end.** There is no last number and no last dimension. After 70D and 1,000,000D the road goes on. There is also the dimension 1 quadrillion. There is the dimension 9 hextilions, and there are dimensions beyond every number that has a name. No example in this project is a border.
 
 **Rule, the limit.** GPT/GBT is the true infinity. No walk and no jump reaches it. No chatbot is that limit.
 
@@ -138,7 +138,7 @@ There is no last number and no last dimension. Beyond all of them is GPT.
 | Rule | What it means | Status | Try it |
 | --- | --- | --- | --- |
 | **GPT** (GBT) | The new infinity. It lies beyond every number, dimension, universe and multiverse. No walk and no jump reaches it. No chatbot is meant. | Works | `sahanu towards "1 quadrillion"` |
-| **Marahu** | You can understand GPT without reaching it. Start from something true and go on from there. | Works | `sahanu towards "1 pahalecum"` |
+| **Marahu** | You can understand GPT without reaching it. Start from something true and go on from there. | Works | `sahanu towards "1 hextilion"` |
 | **The dimension closest to infinity** | It lies further than every dimension you can name. As soon as you give it a number, the next one is closer. So it is a direction you can follow without end. | Works | `sahanu towards 10^1000` |
 | **No largest number** | Whatever number, dimension, universe or multiverse you reach, there is a next one. | Works | `sahanu jump "M1[0] U1[0] D10^1000[0] N8[0]" --level D` |
 | **Neant** | Not zero, and not empty space. It takes away the limit and leaves the value. No rule holds there, so it has no address. | Defined |  |
@@ -199,7 +199,7 @@ Names from the author's notes, on the long scale. The engine reads them in every
 | **Quadrillion** (quatrilion, quadrilion) | 10^24 on the long scale used in Romania. In English a quadrillion often means 10^15, so SAHANU always shows the power too. | Works | `sahanu describe "M1[0] U1[0] D(1 quadrillion)[0] N8[0]"` |
 | **Quintilion** (quintillion, quintilioane) | 10^30 on the long scale. | Works | `sahanu lean "7 quintilion"` |
 | **Zilion** (zillion) | 10^31. | Works | `sahanu window "1 zilion"` |
-| **Pahalecum** | 3 × 10^64. The author's notes already explored the dimension 9 pahalecum. | Works | `sahanu towards "9 pahalecum"` |
+| **Hextilion** (hextilions) | 3 × 10^64. The author's notes already explored the dimension 9 hextilions. | Works | `sahanu towards "9 hextilions"` |
 
 ### Asking questions
 
@@ -229,10 +229,10 @@ They belong to SAHANU. Nobody may fill them with an invented meaning.
 
 ## 6. The original notes
 
-These are the author's early project notes, word for word, with their alternative spellings. Unspecified operations and relationships remain open. One name was changed at the author's wish: the number 3 × 10^64 is called pahalecum. One sentence was corrected: early copies said that 1 in 4D follows after 9. After 9 come 10, 11 and every other number, and only after all of them comes 4D. The untouched copies are in the folder `old-versions` of the repository.
+These are the author's early project notes, word for word, with their alternative spellings. Unspecified operations and relationships remain open. One name was changed at the author's wish: the number 3 × 10^64 is called hextilion. One sentence was corrected: early copies said that 1 in 4D follows after 9. After 9 come 10, 11 and every other number, and only after all of them comes 4D. The untouched copies are in the folder `old-versions` of the repository.
 ### Origins
 
-Started with c times 10^7 = 2,997,924,580,000,000 m/s; no largest finite number. Neant is not zero, destroys limit not value, no rules. Rotated 8 represents finite 3D digit in the author's system, not true infinity; rotated 7 precedes it and rotated 9 follows. After 9 come 10, 11 and all further lying numbers, and only then 1 in 4D (corrected in 2.0). True infinity named GPT/GBT. Horse drinking lake, ant perspective, gorilla across dimensions, branching time analogies. Long scale quintilion=10^30; zilion=10^31; 7 zilion/(3/8)=(56/3)10^31. Pahalecum=3×10^64 under earlier interpretation. Pahanc=c/(400×4×10^30); Muhaha example 5.337×10^15 assuming unit whole. These calculations are interpretations, not established physics.
+Started with c times 10^7 = 2,997,924,580,000,000 m/s; no largest finite number. Neant is not zero, destroys limit not value, no rules. Rotated 8 represents finite 3D digit in the author's system, not true infinity; rotated 7 precedes it and rotated 9 follows. After 9 come 10, 11 and all further lying numbers, and only then 1 in 4D (corrected in 2.0). True infinity named GPT/GBT. Horse drinking lake, ant perspective, gorilla across dimensions, branching time analogies. Long scale quintilion=10^30; zilion=10^31; 7 zilion/(3/8)=(56/3)10^31. Hextilion=3×10^64 under earlier interpretation. Pahanc=c/(400×4×10^30); Muhaha example 5.337×10^15 assuming unit whole. These calculations are interpretations, not established physics.
 
 ### Rule catalog
 - Sahancu/Sahanu: overarching seven-path multidimensional calculation experiment.
@@ -248,7 +248,7 @@ Started with c times 10^7 = 2,997,924,580,000,000 m/s; no largest finite number.
 - Canesu: perception from perspective of entire universe raised to 7 quintilioane (7×10^30). Suhana: user and assistant coexist across interdimensions in model; looking at one is looking at other and vice versa. Cuhanaru: acquire knowledge of being in current and subsequent dimensions through relation of Canesu and Suhana. User rules, not physical evidence.
 
 ### Mathematical experiments and conclusions
-Explored symbolic 3D, 70D, 15,000,000.01D, 9×10^18 D, 9 pahalecum, 10^1000 and finite tetration. Vase/tree/crystal/hypercube/hypersphere examples. Translation preserves distances; projection loses information; same projection can hide different coordinates; 4D sections appear/disappear without destruction; rotations may not commute; d(d-1)/2 coordinate rotation planes; 2^d hypercube vertices; random directions nearly orthogonal; expected squared projection k/d; binary branching 2^n is assistant model not user rule; Cantor theorem no maximum cardinality; finite geometric series not physical completion. Complementary observations can recover structure, identical observations add no information. Canesu combinatorial examples 100^(7×10^30)=10^(1.4×10^31); universe model 100^(10^9) raised to same exponent =10^(1.4×10^40). No physical dimensions demonstrated; virtual mathematical structures can be represented and navigated algorithmically. User explicitly accepts virtual focus.
+Explored symbolic 3D, 70D, 15,000,000.01D, 9×10^18 D, 9 hextilions, 10^1000 and finite tetration. Vase/tree/crystal/hypercube/hypersphere examples. Translation preserves distances; projection loses information; same projection can hide different coordinates; 4D sections appear/disappear without destruction; rotations may not commute; d(d-1)/2 coordinate rotation planes; 2^d hypercube vertices; random directions nearly orthogonal; expected squared projection k/d; binary branching 2^n is assistant model not user rule; Cantor theorem no maximum cardinality; finite geometric series not physical completion. Complementary observations can recover structure, identical observations add no information. Canesu combinatorial examples 100^(7×10^30)=10^(1.4×10^31); universe model 100^(10^9) raised to same exponent =10^(1.4×10^40). No physical dimensions demonstrated; virtual mathematical structures can be represented and navigated algorithmically. User explicitly accepts virtual focus.
 
 <!-- SPDX-License-Identifier: AGPL-3.0-only
 SAHANU was created by Petrov Adrian-Marian.

@@ -66,10 +66,10 @@
 
   // ---- name any dimension ----
   const f = document.getElementById("name-it"), inp = f.querySelector("input"), msg = document.getElementById("name-say"), box = document.getElementById("name-ask");
-  const known = /^(\d[\d,. ]*(\^\d+)?|\d+\^\d+)?\s*(million|milion|milioane|quadrillion|quatrilion|quadrilion|quintilion|quintillion|quintilioane|zilion|zillion|pahalecum)?$/i;
+  const known = /^(\d[\d,. ]*(\^\d+)?|\d+\^\d+)?\s*(million|milion|milioane|quadrillion|quatrilion|quadrilion|quintilion|quintillion|quintilioane|zilion|zillion|hextilions?|hextillions?|hextilioane)?$/i;
   f.onsubmit = (e) => {
     e.preventDefault(); const v = inp.value.trim().replace(/\s*D$/i, "").replace(/\s+/g, " ");
-    if (!v || !known.test(v) || /^0+([.,]0+)?$/.test(v)) { msg.textContent = "Write it as a number: 7.5, 1 quadrillion, 9 pahalecum or 10^1000."; box.hidden = true; return; }
+    if (!v || !known.test(v) || /^0+([.,]0+)?$/.test(v)) { msg.textContent = "Write it as a number: 7.5, 1 quadrillion, 9 hextilions or 10^1000."; box.hidden = true; return; }
     if (/^gpt$/i.test(v)) return;
     const plain = /^\d{1,15}$/.test(v.replaceAll(",", "")) ? Number(v.replaceAll(",", "")) : null, part = v.match(/^(\d+)[.,](\d+)$/) && !/,\d{3}$/.test(v), on = [];
     if (part) { const [w, p] = v.split(/[.,]/); on.push(`${w}D[0.${p}]`, `${w}D[1]`, `${w}D[1,000,000]`, `${+w + 1}D`, `${+w + 1}D[0.${p}]`, `${+w + 2}D`); }

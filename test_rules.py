@@ -26,7 +26,7 @@ WORDS = ("Mohan", "Mohanka", "Arderea", "Huhank", "Hahank", "Shanaru", "Heraka",
          "Manara", "Mahanna", "Nahana", "NaDru", "Kahan", "Sarcan", "Manerul", "Mahanela", "Maneka", "Pahane",
          "Hahanu", "Mahantkara", "Bahadku", "Tehana", "Bahanu", "Shahanke", "Tanka", "Jhana", "Kanha", "Kanaru",
          "Mahafu", "MHanu", "Marahu", "Canesu", "Suhana", "Cuhanaru", "Neant", "GPT/GBT", "Pahanc", "Muhaha",
-         "Pahalecum", "Shuhatan", "Mahadecu", "Mohatcher", "Menharekushu", "adscareche", "Shahanecu", "Mohapche",
+         "Hextilion", "Shuhatan", "Mahadecu", "Mohatcher", "Menharekushu", "adscareche", "Shahanecu", "Mohapche",
          "hetkanasarvuku")
 
 

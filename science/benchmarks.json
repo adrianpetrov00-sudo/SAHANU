@@ -1,5 +1,5 @@
 {
-  "engine_version": "2.4.0",
+  "engine_version": "2.4.1",
   "python": "3.13.18",
   "system": "Linux x86_64",
   "processor": "Intel(R) Xeon(R) Processor @ 2.10GHz",
@@ -7,44 +7,44 @@
   "runs": 5,
   "results": {
     "jump to the next dimension": {
-      "median_seconds": 0.000367,
-      "slowest_seconds": 0.00114
+      "median_seconds": 0.000302,
+      "slowest_seconds": 0.00122
     },
     "walk 10^1000 steps": {
-      "median_seconds": 0.000488,
-      "slowest_seconds": 0.000512
+      "median_seconds": 0.000345,
+      "slowest_seconds": 0.000375
     },
     "write, read and sort 2,000 random addresses": {
-      "median_seconds": 2.28,
-      "slowest_seconds": 2.37
+      "median_seconds": 2.36,
+      "slowest_seconds": 2.5
     },
     "count to 10,000D": {
-      "median_seconds": 0.00995,
-      "slowest_seconds": 0.0116
+      "median_seconds": 0.0102,
+      "slowest_seconds": 0.0105
     },
     "count to 1,000,000D": {
-      "median_seconds": 0.942,
-      "slowest_seconds": 0.949
+      "median_seconds": 0.992,
+      "slowest_seconds": 1.01
     },
     "shape 1D[1/3], 4,097 points, with box counting": {
-      "median_seconds": 0.07,
-      "slowest_seconds": 0.112
+      "median_seconds": 0.0721,
+      "slowest_seconds": 0.0723
     },
     "turn a point into axis 10^1000": {
-      "median_seconds": 0.000194,
-      "slowest_seconds": 0.000286
+      "median_seconds": 0.000208,
+      "slowest_seconds": 0.000277
     },
     "orbit in 3D[3], turns counted": {
-      "median_seconds": 0.00372,
-      "slowest_seconds": 0.00382
+      "median_seconds": 0.00398,
+      "slowest_seconds": 0.004
     },
     "clap in 4D": {
-      "median_seconds": 0.0355,
-      "slowest_seconds": 0.036
+      "median_seconds": 0.0371,
+      "slowest_seconds": 0.0374
     },
     "4,000 pairs of strangers in 70D": {
-      "median_seconds": 0.449,
-      "slowest_seconds": 0.464
+      "median_seconds": 0.442,
+      "slowest_seconds": 0.454
     }
   }
 }

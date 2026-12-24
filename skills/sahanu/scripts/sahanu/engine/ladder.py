@@ -48,20 +48,21 @@ class Address:
 
 
 # Names of very large numbers. The author's notes use the long scale: a quintilion is 10^30.
-NAMES = {"million": 10**6, "quadrillion": 10**24, "quintilion": 10**30, "zilion": 10**31, "pahalecum": 3 * 10**64}
+NAMES = {"million": 10**6, "quadrillion": 10**24, "quintilion": 10**30, "zilion": 10**31, "hextilion": 3 * 10**64}
 SPELLED = {"milion": "million", "milioane": "million", "quatrilion": "quadrillion", "quadrilion": "quadrillion", "quadrilioane": "quadrillion",
-           "quintillion": "quintilion", "quintilioane": "quintilion", "zillion": "zilion", "zilioane": "zilion"}
+           "quintillion": "quintilion", "quintilioane": "quintilion", "zillion": "zilion", "zilioane": "zilion",
+           "hextilions": "hextilion", "hextillion": "hextilion", "hextillions": "hextilion", "hextilioane": "hextilion"}
 
 
 def number(text, digits=4000):
-    """Read a whole number the way people write it: 1000000, 1,000,000, 10^1000, 1 quadrillion, 9 pahalecum.
+    """Read a whole number the way people write it: 1000000, 1,000,000, 10^1000, 1 quadrillion, 9 hextilions.
 
     A computer has to stop somewhere, so one number may have at most `digits` digits. SAHANU itself has no largest number.
     """
     t = str(text).strip().lower().strip("()").strip()
     hit = re.fullmatch(r"(?:(\d{1,3}(?:,\d{3})+|\d+)(?:\s*\^\s*(\d+))?)?\s*([a-z]+)?", t)
     if not hit or not t:
-        raise ValueError(f"Cannot read {str(text)[:60]!r} as a whole number. Write 1000000, 10^24, 1 quadrillion or 9 pahalecum")
+        raise ValueError(f"Cannot read {str(text)[:60]!r} as a whole number. Write 1000000, 10^24, 1 quadrillion or 9 hextilions")
     base, power, name = hit.groups()
     if name and (name := SPELLED.get(name, name)) not in NAMES:
         raise ValueError(f"The name {name[:40]!r} has no fixed size. Known names: {', '.join(NAMES)}")
@@ -331,7 +332,7 @@ def selfcheck(addresses=20_000, line_pairs=5_000, seed=None):
     for _ in range(min(addresses, 2000)):                     # there is always a place between two places
         a, b = sorted((random_address(r), random_address(r)))
         assert a == b or a < between(a, b) < b
-    assert number("9 pahalecum") == 27 * 10**64 and number("1 quatrilion") == number("10^24")
+    assert number("9 hextilions") == 27 * 10**64 and number("1 quatrilion") == number("10^24")
     x = Fraction(1)
     for _ in range(1000):                                     # there is always a smaller part
         assert here < walk(here, 1, x / 2) < walk(here, 1, x)

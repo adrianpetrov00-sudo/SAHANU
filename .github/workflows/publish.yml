@@ -10,7 +10,7 @@ on:
         required: true
         options: [github-release, pypi, pypi-mcp, npm, mcp-registry, hugging-face]
       version:
-        description: Type the version, for example 2.4.0
+        description: Type the version, for example 2.4.1
         required: true
 permissions:
   contents: read

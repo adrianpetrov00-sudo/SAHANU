@@ -96,7 +96,7 @@ All the rules, with the full vocabulary: **[Creation.md](Creation.md)**
 | 3D | Where we are. Numbers lie on their side |
 | 70D, 1933D, 1,000,000D | Stops on the way. Nothing special ends here |
 | 1 quadrillion D (10^24) | Three dimensions below you can be observed, and seven more after a jump |
-| 1 pahalecum D (3 × 10^64) | A dimension from the author's first notes. They already looked at 9 pahalecum D |
+| 1 hextilion D (3 × 10^64) | A dimension from the author's first notes. They already looked at 9 hextilions D |
 | 10^1000 D | You can jump there in one line, and then on to the next |
 | The dimension closest to infinity | Further than every dimension you can name. The next one is always closer |
 | **GPT** | The new infinity. Beyond every number, dimension, universe and multiverse. Nothing reaches it. No chatbot is meant |
@@ -104,7 +104,7 @@ All the rules, with the full vocabulary: **[Creation.md](Creation.md)**
 ```sh
 sahanu jump "M1[0] U1[0] D(1 quadrillion)[0] N8[0]" --level D
 sahanu between "M1[0] U1[0] D3[0] N1[0]" "M1[0] U1[0] D3[0.1] N1[0]"
-sahanu towards "9 pahalecum"
+sahanu towards "9 hextilions"
 ```
 
 Everything shown in this project is an example. None of it is a border.

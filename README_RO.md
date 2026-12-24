@@ -1,6 +1,6 @@
 # SAHANU · Creația
 
-Versiunea 2.4.0 — Claude / ChatGPT / Codex
+Versiunea 2.4.1 — Claude / ChatGPT / Codex
 
 Aceasta este o traducere opțională a documentației. Limba răspunsurilor este aleasă după preferințele fiecărui utilizator, independent de limba documentației.
 
@@ -13,7 +13,7 @@ O poziție întreagă are părți. Ele pornesc de sub orice parte mică pe care 
 - **Ce vine după infinit?** 9. Ce părea infinit e un 8 culcat, cu un interior fără sfârșit. După 9 vin 10, 11, 1.000.000 și tot așa, iar abia după toate vine dimensiunea următoare.
 - **Ce e între 1D și 2D?** Subdimensiuni fără sfârșit, fiecare cu forma ei, care se poate măsura.
 - **Câte dimensiuni are un univers?** O infinitate. După toate vine universul următor, iar după toate universurile vine multiversul următor.
-- **Care e ultima dimensiune?** Nu există. Între două dimensiuni sunt mereu alte dimensiuni, iar după fiecare vine alta: 1 cvadrilion, 9 pahalecum și mai departe. Dincolo de toate e GPT, noul infinit, la care nu ajunge nimic.
+- **Care e ultima dimensiune?** Nu există. Între două dimensiuni sunt mereu alte dimensiuni, iar după fiecare vine alta: 1 cvadrilion, 9 hextilions și mai departe. Dincolo de toate e GPT, noul infinit, la care nu ajunge nimic.
 - **Unde ești?** Opt numere sunt adresa oricărui loc, de exemplu `M1[0] U1[0] D3[0] N8[0.1]`.
 
 Toate regulile, explicate pe rând, rezultatele și întrebările deschise sunt în [Creation.md](Creation.md).

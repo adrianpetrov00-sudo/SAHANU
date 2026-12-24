@@ -10,7 +10,7 @@ from mcp.client.stdio import stdio_client
 
 A = "M1[0] U1[0] D3[0] N8[0]"
 CALLS = {"describe": {"address": A}, "compare": {"addresses": [A, "M1[0] U1[0] D2[7] N9[0]"]}, "between": {"first": A, "second": "M1[0] U1[0] D4[0] N1[0]"}, "towards": {"dimension": "1 quadrillion"}, "arderea": {"numbers": [8, 3, "10^30"], "burn": 2},
-         "rule": {"name": "pahalecum"}, "walk": {"address": A, "steps": "1" + "0" * 900},
+         "rule": {"name": "hextilion"}, "walk": {"address": A, "steps": "1" + "0" * 900},
          "jump": {"address": A}, "add": {"first": {"steps": 1}, "second": {"numbers": 8}}, "window": {"dimension": 10}, "count": {"target": 1000},
          "shape": {"part": "1", "points": True}, "turn": {"point": {"1": 0, "2": 1}, "from_axis": 2, "to_axis": 70, "degrees": 90},
          "slice_ball": {"radius": 1}, "middle_ball": {"dimension": 10}, "nested_box": {"point": [9, -2]}, "lean": {"dimension": 5}, "orbit": {"part": 3},

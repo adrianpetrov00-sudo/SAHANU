@@ -7,6 +7,6 @@ type: software
 authors:
   - family-names: "Petrov"
     given-names: "Adrian-Marian"
-version: "2.4.0"
+version: "2.4.1"
 repository-code: "https://github.com/adrianpetrov00-sudo/SAHANU"
 license: AGPL-3.0-only

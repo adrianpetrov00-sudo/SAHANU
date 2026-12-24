@@ -15,7 +15,7 @@ SAHANU before this repository, kept by its author, Petrov Adrian-Marian. The fil
 
 ## What was changed in these copies
 
-The license, and one name. Versions 1.1 to 1.4 were written with an MIT license file and are published here for the first time in this repository, under the license of the current version: AGPL-3.0-only with the terms in NOTICE.md. So LICENSE, NOTICE.md, the license line in the Python files and the two import files that contain them differ from the author's originals. At the author's wish the number 3 × 10^64 is called pahalecum here too. The other rules, texts, tools and records are the same.
+The license, and one name. Versions 1.1 to 1.4 were written with an MIT license file and are published here for the first time in this repository, under the license of the current version: AGPL-3.0-only with the terms in NOTICE.md. So LICENSE, NOTICE.md, the license line in the Python files and the two import files that contain them differ from the author's originals. At the author's wish the number 3 × 10^64 is called hextilion here too. The other rules, texts, tools and records are the same.
 
 ## Known mistake
 

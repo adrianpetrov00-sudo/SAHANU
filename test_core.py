@@ -36,7 +36,7 @@ class CoreTest(unittest.TestCase):
         self.assertEqual(core.count(1000)["result"]["jumps"], 999)
 
     def test_there_is_no_end(self):
-        for d in ("70", "1,000,000", "1 quadrillion", "7 quintilioane", "1 zilion", "9 pahalecum", "10^1000", "10^3998"):
+        for d in ("70", "1,000,000", "1 quadrillion", "7 quintilioane", "1 zilion", "9 hextilions", "10^1000", "10^3998"):
             here = f"M1[0] U1[0] D({d})[0] N8[0]"
             n = core.describe(here)["result"]["levels"]["D"]["position"]
             self.assertEqual(n, core.ladder.number(d))
@@ -87,7 +87,7 @@ class CoreTest(unittest.TestCase):
                 f()
 
     def test_command_line(self):
-        for args in (["describe", A], ["walk", A, "5"], ["jump", A], ["add", '{"steps":1}', '{"numbers":8}'], ["window", "10"], ["count", "100"], ["between", A, "M1[0] U1[0] D4[0] N1[0]"], ["towards", "1 pahalecum"], ["arderea", "8", "3"], ["rule"], ["rule", "Marahu"],
+        for args in (["describe", A], ["walk", A, "5"], ["jump", A], ["add", '{"steps":1}', '{"numbers":8}'], ["window", "10"], ["count", "100"], ["between", A, "M1[0] U1[0] D4[0] N1[0]"], ["towards", "1 hextilion"], ["arderea", "8", "3"], ["rule"], ["rule", "Marahu"],
                      ["shape", "1/3", "--depth", "4"], ["turn", '{"1":0,"2":1}', "2", "70", "90"], ["slice-ball", "1"], ["middle-ball", "10"],
                      ["nested-box", "9", "-2"], ["lean", "4"], ["orbit", "3"], ["orbit-path", "3"], ["clap", "3"], ["voice", "70"], ["horn", "5"],
                      ["strangers", "--pairs", "50"], ["marble", "4"], ["way-back", "--walks", "5"], ["check", "--addresses", "50"], ["compare", A, A]):

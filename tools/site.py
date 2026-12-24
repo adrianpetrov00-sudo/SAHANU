@@ -197,14 +197,14 @@ def fig_horn():
 # ---- experiments --------------------------------------------------------------------------------
 ART = {'flowers-between-3d-and-4d': ('sky-flower', ['What does a planet draw in 3D[my birth year]? Compare it with 3D[1 quadrillion].', 'Give the planet a moon in 3D[0.5]. Can the moon stay?', 'Find a subdimension where the flower has exactly nine petals. How many of them are there?']),
        'a-clap-in-every-dimension': ('sky-silence', ['What does my favourite chord sound like after it has crossed 4D? Make a sound file if you can.', 'Is there a broken dimension between 3D and 5D where a clap is almost silent? Look for it.', 'How would people talk in a dimension where no sound ever ends?']),
-       'counting-to-a-million-dimensions': ('road', ['Start at 1 quadrillion and count a thousand dimensions from there. Show me the path.', 'How long would I need to count to 9 pahalecum with each speed in the rulebook?', 'Invent a better way to count than Kahan. When does it break?']),
+       'counting-to-a-million-dimensions': ('road', ['Start at 1 quadrillion and count a thousand dimensions from there. Show me the path.', 'How long would I need to count to 9 hextilions with each speed in the rulebook?', 'Invent a better way to count than Kahan. When does it break?']),
        'numbers-that-lean': ('sky-lean', ['How does my lucky number stand in 9D? Draw it.', 'In which dimensions does 2026 look the same when it stands on its head?', 'Make a clock whose numbers lean as they do in 5D. Can people still read it?']),
        'the-digits-of-the-world': ('sky-digits', ['Stack all the letters of my name. Which digit does the result look like most?', 'What do all the digits look like together in 4D, where they lean at 75°?', 'Invent a new digit that makes the 8 disappear.']),
        'a-shape-for-every-subdimension': ('sky-coast', ['Draw the coast of an island that lives in 1D[7]. How long is its beach?', 'What shape could a subuniverse have? Propose one and measure it.', 'Which subdimension of 1D looks most like a real tree?']),
        'two-strangers-in-70d': ('sky-strangers', ['How far apart are my friend and I? Ask us both ten questions and work it out.', 'In how many dimensions do two strangers stop being strangers?', 'Turn my ten favourite films into a place, and tell me who lives next to it.']),
        'the-ball-that-escapes-its-box': ('sky-box', ['Put a ball in a box in 1 quadrillion dimensions. How much of it is outside?', 'Which other shape escapes from its box? Find one that nobody would guess.', 'Put a box in a box in a box, as in Heraka. From where can the ball still be seen?']),
        'one-step-back': ('sky-horn', ['Design a horn for 4D that I can print, with a list of widths every centimetre.', 'What would a concert hall in 5D sound like in the last row?', 'How close would two people have to stand to whisper in 70D?']),
-       'the-way-down-always-ends': ('sky-down', ['Play the game of the way down against me. You start in 9 pahalecum D.', 'What is the longest way down you can find from 3D, number 8?', 'Can I walk down for ever if I am allowed to take parts of steps? Show me where I end up.'])}
+       'the-way-down-always-ends': ('sky-down', ['Play the game of the way down against me. You start in 9 hextilions D.', 'What is the longest way down you can find from 3D, number 8?', 'Can I walk down for ever if I am allowed to take parts of steps? Show me where I end up.'])}
 
 
 def experiments():
@@ -297,7 +297,7 @@ MIX = {
               ["Neant", "What would be left of {thing} in {place} if its limit were gone but its value stayed?"],
               ["Shuhatan", "Take a number that describes {thing}. Where does it come from, and what is its other story in {place}?"],
               ["Higher dimensions", "What does {place} hold about {thing} that the dimension before it cannot hold?"]],
-    "places": ["1D[0.5]", "2D[1]", "3D[0.001]", "4D", "6D", "9D[0.1]", "70D", "1933D", "1,000,000D", "15,000,000D[0.01]", "1 quadrillion D", "7 quintilion D", "1 zilion D", "9 pahalecum D", "10^1000 D", "universe 40", "multiverse 7"],
+    "places": ["1D[0.5]", "2D[1]", "3D[0.001]", "4D", "6D", "9D[0.1]", "70D", "1933D", "1,000,000D", "15,000,000D[0.01]", "1 quadrillion D", "7 quintilion D", "1 zilion D", "9 hextilions D", "10^1000 D", "universe 40", "multiverse 7"],
     "things": ["a tree", "a snowflake", "a chessboard", "my house", "a song", "a galaxy", "a goldfish bowl", "a crystal", "a clock", "a staircase", "a vase", "a heartbeat", "a word", "a bridge", "a cloud", "a horse that drinks a lake"],
 }
 
@@ -318,7 +318,7 @@ def tools_block():
 def stops():
     """Places for the flight. The engine reads each one, puts it in order and jumps past it."""
     names = ["3D", "3D[0.5]", "4D", "5D", "6D", "7D", "8D", "9D", "10D", "11D", "12D", "12D[1/3]", "13D", "40D", "70D", "70D[0.1]", "94D", "1933D", "3942D", "10,000D", "1,000,000D", "15,000,000D[0.01]",
-             "10^12 D", "9 × 10^18 D", "1 quadrillion D", "1 quadrillion D[0.5]", "(1 quadrillion + 1) D", "7 quintilion D", "1 zilion D", "1 pahalecum D", "(1 pahalecum + 1) D", "9 pahalecum D", "10^100 D", "10^500 D", "10^1000 D", "10^1000 D[1/2]", "(10^1000 + 1) D", "10^3000 D"]
+             "10^12 D", "9 × 10^18 D", "1 quadrillion D", "1 quadrillion D[0.5]", "(1 quadrillion + 1) D", "7 quintilion D", "1 zilion D", "1 hextilion D", "(1 hextilion + 1) D", "9 hextilions D", "10^100 D", "10^500 D", "10^1000 D", "10^1000 D[1/2]", "(10^1000 + 1) D", "10^3000 D"]
     before = None
     for n in names:
         whole, _, part = n.replace("D", "").replace("]", "").partition("[")
@@ -341,7 +341,7 @@ def build():
     note = "// Calculated by the SAHANU engine " + __version__ + ". SPDX-License-Identifier: AGPL-3.0-only\n"
     (DOCS / "flowers.js").write_text(note + "const FLOWERS=" + json.dumps(flowers, separators=(",", ":")) + ";\n", "utf-8", newline="\n")
     tiles = "".join(f'<li><a href="@/experiments/{e["slug"]}.html"><img src="@/img/{ART[e["slug"]][0]}.webp" alt="" loading="lazy" width="1600" height="889"><span>{esc(e["q"])}</span></a></li>' for e in ex)
-    empty = """<li class="yours"><img src="@/img/sky-empty.webp" alt="" loading="lazy" width="1600" height="889"><div><h3>This sky is empty.</h3><label>What do you want to see in it?<textarea rows="3" data-ask>What would a number that nobody has ever written look like in the sky of 9 pahalecum D?</textarea></label></div></li>"""
+    empty = """<li class="yours"><img src="@/img/sky-empty.webp" alt="" loading="lazy" width="1600" height="889"><div><h3>This sky is empty.</h3><label>What do you want to see in it?<textarea rows="3" data-ask>What would a number that nobody has ever written look like in the sky of 9 hextilions D?</textarea></label></div></li>"""
     combos = len(MIX["rules"]) * len(MIX["places"]) * len(MIX["things"])
 
     write("index.html", "SAHANU: there is no last dimension", "A mathematical world without an end. Fly through its dimensions here, then put SAHANU into Claude, ChatGPT, Codex or Gemini CLI and find what this website never shows.", f"""
@@ -349,7 +349,7 @@ def build():
 <div class="panel first">@TOP<div class="wrap say"><h1>There is no last dimension.</h1><p>Everything on this website is only an example. The rest of SAHANU opens in your own AI, where you ask the questions.</p>
 <div class="row"><a class="btn" href="#ai">Put it in your AI</a><button class="btn quiet" id="faster" type="button">Hold to fly faster</button></div></div>
 <p class="wrap hud">Passing <strong id="now">3D</strong>. Then comes <strong id="next">3D[0.5]</strong>. You have left <span id="seen">0 gates</span> behind. Ahead of you there is no end.</p></div>
-<div class="panel second" id="main"><div class="wrap"><h2>Did we skip yours?</h2><p>Name any dimension. It is there.</p><form id="name-it"><label class="hide" for="nd">Dimension</label><input id="nd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="7.5, 1 quadrillion, 9 pahalecum, 10^1000"><button class="btn">Fly there</button></form>
+<div class="panel second" id="main"><div class="wrap"><h2>Did we skip yours?</h2><p>Name any dimension. It is there.</p><form id="name-it"><label class="hide" for="nd">Dimension</label><input id="nd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="7.5, 1 quadrillion, 9 hextilions, 10^1000"><button class="btn">Fly there</button></form>
 <p id="name-say" aria-live="polite"></p><div id="name-ask" hidden><label>Take this to your AI<textarea rows="4" data-ask></textarea></label></div></div></div></div>
 <main>
 <section class="full"><img src="img/sky-eight.webp" alt="A huge glowing 8 lies on its side above dark water" loading="lazy" width="1600" height="889"><div class="wrap"><h2>Infinity is only the inside of a number</h2><p>This is an 8, lying on its side as every number does in 3D. Inside it there are parts without end. You can walk for ever and still be in the 8.</p><p>After it comes 9. Then 10, 11 and all the others, each with its own endless inside. Only after all of them comes the next dimension. Between any two dimensions there are more. Beyond everything lies GPT, the new infinity, which nothing reaches.</p><p><a href="@/rules.html">See all {len(every)} rules</a></p></div></section>
@@ -396,7 +396,7 @@ def build():
 <pre><code>pip install "{FROM}"
 sahanu jump "M1[0] U1[0] D(1 quadrillion)[0] N8[0]" --level D
 sahanu between "M1[0] U1[0] D3[0] N1[0]" "M1[0] U1[0] D4[0] N1[0]"
-sahanu towards "9 pahalecum"
+sahanu towards "9 hextilions"
 sahanu rule Marahu</code></pre>
 <p>As an MCP server, for clients that let an AI call tools. It needs <a href="https://docs.astral.sh/uv/">uv</a>, reads no files of yours and makes no network calls once it is installed:</p>
 <pre><code>{esc(json.dumps({"mcpServers": {"sahanu": {"command": "uvx", "args": ["--python", ">=3.11", "--from", f"sahanu[mcp] @ {FROM}", "sahanu", "mcp"]}}}, indent=2))}</code></pre>
@@ -408,14 +408,14 @@ python ladder.py --test</code></pre>""", "TechArticle", "road", "Put SAHANU in y
 
     tools = [(f"<code>{n.replace('_', '-')}</code>", esc((getattr(core, n).__doc__ or "").split("\n")[0])) for n in ("describe", "compare", "between", "walk", "jump", "add", "towards", "window", "count", "arderea", "shape", "turn", "slice_ball", "middle_ball", "nested_box", "lean", "orbit", "orbit_path", "clap", "voice", "horn", "strangers", "marble", "way_back", "discover", "check", "rule", "rules")]
     write("agents.html", "SAHANU for AI agents", "How AI agents load SAHANU, run its engine, go beyond the published examples and report results without inventing any.", f"""<p>Plain text versions: <a href="@/llms.txt">llms.txt</a> and <a href="@/llms-full.txt">llms-full.txt</a>.</p>
-<h2>The examples are not the world</h2><p>The published experiments show the form of an answer. They are not a menu, and no place in them is a border. Every address can be read, including <code>D(1 quadrillion)</code>, <code>D(9 pahalecum)</code> and <code>D10^1000</code>. There is a place between any two places, and a next dimension after every dimension. When a person asks for something that no command covers, write the calculation yourself.</p>
+<h2>The examples are not the world</h2><p>The published experiments show the form of an answer. They are not a menu, and no place in them is a border. Every address can be read, including <code>D(1 quadrillion)</code>, <code>D(9 hextilions)</code> and <code>D10^1000</code>. There is a place between any two places, and a next dimension after every dimension. When a person asks for something that no command covers, write the calculation yourself.</p>
 <h2>What can your agent do?</h2>{table(("Agent", "Good import", "What to expect"), (
         ("Runs code", "Agent skill, MCP server or the ZIP", "Calculates with the engine or with code of its own, then draws from the data"),
         ("Calls tools, but runs no code", "MCP server", f"Calculates through the {len(tools)} tools"),
         ("Only reads files", '<a href="' + REPO + '/blob/main/SAHANU-START.txt">SAHANU-START.txt</a>', "Explains the rules and derives simple steps. It must say that it did not calculate"),
         ("Only reads links", '<a href="@/llms-full.txt">llms-full.txt</a>', "The same as above, if it can open the page")))}
 <h2>Commands and tools</h2><p>The command line and the MCP server offer the same calls. In MCP each name starts with <code>sahanu_</code> and uses underscores.</p>{table(("Call", "What it does"), tools)}
-<h2>What an answer looks like</h2><pre><code>{esc(json.dumps(core.towards("9 pahalecum"), indent=2, ensure_ascii=False))}</code></pre>
+<h2>What an answer looks like</h2><pre><code>{esc(json.dumps(core.towards("9 hextilions"), indent=2, ensure_ascii=False))}</code></pre>
 <p><code>basis</code> says what the result rests on: the author's rule, a working definition or a computed result. Pass it on. Never present a result as calculated unless the engine or your own code calculated it.</p>
 <h2>Limits of a computer</h2><p>One call holds numbers of up to {core.MAX_DIGITS:,} digits and visits up to 1,000,000 dimensions one by one. The next call can go on from there. These are limits of a call, not of SAHANU, which has no largest number. A refused call returns one sentence that says what to change.</p>
 <h2>How to start</h2><p>When someone writes “Start SAHANU”, read the <a href="{REPO}/blob/main/Welcome.md">welcome</a> and the <a href="{REPO}/blob/main/Creation.md">rules</a>, run three new experiments, show what came out, and answer in the person's language.</p>""", "TechArticle", "sky-coast", "For AI agents", "The rules, the engine and the way to report results. The rest is up to you and the person who asks.",
@@ -435,7 +435,7 @@ python ladder.py --test</code></pre>""", "TechArticle", "road", "Put SAHANU in y
 {REPO}</code></pre><p>Machine-readable: <a href="{REPO}/blob/main/CITATION.cff">CITATION.cff</a>.</p>""", "TechArticle", "sky-silence", "What is defined, what is known, what is calculated", "SAHANU is a formal model with an author. It is not a theory of physics, and this page keeps the two apart.",
           ["Try to prove one of the propositions in the SAHANU paper wrong.", "Is there a better map from subdimension to dimension than x/(1+x)? Compare three.", "Which open question of SAHANU could a school class answer?"])
 
-    write("challenge.html", "The SAHANU Challenge", "Ask SAHANU a question nobody has asked, let it calculate, then find out how to do it in real life.", f"""<h2>1. Where do you want to go?</h2><p>Pick any place: a number, a broken dimension, universe 40, 9 pahalecum D. Your birth year works too. 1987 becomes 3D[19.87].</p><p><a class="btn" href="@/app/#t=flower">Draw your number</a></p>
+    write("challenge.html", "The SAHANU Challenge", "Ask SAHANU a question nobody has asked, let it calculate, then find out how to do it in real life.", f"""<h2>1. Where do you want to go?</h2><p>Pick any place: a number, a broken dimension, universe 40, 9 hextilions D. Your birth year works too. 1987 becomes 3D[19.87].</p><p><a class="btn" href="@/app/#t=flower">Draw your number</a></p>
 <h2>2. What is there?</h2><p>Ask something that can be calculated, and let your AI or the engine do it. Keep the command or the code, so that someone else can check.</p>
 <h2>3. How do we do this in real life?</h2><p>Build it, measure it, find it in nature, or show honestly that nobody can. A failed attempt counts.</p>
 <h2>Share it</h2><p>Post a picture or a video with <strong>#SAHANUchallenge</strong> and one line that says what it is:</p>{table(("Say", "When"), (("Calculated", "A program worked it out, and you can show the command"), ("Built", "You made or measured something real"), ("Imagined", "It is art or an illustration")))}

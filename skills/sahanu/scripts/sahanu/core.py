@@ -28,7 +28,7 @@ def _out(call, inputs, result, basis, note=MODEL):
 
 
 def _int(name, v, lo, hi):
-    if isinstance(v, str):                                   # "10^24", "1 quadrillion", "9 pahalecum"
+    if isinstance(v, str):                                   # "10^24", "1 quadrillion", "9 hextilions"
         v = ladder.number(v, MAX_DIGITS)
     if type(v) is not int or not lo <= v <= hi:
         raise ValueError(f"{name} must be a whole number from {lo} to {hi}" if hi < 10**9 else f"{name} must be a whole number{'' if lo < -10**9 else f' of {lo} or more'}. One call can hold {MAX_DIGITS} digits, SAHANU has no largest number")
@@ -43,7 +43,7 @@ def _num(name, v, lo, hi):
 
 def _part(name, text, positive=False):
     text = str(text).strip()
-    if re.search(r"\^|[A-Za-z]", text):                      # 10^1000 or 1 pahalecum
+    if re.search(r"\^|[A-Za-z]", text):                      # 10^1000 or 1 hextilion
         v = Fraction(ladder.number(text, MAX_DIGITS))
     elif len(text) > MAX_DIGITS or not re.fullmatch(r"\d+(\.\d+|/\d+)?", text):
         raise ValueError(f"{name} must look like 3, 0.25, 1/4 or 10^24. One call can hold {MAX_DIGITS} digits")
@@ -368,7 +368,7 @@ def rulebook():
 
 
 def rule(name=None):
-    """Look up a rule by its name, for example Marahu or pahalecum. Without a name: list all of them."""
+    """Look up a rule by its name, for example Marahu or hextilion. Without a name: list all of them."""
     book = rulebook()
     if name is None:
         return _out("rule", {"name": None}, {"count": sum(len(g["rules"]) for g in book["groups"]), "groups": {g["title"]: [r["name"] for r in g["rules"]] for g in book["groups"]},

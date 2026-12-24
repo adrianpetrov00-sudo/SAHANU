@@ -13,7 +13,7 @@ from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 import sys
 
-__version__ = "2.4.0"
+__version__ = "2.4.1"
 ENGINE = Path(__file__).resolve().parent / "engine"
 if not (ENGINE / "ladder.py").exists():                 # running from a source checkout
     ENGINE = Path(__file__).resolve().parents[2]

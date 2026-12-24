@@ -1,7 +1,7 @@
 ---
 name: sahanu
 description: Explore SAHANU, a virtual mathematical world where numbers, dimensions, universes and multiverses follow one rule. Installs and runs the separate open source SAHANU engine for calculated results. Use when the user says "Start SAHANU" or wants to explore higher or fractional dimensions, infinity or imaginary universes.
-version: 2.4.0
+version: 2.4.1
 metadata:
   openclaw:
     homepage: https://github.com/adrianpetrov00-sudo/SAHANU

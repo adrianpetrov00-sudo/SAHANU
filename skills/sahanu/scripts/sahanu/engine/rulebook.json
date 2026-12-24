@@ -125,7 +125,7 @@
      "original": "understand GPT without reaching it, using seed of truth, not mere hypothesis",
      "meaning": "You can understand GPT without reaching it. Start from something true and go on from there.",
      "status": "works",
-     "how": "sahanu towards \"1 pahalecum\"",
+     "how": "sahanu towards \"1 hextilion\"",
      "source": "notes"
     },
     {
@@ -468,12 +468,14 @@
      "source": "notes"
     },
     {
-     "name": "Pahalecum",
-     "also": [],
-     "original": "Pahalecum=3×10^64 under earlier interpretation",
-     "meaning": "3 × 10^64. The author's notes already explored the dimension 9 pahalecum.",
+     "name": "Hextilion",
+     "also": [
+      "hextilions"
+     ],
+     "original": "Hextilion=3×10^64 under earlier interpretation",
+     "meaning": "3 × 10^64. The author's notes already explored the dimension 9 hextilions.",
      "status": "works",
-     "how": "sahanu towards \"9 pahalecum\"",
+     "how": "sahanu towards \"9 hextilions\"",
      "source": "notes"
     }
    ]
