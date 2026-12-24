@@ -1,0 +1,18 @@
+{
+  "from": "1D[10^-6]",
+  "to": "1000000D[10^-6]",
+  "dimensions_visited": 1000000,
+  "jumps": 999999,
+  "stops": 12999988,
+  "strictly_in_order": true,
+  "history_sha256": "311c979b03a3198040f038e014b0b4c9db9f2f6dd812581f88026298d2498b9d",
+  "computer_seconds": 1.66,
+  "steps_per_dimension": 1000000000000,
+  "model": {
+    "one_step_per_second_years": 31688056125.941135,
+    "constant_start_speed_seconds": 333.56376163405685,
+    "with_tarkan_growth_seconds": 0.00033356409519815205,
+    "share_of_time_after_1D": 1e-30,
+    "digits_in_final_speed": 29999986
+  }
+}

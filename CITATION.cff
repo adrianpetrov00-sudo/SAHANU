@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Additional terms under GNU AGPL section 7(b) and (c) in NOTICE.md.
+cff-version: "1.2.0"
+message: "SAHANU was created by Petrov Adrian-Marian. Please cite this version when referencing the project."
+title: "SAHANU · The Creation"
+type: software
+authors:
+  - family-names: "Petrov"
+    given-names: "Adrian-Marian"
+version: "2.0.0"
+repository-code: "https://github.com/adrianpetrov00-sudo/SAHANU"
+license: AGPL-3.0-only
