@@ -53,6 +53,7 @@ packages = ["src/sahanu"]
 "discoveries.py" = "sahanu/engine/discoveries.py"
 "reallife.py" = "sahanu/engine/reallife.py"
 "observe.py" = "sahanu/engine/observe.py"
+"rulebook.json" = "sahanu/engine/rulebook.json"
 "Creation.md" = "sahanu/engine/Creation.md"
 "Terms.md" = "sahanu/engine/Terms.md"
 "Real-life.md" = "sahanu/engine/Real-life.md"
@@ -64,6 +65,6 @@ packages = ["src/sahanu"]
 
 [tool.hatch.build.targets.sdist]
 core-metadata-version = "2.4"      # understood by every current upload tool
-only-include = ["src", "packaging/README-pypi.md", "ladder.py", "lab.py", "discoveries.py", "reallife.py", "observe.py", "Creation.md", "Terms.md",
+only-include = ["src", "packaging/README-pypi.md", "ladder.py", "lab.py", "discoveries.py", "reallife.py", "observe.py", "rulebook.json", "Creation.md", "Terms.md",
   "Real-life.md", "Experiments.md", "Welcome.md", "SAHANU-START.txt", "LICENSE", "NOTICE.md", "CHANGELOG.md", "CITATION.cff",
   "test_ladder.py", "test_core.py", "test_discoveries.py", "test_reallife.py"]

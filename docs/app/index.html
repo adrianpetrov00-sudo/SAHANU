@@ -4,35 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SAHANU Lab: calculate in any dimension</title>
-<meta name="description" content="Run the SAHANU engine in your browser: jump between dimensions, grow orbits between 3D and 4D, draw fractional dimensions, or write your own Python.">
+<meta name="description" content="Run the SAHANU engine in your browser: jump past 1 quadrillion dimensions, find places between two dimensions, draw orbits and fractional dimensions, or write your own Python.">
 <meta name="author" content="Petrov Adrian-Marian">
-<meta name="theme-color" content="#0a1838">
+<meta name="theme-color" content="#081430">
 <link rel="canonical" href="https://adrianpetrov00-sudo.github.io/SAHANU/app/">
 <link rel="icon" type="image/png" href="assets/icon.png">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="alternate" type="text/plain" href="https://adrianpetrov00-sudo.github.io/SAHANU/llms.txt" title="Overview for AI agents">
 <meta property="og:type" content="website"><meta property="og:site_name" content="SAHANU">
-<meta property="og:title" content="SAHANU Lab: calculate in any dimension"><meta property="og:description" content="Run the SAHANU engine in your browser: jump between dimensions, grow orbits between 3D and 4D, draw fractional dimensions, or write your own Python.">
+<meta property="og:title" content="SAHANU Lab: calculate in any dimension"><meta property="og:description" content="Run the SAHANU engine in your browser: jump past 1 quadrillion dimensions, find places between two dimensions, draw orbits and fractional dimensions, or write your own Python.">
 <meta property="og:url" content="https://adrianpetrov00-sudo.github.io/SAHANU/app/"><meta property="og:image" content="https://adrianpetrov00-sudo.github.io/SAHANU/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "SAHANU Lab: calculate in any dimension", "headline": "SAHANU Lab: calculate in any dimension", "description": "Run the SAHANU engine in your browser: jump between dimensions, grow orbits between 3D and 4D, draw fractional dimensions, or write your own Python.", "url": "https://adrianpetrov00-sudo.github.io/SAHANU/app/", "image": "https://adrianpetrov00-sudo.github.io/SAHANU/img/og.jpg", "author": {"@type": "Person", "name": "Petrov Adrian-Marian", "url": "https://linktr.ee/adrian.petrov00"}, "creator": {"@type": "Person", "name": "Petrov Adrian-Marian", "url": "https://linktr.ee/adrian.petrov00"}, "inLanguage": "en", "dateModified": "2026-12-24", "license": "https://spdx.org/licenses/AGPL-3.0-only.html"}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "SAHANU Lab: calculate in any dimension", "headline": "SAHANU Lab: calculate in any dimension", "description": "Run the SAHANU engine in your browser: jump past 1 quadrillion dimensions, find places between two dimensions, draw orbits and fractional dimensions, or write your own Python.", "url": "https://adrianpetrov00-sudo.github.io/SAHANU/app/", "image": "https://adrianpetrov00-sudo.github.io/SAHANU/img/og.jpg", "author": {"@type": "Person", "name": "Petrov Adrian-Marian", "url": "https://linktr.ee/adrian.petrov00"}, "creator": {"@type": "Person", "name": "Petrov Adrian-Marian", "url": "https://linktr.ee/adrian.petrov00"}, "inLanguage": "en", "dateModified": "2026-12-24", "license": "https://spdx.org/licenses/AGPL-3.0-only.html"}]</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap"><a class="name" href="https://adrianpetrov00-sudo.github.io/SAHANU/">SAHANU</a><nav aria-label="Main"><a href="https://adrianpetrov00-sudo.github.io/SAHANU/app/" aria-current=page>Lab</a><a href="https://adrianpetrov00-sudo.github.io/SAHANU/experiments/">Experiments</a><a href="https://adrianpetrov00-sudo.github.io/SAHANU/install.html">Install</a><a href="https://adrianpetrov00-sudo.github.io/SAHANU/science.html">Science</a><a href="https://adrianpetrov00-sudo.github.io/SAHANU/challenge.html">Challenge</a></nav></div></header>
-<main id="main" class="page"><div class="wrap">
-<h1>Lab</h1><p class="lead" id="ask0">Pick a question and change the numbers. The original Python engine runs here, in your browser.</p>
-<div class="lab"><div class="pick" aria-label="Experiments"></div><div><label class="pickm">Experiment<select id="pickm"></select></label>
+<div class="art bare"><header class="top"><div class="wrap"><a class="name" href="https://adrianpetrov00-sudo.github.io/SAHANU/">SAHANU</a><nav aria-label="Main"><a href="https://adrianpetrov00-sudo.github.io/SAHANU/experiments/">Examples</a><a href="https://adrianpetrov00-sudo.github.io/SAHANU/rules.html">Rules</a><a href="https://adrianpetrov00-sudo.github.io/SAHANU/app/" aria-current=page>Lab</a><a href="https://adrianpetrov00-sudo.github.io/SAHANU/challenge.html">Challenge</a><a class="put" href="https://adrianpetrov00-sudo.github.io/SAHANU/install.html">Put it in your AI</a></nav></div></header><div class="wrap over"><h1>Lab</h1><p class="lead">The original Python engine runs here, in your browser. These are a few of its tools. The last one is empty, for whatever is missing.</p></div></div>
+<main id="main" class="page"><div class="wrap"><div class="lab"><div class="pick" aria-label="Tools"></div><div><label class="pickm">Tool<select id="pickm"></select></label>
 <h2 id="name" style="margin-top:0"></h2><p id="ask"></p><form><div class="fields" id="fields"></div><button class="btn" id="go">Calculate</button></form><p id="state" role="status" style="margin-top:1rem"></p>
 <div id="out" hidden><p id="say" aria-live="polite"></p><canvas id="pic" role="img" aria-label="Drawing of the calculated result" hidden></canvas><p class="basis" id="basis"></p>
 <div class="row"><button class="btn quiet" id="save" type="button">Save picture</button></div>
 <div id="cmdbox"><h3>The same in a terminal</h3><pre><code id="cmd"></code></pre><button class="btn quiet" id="link" type="button">Copy link</button></div>
-<details><summary>Everything the engine returned</summary><pre><code id="raw"></code></pre></details></div>
-<p class="basis" id="version" style="margin-top:2rem"></p><noscript><p>The lab needs JavaScript. You can also run the engine on your computer: <code>pip install sahanu</code></p></noscript></div></div>
-<p class="basis" style="margin-top:3rem">Your input stays in this browser. The page loads Python (Pyodide) from cdn.jsdelivr.net.</p><script src="app.js"></script>
-</div></main>
-<footer><div class="wrap"><nav aria-label="More"><a href="https://github.com/adrianpetrov00-sudo/SAHANU">Source on GitHub</a><a href="https://huggingface.co/spaces/aditz291/SAHANU">Hugging Face</a><a href="https://adrianpetrov00-sudo.github.io/SAHANU/gallery.html">Gallery</a><a href="https://adrianpetrov00-sudo.github.io/SAHANU/agents.html">For AI agents</a><a href="https://linktr.ee/adrian.petrov00">Videos and links</a><a href="https://adrianpetrov00-sudo.github.io/SAHANU/science.html#cite">Cite</a></nav>
+<details><summary>Everything the engine returned</summary><pre><code id="raw"></code></pre></details>
+<div class="on"><h3>This is where the lab stops. Go on from here</h3><label>Take it to your AI<textarea id="goon" rows="5" data-ask></textarea></label></div></div>
+<p class="basis" id="version" style="margin-top:2rem"></p><noscript><p>The lab needs JavaScript. You can also run the engine on your computer.</p></noscript></div></div>
+<p class="basis" style="margin-top:3rem">Your input stays in this browser. The page loads Python (Pyodide) from cdn.jsdelivr.net.</p></div></main>
+<footer><div class="wrap"><p class="last">You have seen one corner. The rest starts with a question.</p><nav aria-label="More"><a href="https://adrianpetrov00-sudo.github.io/SAHANU/install.html">Put it in your AI</a><a href="https://github.com/adrianpetrov00-sudo/SAHANU">Source on GitHub</a><a href="https://huggingface.co/spaces/aditz291/SAHANU">Hugging Face</a><a href="https://adrianpetrov00-sudo.github.io/SAHANU/gallery.html">Gallery</a><a href="https://adrianpetrov00-sudo.github.io/SAHANU/science.html">Science</a><a href="https://adrianpetrov00-sudo.github.io/SAHANU/agents.html">For AI agents</a><a href="https://github.com/adrianpetrov00-sudo/SAHANU/tree/main/old-versions">Old versions</a><a href="https://linktr.ee/adrian.petrov00">Videos and links</a></nav>
 <p>SAHANU was created by Petrov Adrian-Marian. Free software under AGPL-3.0-only with <a href="https://github.com/adrianpetrov00-sudo/SAHANU/blob/main/NOTICE.md">attribution terms</a>, provided as is and without warranty.</p>
-<p>A virtual mathematical model. It makes no claim about physical dimensions or universes.</p></div></footer>
+<p>A virtual mathematical model. It makes no claim about physical dimensions or universes. The skies on these pages are illustrations made by code.</p></div></footer>
+<script src="assets/ask.js"></script><script src="app.js"></script>
 </body>
 </html>

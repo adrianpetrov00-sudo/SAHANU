@@ -5,7 +5,7 @@
 """Writes the website in docs/. Every number and curve on it is calculated by the engine while this runs."""
 from html import escape as esc
 from pathlib import Path
-import json, math, random, sys
+import json, math, random, re, sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -19,7 +19,10 @@ LINKS = "https://linktr.ee/adrian.petrov00"
 ZIP = f"{REPO}/raw/main/SAHANU_COMPLETE_DROP_THIS_INTO_AI_AGENT_CHAT.zip"
 DATE = "2026-12-24"
 AUTHOR = {"@type": "Person", "name": "Petrov Adrian-Marian", "url": LINKS}
-NAV = [("app/", "Lab"), ("experiments/", "Experiments"), ("install.html", "Install"), ("science.html", "Science"), ("challenge.html", "Challenge")]
+NAV = [("experiments/", "Examples"), ("rules.html", "Rules"), ("app/", "Lab"), ("challenge.html", "Challenge")]
+FROM = f"git+{REPO}"                              # works today, also before the packages are on PyPI and npm
+VIEW = {"wide": {"w": 2200, "h": 1238, "fov": 1.0, "F": [-0.31593, 0.04308, 0.9478], "U": [0.01362, 0.99907, -0.04087], "cam": [0, 2.4, -7.2], "man": [0.59818, 0.47819, 0.155, 0.21729]},
+        "tall": {"w": 1100, "h": 1833, "fov": 1.3, "F": [0.0, -0.03785, 0.99928], "U": [0.0, 0.99928, 0.03785], "cam": [0, 2.4, -7.2], "man": [0.35364, 0.43153, 0.29091, 0.14348]}}
 pages = []
 
 
@@ -27,13 +30,32 @@ def R(name, *a, **k):
     return getattr(core, name)(*a, **k)["result"]
 
 
-def write(path, title, text, body, kind="WebPage", main=True, extra=None, head="", image="img/og.jpg"):
-    """One page with its metadata. All links in the body are written from the root and made relative here."""
+def button(text, kind="btn", href=None, **data):
+    return f'<a class="{kind}" href="{href}">{text}</a>'
+
+
+def further(questions, title="This page ends here. SAHANU doesn't.", text="What you just read is one example. Take one of these questions, change a word, or write your own. Your AI does the rest."):
+    """The door at the end of every page: a question the visitor can take to their own AI."""
+    q = "".join(f'<button type="button" data-q="{esc(x)}" aria-pressed="{"true" if i == 0 else "false"}">{esc(x)}</button>' for i, x in enumerate(questions))
+    return f"""<section class="further"><div class="wrap"><h2>{title}</h2><p>{text}</p><div class="qs">{q}</div>
+<label>Your question<textarea rows="4" data-ask>{esc(questions[0])}</textarea></label>
+<p class="small">Your AI doesn't have SAHANU yet? <a href="@/install.html">Put it into Claude, ChatGPT, Codex or Gemini CLI</a>. It takes a minute and costs nothing.</p></div></section>"""
+
+
+def write(path, title, text, body, kind="WebPage", art="road", h1=None, lead="", more=None, extra=None, head="", script="", image="img/og.jpg"):
+    """One page with its metadata. All links in the body are written from the root (@/) and made relative here."""
     up = "../" * path.count("/")
     clean = "" if path == "index.html" else path.replace("index.html", "")
     ld = [{"@context": "https://schema.org", "@type": kind, "name": title, "headline": title, "description": text, "url": SITE + clean, "image": SITE + image,
            "author": AUTHOR, "creator": AUTHOR, "inLanguage": "en", "dateModified": DATE, "license": "https://spdx.org/licenses/AGPL-3.0-only.html"}, *(extra or [])]
     nav = "".join(f'<a href="{up}{h}"{" aria-current=page" if clean == h or (h == "experiments/" and clean.startswith(h)) else ""}>{t}</a>' for h, t in NAV)
+    top = f'<header class="top"><div class="wrap"><a class="name" href="{up or "./"}">SAHANU</a><nav aria-label="Main">{nav}<a class="put" href="{up}install.html">Put it in your AI</a></nav></div></header>'
+    if path == "index.html":
+        body = body.replace("@TOP", top)
+    else:
+        sky = f'<img class="sky" src="@/img/{art}.webp" alt="" width="1600" height="889" fetchpriority="high">' if art else ""
+        body = f"""<div class="art{"" if art else " bare"}">{sky}{top}<div class="wrap over"><h1>{h1 or esc(title)}</h1>{f'<p class="lead">{lead}</p>' if lead else ""}</div></div>
+<main id="main" class="page"><div class="wrap">{body}</div></main>{further(more) if more else ""}"""
     full = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -42,7 +64,7 @@ def write(path, title, text, body, kind="WebPage", main=True, extra=None, head="
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(text)}">
 <meta name="author" content="Petrov Adrian-Marian">
-<meta name="theme-color" content="#0a1838">
+<meta name="theme-color" content="#081430">
 <link rel="canonical" href="{SITE}{clean}">
 <link rel="icon" type="image/png" href="{up}app/assets/icon.png">
 <link rel="stylesheet" href="{up}app/assets/style.css">
@@ -55,13 +77,11 @@ def write(path, title, text, body, kind="WebPage", main=True, extra=None, head="
 {head}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-{"" if path == "index.html" else f'<header class="top"><div class="wrap"><a class="name" href="{up or "./"}">SAHANU</a><nav aria-label="Main">{nav}</nav></div></header>'}
-{'<main id="main" class="page"><div class="wrap">' if main else ""}
-{body.replace("@/", up or "./").replace("@NAV", nav)}
-{"</div></main>" if main else ""}
-<footer><div class="wrap"><nav aria-label="More"><a href="{REPO}">Source on GitHub</a><a href="{SPACE}">Hugging Face</a><a href="{up}gallery.html">Gallery</a><a href="{up}agents.html">For AI agents</a><a href="{LINKS}">Videos and links</a><a href="{up}science.html#cite">Cite</a></nav>
+{body.replace("@/", up or "./")}
+<footer><div class="wrap"><p class="last">You have seen one corner. The rest starts with a question.</p><nav aria-label="More"><a href="{up}install.html">Put it in your AI</a><a href="{REPO}">Source on GitHub</a><a href="{SPACE}">Hugging Face</a><a href="{up}gallery.html">Gallery</a><a href="{up}science.html">Science</a><a href="{up}agents.html">For AI agents</a><a href="{REPO}/tree/main/old-versions">Old versions</a><a href="{LINKS}">Videos and links</a></nav>
 <p>SAHANU was created by Petrov Adrian-Marian. Free software under AGPL-3.0-only with <a href="{REPO}/blob/main/NOTICE.md">attribution terms</a>, provided as is and without warranty.</p>
-<p>A virtual mathematical model. It makes no claim about physical dimensions or universes.</p></div></footer>
+<p>A virtual mathematical model. It makes no claim about physical dimensions or universes. The skies on these pages are illustrations made by code.</p></div></footer>
+<script src="{up}app/assets/ask.js"></script>{script.replace("@/", up or "./")}
 </body>
 </html>
 """
@@ -175,11 +195,25 @@ def fig_horn():
 
 
 # ---- experiments --------------------------------------------------------------------------------
+ART = {'flowers-between-3d-and-4d': ('sky-flower', ['What does a planet draw in 3D[my birth year]? Compare it with 3D[1 quadrillion].', 'Give the planet a moon in 3D[0.5]. Can the moon stay?', 'Find a subdimension where the flower has exactly nine petals. How many of them are there?']),
+       'a-clap-in-every-dimension': ('sky-silence', ['What does my favourite chord sound like after it has crossed 4D? Make a sound file if you can.', 'Is there a broken dimension between 3D and 5D where a clap is almost silent? Look for it.', 'How would people talk in a dimension where no sound ever ends?']),
+       'counting-to-a-million-dimensions': ('road', ['Start at 1 quadrillion and count a thousand dimensions from there. Show me the path.', 'How long would I need to count to 9 pahalecum with each speed in the rulebook?', 'Invent a better way to count than Kahan. When does it break?']),
+       'numbers-that-lean': ('sky-lean', ['How does my lucky number stand in 9D? Draw it.', 'In which dimensions does 2026 look the same when it stands on its head?', 'Make a clock whose numbers lean as they do in 5D. Can people still read it?']),
+       'the-digits-of-the-world': ('sky-digits', ['Stack all the letters of my name. Which digit does the result look like most?', 'What do all the digits look like together in 4D, where they lean at 75°?', 'Invent a new digit that makes the 8 disappear.']),
+       'a-shape-for-every-subdimension': ('sky-coast', ['Draw the coast of an island that lives in 1D[7]. How long is its beach?', 'What shape could a subuniverse have? Propose one and measure it.', 'Which subdimension of 1D looks most like a real tree?']),
+       'two-strangers-in-70d': ('sky-strangers', ['How far apart are my friend and I? Ask us both ten questions and work it out.', 'In how many dimensions do two strangers stop being strangers?', 'Turn my ten favourite films into a place, and tell me who lives next to it.']),
+       'the-ball-that-escapes-its-box': ('sky-box', ['Put a ball in a box in 1 quadrillion dimensions. How much of it is outside?', 'Which other shape escapes from its box? Find one that nobody would guess.', 'Put a box in a box in a box, as in Heraka. From where can the ball still be seen?']),
+       'one-step-back': ('sky-horn', ['Design a horn for 4D that I can print, with a list of widths every centimetre.', 'What would a concert hall in 5D sound like in the last row?', 'How close would two people have to stand to whisper in 70D?']),
+       'the-way-down-always-ends': ('sky-down', ['Play the game of the way down against me. You start in 9 pahalecum D.', 'What is the longest way down you can find from 3D, number 8?', 'Can I walk down for ever if I am allowed to take parts of steps? Show me where I end up.'])}
+
+
 def experiments():
     clap, clap_rows = fig_clap()
     shapes, shape_rows = fig_shapes()
     middle, mid = fig_middle()
     rec = json.loads((ROOT / "count-to-1000000D.json").read_text("utf-8"))
+    global FAR
+    FAR = R("count", 10**24 + 100_000, start=10**24)
     st = R("strangers", 70, 4000, 70)
     back = R("way_back", 300, 7)
     disc = json.loads((ROOT / "discoveries.json").read_text("utf-8"))["digits_of_the_world"]
@@ -196,10 +230,10 @@ def experiments():
              text="<p>In our space a short clap reaches you, passes and is over. That is a property of three dimensions, not of sound in general. The engine calculates the wave after a clap in whole and broken dimensions from 2 to 7.</p>" + table(("Dimension", "Left after the clap"), clap_rows),
              cmd="sahanu clap 4", lab="t=clap&v=4", rests="Computed result. That odd dimensions from 3 up end in silence is known mathematics, called Huygens' principle. The step to broken dimensions uses the standard formula with a non-integer d.",
              real="In nature. Ripples on water spread in two dimensions. Drop a stone into a pond and the water keeps moving behind the first ring. Water waves have other reasons for that too, so it is a picture of the effect and not a clean test."),
-        dict(slug="counting-to-a-million-dimensions", q="Can you count to the millionth dimension?", a="Yes, if you jump. The engine visited every dimension on the way, with 999,999 jumps.",
+        dict(slug="counting-to-a-million-dimensions", q="Can you count to the millionth dimension?", a="Yes, if you jump. And the millionth is not a special place. The road goes on behind it.",
              fig="", cap="", text="<p>Inside 1D there are parts without end, so walking never leaves it. To count dimensions you need three things: a fixed first step, a limit inside each dimension, and a jump. SAHANU calls this way of counting Kahan.</p>" + table(("Recorded run", "Value"), (
                  ("From", rec["from"].replace("10^-6", "0.000001")), ("To", "1,000,000D"), ("Dimensions visited", num(rec["dimensions_visited"])), ("Jumps", num(rec["jumps"])), ("Stops", num(rec["stops"])), ("Strictly in order", "yes" if rec["strictly_in_order"] else "no"), ("Fingerprint of the path (SHA-256)", f"<code>{rec['history_sha256'][:16]}…</code>"))) +
-             "<p>If every dimension took a trillion steps, one step per second would need about 31.7 billion years. That number follows from the chosen steps and is not a measurement.</p>",
+             "<p>This run stopped at one million because someone had to stop it. A second one started in dimension 1 quadrillion and went on from there: " + f"{num(FAR['jumps'])} more jumps, all in order." + " There is no dimension where counting ends.</p><p>If every dimension took a trillion steps, one step per second would need about 31.7 billion years for the first million. That number follows from the chosen steps and is not a measurement.</p>",
              cmd="sahanu count 1000000", lab="t=count&v=100000", rests="Computed result on the author's rule. The order is the lexicographic order of ordinals, known since Cantor.",
              real="At home, in the sense that counts here: run it. The count takes a few seconds on a computer. Nobody can visit dimensions with a body."),
         dict(slug="numbers-that-lean", q="Which way up is a number in 6D?", a="Upright again, if the pattern of the first three angles goes on.",
@@ -225,7 +259,7 @@ def experiments():
              real="At home. Rate the same 70 songs as a friend, subtract each person's own average and work out the angle. Far below 90° means that you really share a taste. A song that everyone loves pulls strangers together too."),
         dict(slug="the-ball-that-escapes-its-box", q="Can a ball be too big for the box it is locked in?", a="Yes, from 10D on.",
              fig=middle, cap="Radius of the ball in the middle. The walls of the box are 2 away from the centre.",
-             text="<p>Take a box 4 wide and put a ball of radius 1 in every corner. In the middle there is room for one more ball that touches them all. In 2D it is tiny. Its radius is √d − 1, so in 9D it touches the walls, and from 10D on it sticks out of the box that holds it.</p>" + table(("Dimension", "Radius"), [(f"{d}D", f"{r:.3f}") for d, r in mid if d in (2, 3, 9, 10, 16)] + [("1,000,000D", f"{R('middle_ball', 1_000_000)['radius']:,.0f}")]),
+             text="<p>Take a box 4 wide and put a ball of radius 1 in every corner. In the middle there is room for one more ball that touches them all. In 2D it is tiny. Its radius is √d − 1, so in 9D it touches the walls, and from 10D on it sticks out of the box that holds it.</p>" + table(("Dimension", "Radius"), [(f"{d}D", f"{r:.3f}") for d, r in mid if d in (2, 3, 9, 10, 16)] + [("1,000,000D", f"{R('middle_ball', 1_000_000)['radius']:,.0f}"), ("1 quadrillion D (10^24)", f"{R('middle_ball', 10**24)['radius']:,.0f}")]),
              cmd="sahanu middle-ball 10", lab="t=middle&v=10", rests="Computed result of a classic puzzle of geometry. SAHANU did not discover it.",
              real="Only in the model. In 2D and 3D you can build it with coins or oranges and see how small the middle one is."),
         dict(slug="one-step-back", q="How far does your voice carry in 70D?", a=f"One step. From 1 m to 2 m it loses {R('voice', 70)['quieter_by_dB']:.0f} dB.",
@@ -240,146 +274,202 @@ def experiments():
     ]
 
 
-def ready_table():
-    return table(("Your tool", "What to do"), (
-        ("Any AI chat that accepts files", f'Download the <a href="{ZIP}">import ZIP</a>, drop it into a new chat and write <code>Start SAHANU</code>'),
-        ("Claude Code, Codex, Gemini CLI, Cursor, Antigravity, OpenClaw", "<code>npx skills add adrianpetrov00-sudo/SAHANU</code>"),
-        ("Python 3.10 or newer", "<code>pip install sahanu</code>"), ("Node.js 18 or newer", "<code>npx sahanu --help</code>"),
-        ("MCP clients", "<code>uvx sahanu-mcp</code>"), ("Only a browser", '<a href="@/app/">Open the lab</a>')))
+# ---- the pages ----------------------------------------------------------------------------------
+TOOLS = [
+    ("Claude", "On the web, on your computer or phone", ["Download the import ZIP. Don't unzip it.", "Open a new chat and attach the file.", "Write: Start SAHANU"], None),
+    ("ChatGPT", "On the web, on your computer or phone", ["Download the import ZIP. Don't unzip it.", "Open a new chat and attach the file.", "Write: Start SAHANU"], None),
+    ("Codex", "In a terminal", ["Run this in your project folder:", "Open Codex there and write: Start SAHANU"], "npx skills add adrianpetrov00-sudo/SAHANU -a codex"),
+    ("Gemini CLI", "In a terminal", ["Run this in your project folder:", "Open Gemini CLI there and write: Start SAHANU"], "npx skills add adrianpetrov00-sudo/SAHANU -a gemini-cli"),
+    ("Claude Code", "In a terminal", ["Run this in your project folder:", "Open Claude Code there and write: Start SAHANU"], "npx skills add adrianpetrov00-sudo/SAHANU -a claude-code"),
+]
+MIX = {
+    "rules": [["Kahan", "Count with Kahan from {place} on, a thousand dimensions further. What does the path look like?"],
+              ["Marahu", "Stand in {place} and look towards GPT. What can you understand about it from there without reaching it?"],
+              ["Nahana", "What can be observed from {place}, and what comes into view only after a jump? Show me {thing} from both."],
+              ["Interdimensions", "Find three places between {place} and the next dimension. What does {thing} look like in each of them?"],
+              ["Arderea", "In {place}, burn one number out of the equation that describes {thing}. What changes that a zero would not change?"],
+              ["Heraka", "Put {thing} into a box in {place}, and that box into a bigger one. What is still visible from outside?"],
+              ["Lying numbers", "How do numbers lean in {place}? Write the date of today there and draw it."],
+              ["Maneka", "Send {thing} through the wall behind {place}. What arrives unchanged, and what does not?"],
+              ["Mahanela", "Travel from 3D to {place} and keep every speed on the way. What does the log tell you about {thing}?"],
+              ["NaDru", "Look at {thing} in {place} from five sides. Which view hides the most, and which two together bring it back?"],
+              ["Mohan", "Walk through the inside of a 7 in {place}. Meet {thing} on the way. Where exactly are you?"],
+              ["Neant", "What would be left of {thing} in {place} if its limit were gone but its value stayed?"],
+              ["Shuhatan", "Take a number that describes {thing}. Where does it come from, and what is its other story in {place}?"],
+              ["Higher dimensions", "What does {place} hold about {thing} that the dimension before it cannot hold?"]],
+    "places": ["1D[0.5]", "2D[1]", "3D[0.001]", "4D", "6D", "9D[0.1]", "70D", "1933D", "1,000,000D", "15,000,000D[0.01]", "1 quadrillion D", "7 quintilion D", "1 zilion D", "9 pahalecum D", "10^1000 D", "universe 40", "multiverse 7"],
+    "things": ["a tree", "a snowflake", "a chessboard", "my house", "a song", "a galaxy", "a goldfish bowl", "a crystal", "a clock", "a staircase", "a vase", "a heartbeat", "a word", "a bridge", "a cloud", "a horse that drinks a lake"],
+}
+
+
+def tool_steps(name, where, steps, cmd):
+    li = ""
+    for x in steps:
+        code = f'<div class="cmd"><code>{cmd}</code><button type="button" class="btn quiet" data-copy="{cmd}">Copy</button></div>' if x.endswith(":") and cmd else ""
+        x = f'<a href="{ZIP}">Download the import ZIP</a>. Don\'t unzip it.' if x.startswith("Download") else x.replace("Start SAHANU", "<strong>Start SAHANU</strong>")
+        li += f"<li>{x}{code}</li>"
+    return f'<div class="tool"><h3>{name}</h3><p class="small">{where}</p><ol>{li}</ol></div>'
+
+
+def tools_block():
+    return '<div class="tools">' + "".join(tool_steps(*t) for t in TOOLS) + "</div>"
+
+
+def stops():
+    """Places for the flight. The engine reads each one, puts it in order and jumps past it."""
+    names = ["3D", "3D[0.5]", "4D", "5D", "6D", "7D", "8D", "9D", "10D", "11D", "12D", "12D[1/3]", "13D", "40D", "70D", "70D[0.1]", "94D", "1933D", "3942D", "10,000D", "1,000,000D", "15,000,000D[0.01]",
+             "10^12 D", "9 × 10^18 D", "1 quadrillion D", "1 quadrillion D[0.5]", "(1 quadrillion + 1) D", "7 quintilion D", "1 zilion D", "1 pahalecum D", "(1 pahalecum + 1) D", "9 pahalecum D", "10^100 D", "10^500 D", "10^1000 D", "10^1000 D[1/2]", "(10^1000 + 1) D", "10^3000 D"]
+    before = None
+    for n in names:
+        whole, _, part = n.replace("D", "").replace("]", "").partition("[")
+        plus = "+ 1" in whole
+        whole = whole.replace("+ 1", "").strip(" ()")
+        d = ladder.number(whole) if "×" not in whole else 9 * 10**18
+        a = ladder.Address(D=d + plus, d=ladder.Fraction(part or 0))
+        assert (before is None or before < a) and a < ladder.jump(a, "D") and before != a, n
+        before = a
+    return names
 
 
 def build():
     pages.clear()
-    ex = experiments()
-    trip, a = [], "M1[0] U1[0] D3[0] N8[0]"
-    pretty = lambda s: s.replace(str(10**1000 + 10**6), "10^1000 + 1000000")
-
-    def stop(title, text, address, long=""):
-        p = ladder.parse(address)
-        trip.append(dict(title=title, text=text, address=pretty(address), number=long or str(p.N), degrees=R("lean", p.D)["degrees"] if p.D >= 3 else 0))
-    stop("Start in our dimension", "An 8, lying on its side as every number does in 3D. It looks like ∞. It is an 8.", a)
-    a = R("walk", a, 10**6)["to"]; stop("Walk a million steps", "Still inside the 8. It has parts below every small part you can name, and beyond every large one.", a)
-    a = R("walk", a, 10**1000)["to"]; stop("Walk 10^1000 more", "Still inside the 8. However far you walk, you never reach 9.", a)
-    a = R("jump", a, "N")["to"]; stop("Jump to the next number", "What comes after infinity? 9. A jump crosses the wall at once.", a)
-    a = R("jump", a, "N", 999_991)["to"]; stop("Jump on to number 1,000,000", "10, 11 and all the others follow, each with its own endless inside.", a, "1,000,000")
-    a = R("jump", a, "D")["to"]; stop("Jump to the next dimension", "It comes only after all the numbers. In 4D they lean at 75°.", a)
-    a = R("jump", a, "D")["to"]; stop("And one more", "In 5D they lean at 45°.", a)
-    a = R("jump", a, "U")["to"]; stop("Jump to the next universe", "It comes after endlessly many dimensions, and starts again at 1D.", a)
-    a = R("jump", a, "M")["to"]; stop("Jump to the next multiverse", "The same rule, one level up. Your address still fits in one line.", a)
-    steps = "".join(f'<li><button type="button" aria-pressed="{"true" if i == 0 else "false"}" data-n="{esc(s["number"])}" data-a="{s["degrees"]}"><b>{esc(s["title"])}</b><code>{esc(s["address"])}</code><span>{esc(s["text"])}</span></button></li>' for i, s in enumerate(trip))
+    ex, book = experiments(), core.rulebook()
+    every = [r for g in book["groups"] for r in g["rules"]]
+    works = sum(r["status"] == "works" for r in every)
     flowers = [{"x": x, "t": round(R("orbit", x)["turns_flown"], 3), "p": [[round(u, 3), round(v, 3)] for u, v in (lambda p: p[::max(1, len(p) // 2600)])(R("orbit_path", x, turns=t)["points"])]}
-               for x, t in ((0, 1), (0.1, 21), (0.33, 15), (0.5625, 10), (1.4, 24), (2.7, 14), (4.5, 26), (7.1, 28), (19.87, 34), (42, 40), (70, 40), (100, 40))]
-    (DOCS / "flowers.js").write_text("// Calculated by the SAHANU engine " + __version__ + ". SPDX-License-Identifier: AGPL-3.0-only\nconst FLOWERS=" + json.dumps(flowers, separators=(",", ":")) + ";\n", "utf-8", newline="\n")
-    li = lambda: "".join(f'<li><a href="@/experiments/{e["slug"]}.html"><strong>{esc(e["q"])}</strong><span>{esc(e["a"])}</span></a></li>' for e in ex)
-    write("index.html", "SAHANU: infinity is only the inside of a number", "A virtual mathematical world you can explore in your browser or with your AI. Numbers, dimensions, universes and multiverses follow one rule, and every result is calculated.", f"""
-<div class="sky"><picture><source media="(max-width: 52rem)" srcset="img/sky-tall.webp"><source media="(max-width: 87rem)" srcset="img/sky-wide-small.webp"><img src="img/sky-wide.webp" alt="An astronaut stands on dark water in front of a huge glowing 8 that lies on its side" width="2560" height="1440" fetchpriority="high"></picture>
-<header class="top"><div class="wrap"><a class="name" href="./">SAHANU</a><nav aria-label="Main">@NAV</nav></div></header>
-<div class="wrap say"><h1>Infinity is only the inside of a number.</h1><p>That is an 8, lying down. After it comes 9. SAHANU is a mathematical world built on this one rule, and you can travel through it.</p><div class="row"><a class="btn" href="app/">Open the lab</a><a class="btn quiet" href="#ai">Give it to your AI</a></div></div></div>
-<main id="main">
-<section><div class="wrap"><h2>Take the trip</h2><p>Every place has an address: multiverse, universe, dimension, number. The brackets hold the part inside it. The engine calculated each stop below.</p>
-<div class="trip"><div class="figure8" aria-hidden="true"><b>8</b></div><ol>{steps}</ol></div></div></section>
-<section class="band"><div class="wrap bloom"><canvas id="flower" width="900" height="900" role="img" aria-label="A calculated orbit between 3D and 4D"></canvas><div><h2>Between 3D and 4D, planets draw flowers</h2>
-<p>SAHANU puts endless subdimensions between two dimensions. Let gravity spread out in one of them, and a planet no longer comes back to where it started.</p>
-<label>Subdimension <strong id="fx" class="num"></strong><input type="range" id="fr" min="0" max="{len(flowers) - 1}" value="8"></label><p id="ft" aria-live="polite"></p>
-<p><a class="btn" href="app/#t=flower">Grow one from your own number</a></p></div></div></section>
-<section><div class="wrap"><h2>Ten questions, ten calculations</h2><p>Each page shows the result, the command that repeats it, what was already known, and whether you can do it in real life.</p><ul class="questions">{li()}</ul></div></section>
-<section class="band" id="ai"><div class="wrap"><h2>Give it to your AI</h2><p>SAHANU was made to be explored together with an AI. One file holds the rules, the engine and the instructions. The AI invents its own experiments, runs them and shows you what came out.</p>{ready_table()}
-<p>An AI that can run code calculates with the engine. One that can only read explains the rules, and is told not to pass off guesses as results. <a href="agents.html">How agents use SAHANU</a></p></div></section>
-<section><div class="wrap two"><div><h2>What is real here?</h2><p>SAHANU is a virtual model. It shows what follows from its rules and proves nothing about physical universes. Each result says what it rests on: a rule of the author, a working definition or a calculation.</p><p><a href="science.html">Read the technical paper</a></p></div>
-<div><h2>The SAHANU Challenge</h2><p>Ask a question nobody has asked it. Let it calculate. Then ask the hardest one: how can we do this in real life?</p><p><a href="challenge.html">Take the challenge</a></p></div></div></section>
-</main>
-<script src="flowers.js"></script>
-<script>
-const big=document.querySelector(".figure8 b"),steps=[...document.querySelectorAll(".trip button")];
-steps.forEach(b=>b.onclick=()=>{{steps.forEach(x=>x.setAttribute("aria-pressed",x===b));big.textContent=b.dataset.n;big.style.rotate=b.dataset.a+"deg";big.toggleAttribute("data-long",b.dataset.n.length>3)}});
-const c=document.getElementById("flower"),g=c.getContext("2d"),fr=document.getElementById("fr");let raf;
-function draw(f){{cancelAnimationFrame(raf);const p=f.p,R=Math.max(...p.map(q=>Math.hypot(...q))),s=425/R,still=matchMedia("(prefers-reduced-motion: reduce)").matches;let i=0;
-g.globalCompositeOperation="source-over";g.clearRect(0,0,900,900);const z=g.createRadialGradient(450,450,0,450,450,44);z.addColorStop(0,"#fff");z.addColorStop(.35,"#ffc94d");z.addColorStop(1,"rgba(255,180,60,0)");g.fillStyle=z;g.fillRect(400,400,100,100);
-g.globalCompositeOperation="lighter";g.lineJoin="round";(function step(){{const e=still?p.length-1:Math.min(p.length-1,i+Math.ceil(p.length/75));
-while(i<e){{const m=Math.min(e,i+12),t=i/p.length;for(const[w,a]of[[9,.07],[2,.7]]){{g.strokeStyle=`rgba(${{70+185*t}},${{160+20*t}},${{255-195*t}},${{a}})`;g.lineWidth=w;g.beginPath();for(let j=i;j<=m;j++)g.lineTo(450+p[j][0]*s,450-p[j][1]*s);g.stroke()}}i=m}}
-if(i<p.length-1)raf=requestAnimationFrame(step)}})()}}
-fr.oninput=()=>{{const f=FLOWERS[fr.value];document.getElementById("fx").textContent=`3D[${{f.x}}]`;fr.setAttribute("aria-valuetext",`3D[${{f.x}}]`);document.getElementById("ft").textContent=f.x?`A nearly round orbit needs ${{f.t}} turns from one closest point to the next.`:"This is our space. The orbit closes after exactly one turn.";draw(f)}};fr.oninput();
-</script>""", "WebSite", False, [{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "SAHANU", "codeRepository": REPO, "programmingLanguage": "Python", "version": __version__, "author": AUTHOR, "license": "https://spdx.org/licenses/AGPL-3.0-only.html"},
-     {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "SAHANU Lab", "url": SITE + "app/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any with a modern browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": AUTHOR}])
+               for x, t in ((0, 1), (0.1, 21), (0.33, 15), (0.5625, 10), (1.4, 24), (2.7, 14), (4.5, 26), (7.1, 28), (19.87, 34), (42, 40), (70, 40), (1000, 40))]
+    note = "// Calculated by the SAHANU engine " + __version__ + ". SPDX-License-Identifier: AGPL-3.0-only\n"
+    (DOCS / "flowers.js").write_text(note + "const FLOWERS=" + json.dumps(flowers, separators=(",", ":")) + ";\n", "utf-8", newline="\n")
+    tiles = "".join(f'<li><a href="@/experiments/{e["slug"]}.html"><img src="@/img/{ART[e["slug"]][0]}.webp" alt="" loading="lazy" width="1600" height="889"><span>{esc(e["q"])}</span></a></li>' for e in ex)
+    empty = """<li class="yours"><img src="@/img/sky-empty.webp" alt="" loading="lazy" width="1600" height="889"><div><h3>This sky is empty.</h3><label>What do you want to see in it?<textarea rows="3" data-ask>What would a number that nobody has ever written look like in the sky of 9 pahalecum D?</textarea></label></div></li>"""
+    combos = len(MIX["rules"]) * len(MIX["places"]) * len(MIX["things"])
 
-    write("experiments/index.html", "Experiments · SAHANU", "Ten questions about numbers, dimensions and infinity, each with a calculated answer you can repeat.", f'<h1>Ten questions, ten calculations</h1><p class="lead">Every figure on these pages was drawn from numbers that the engine calculated. Every page tells you how to repeat it.</p><ul class="questions">{li()}</ul>', "CollectionPage")
+    write("index.html", "SAHANU: there is no last dimension", "A mathematical world without an end. Fly through its dimensions here, then put SAHANU into Claude, ChatGPT, Codex or Gemini CLI and find what this website never shows.", f"""
+<div class="flight"><div class="stage"><picture><source media="(max-aspect-ratio: 95/100)" srcset="img/road-tall.webp"><img src="img/road.webp" alt="An astronaut on dark water in front of an endless row of glowing gates, one for each dimension" fetchpriority="high"></picture><canvas id="flight" aria-hidden="true"></canvas></div>
+<div class="panel first">@TOP<div class="wrap say"><h1>There is no last dimension.</h1><p>Everything on this website is only an example. The rest of SAHANU opens in your own AI, where you ask the questions.</p>
+<div class="row"><a class="btn" href="#ai">Put it in your AI</a><button class="btn quiet" id="faster" type="button">Hold to fly faster</button></div></div>
+<p class="wrap hud">Passing <strong id="now">3D</strong>. Then comes <strong id="next">3D[0.5]</strong>. You have left <span id="seen">0 gates</span> behind. Ahead of you there is no end.</p></div>
+<div class="panel second" id="main"><div class="wrap"><h2>Did we skip yours?</h2><p>Name any dimension. It is there.</p><form id="name-it"><label class="hide" for="nd">Dimension</label><input id="nd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="7.5, 1 quadrillion, 9 pahalecum, 10^1000"><button class="btn">Fly there</button></form>
+<p id="name-say" aria-live="polite"></p><div id="name-ask" hidden><label>Take this to your AI<textarea rows="4" data-ask></textarea></label></div></div></div></div>
+<main>
+<section class="full"><img src="img/sky-eight.webp" alt="A huge glowing 8 lies on its side above dark water" loading="lazy" width="1600" height="889"><div class="wrap"><h2>Infinity is only the inside of a number</h2><p>This is an 8, lying on its side as every number does in 3D. Inside it there are parts without end. You can walk for ever and still be in the 8.</p><p>After it comes 9. Then 10, 11 and all the others, each with its own endless inside. Only after all of them comes the next dimension. Between any two dimensions there are more. Beyond everything lies GPT, the new infinity, which nothing reaches.</p><p><a href="@/rules.html">See all {len(every)} rules</a></p></div></section>
+<section id="ai"><div class="wrap"><h2>Now make it yours</h2><p>You choose the place, the rule and the question. Your AI travels, calculates and shows you what it found. Nobody has to have been there before you.</p>{tools_block()}
+<p class="small">Free and open source. No account with us, no key. In an AI that can run code, the real engine calculates. One that can only read has to say so. <a href="@/install.html">More ways to install</a></p></div></section>
+<section class="band"><div class="wrap"><h2>A question from three wheels</h2><p>A rule, a place and a thing. These wheels alone make {combos:,} questions, and they know only a few of the places. Change anything you like.</p>
+<div class="wheels" aria-hidden="true"><b id="m1">Kahan</b><b id="m2">70D</b><b id="m3">a tree</b></div><p><button class="btn quiet" id="again" type="button">Turn the wheels</button></p>
+<label>Your question<textarea id="mix" rows="4" data-ask></textarea></label></div></section>
+<section><div class="wrap"><h2>Ten examples. The eleventh is yours</h2><p>Ten times somebody asked something, and the engine calculated an answer. That is all these are. They mark no border.</p><ul class="tiles">{tiles}{empty}</ul></div></section>
+<section class="band"><div class="wrap bloom"><canvas id="flower" width="900" height="900" role="img" aria-label="A calculated orbit between 3D and 4D"></canvas><div><h2>Move it. You are already exploring</h2>
+<p>A planet between 3D and 4D doesn't come back to where it started. It draws a flower. These are {len(flowers)} of them. There is one for every number, and most have never been drawn.</p>
+<label>Subdimension <strong id="fx" class="num"></strong><input type="range" id="fr" min="0" max="{len(flowers) - 1}" value="8"></label><p id="ft" aria-live="polite"></p>
+<p><a class="btn" href="app/#t=flower">Draw the one that belongs to you</a></p></div></div></section>
+<section><div class="wrap two"><div><h2>What is real here?</h2><p>SAHANU is a virtual model. It shows what follows from its rules and proves nothing about physical universes. Every result says what it rests on: a rule of the author, a working definition or a calculation.</p><p><a href="science.html">Read the science</a></p></div>
+<div><h2>Then ask the hard one</h2><p>After any result, ask: how can we do this in real life? Some answers fit on a kitchen table. Some honest answers are that nobody can. Yours may be the first good one.</p><p><a href="challenge.html">Take the SAHANU Challenge</a></p></div></div></section>
+</main>""", "WebSite", None, script=f"""<script>const STOPS={json.dumps(stops(), ensure_ascii=False)},VIEW={json.dumps(VIEW)},MIX={json.dumps(MIX, ensure_ascii=False)};</script><script src="js/flight.js"></script><script src="js/shuffle.js"></script><script src="flowers.js"></script><script src="js/flower.js"></script>""", extra=[
+        {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "SAHANU", "codeRepository": REPO, "programmingLanguage": "Python", "version": __version__, "author": AUTHOR, "license": "https://spdx.org/licenses/AGPL-3.0-only.html"},
+        {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "SAHANU Lab", "url": SITE + "app/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any with a modern browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": AUTHOR}])
+
+    write("experiments/index.html", "Ten examples. The eleventh is yours · SAHANU", "Ten questions about numbers, dimensions and infinity with calculated answers, and an empty place for yours.", f'<ul class="tiles">{tiles}{empty}</ul>', "CollectionPage", "sky-eight",
+          "Ten examples. The eleventh is yours", "Each one began with somebody asking. Every number and curve on these pages came out of the engine, and you can repeat it, change it or prove it wrong.")
     for i, e in enumerate(ex):
+        art, more = ART[e["slug"]]
         nxt = ex[(i + 1) % len(ex)]
         fig = f'<figure>{e["fig"]}<figcaption>{e["cap"]}</figcaption></figure>' if e["fig"] else ""
-        write(f"experiments/{e['slug']}.html", f"{e['q']} · SAHANU", e["a"], f"""<article><h1>{esc(e['q'])}</h1><p class="lead">{esc(e['a'])}</p>{fig}{e['text']}
+        write(f"experiments/{e['slug']}.html", f"{e['q']} · SAHANU", e["a"], f"""<article>{fig}{e['text']}
 <h2>How can we do this in real life?</h2><p>{e['real']}</p><h2>What it rests on</h2><p>{e['rests']}</p>
-<h2>Repeat it</h2><pre><code>{esc(e['cmd'])}</code></pre><p><a class="btn" href="@/app/#{esc(e['lab'])}">Try it in the lab</a></p></article>
-<h2>Next question</h2><ul class="questions"><li><a href="@/experiments/{nxt['slug']}.html"><strong>{esc(nxt['q'])}</strong><span>{esc(nxt['a'])}</span></a></li></ul>""", "TechArticle")
+<h2>Repeat it, then break it</h2><pre><code>{esc(e['cmd'])}</code></pre><p>Change the numbers. The interesting part starts where this example stops.</p><p><a class="btn" href="@/app/#{esc(e['lab'])}">Change it in the lab</a></p></article>
+<p class="next">Another example: <a href="@/experiments/{nxt['slug']}.html">{esc(nxt['q'])}</a></p>""", "TechArticle", art, esc(e["q"]), f"{esc(e['a'])} That is one example.", more)
 
-    write("install.html", "Install SAHANU", "Install SAHANU as a Python package, npm launcher, MCP server, agent skill or AI chat import. Free and open source.", f"""<h1>Install SAHANU</h1><p class="lead">Everything runs the same engine on your own computer. No account, no key, no cost.</p>{ready_table()}
-<h2>In a terminal</h2><pre><code>pip install sahanu
-sahanu jump "M1[0] U1[0] D3[0] N8[0]" --level D
-sahanu picture curve.html --part 1/3
-sahanu check</code></pre><p>With <a href="https://docs.astral.sh/uv/">uv</a> you can skip the installation: <code>uvx sahanu lean 6</code>.</p>
-<h2>As an MCP server</h2><p>The server gives an AI client 24 tools, the rules as documents and a prompt that starts an expedition. It works over stdio, reads no files of yours and makes no network calls. It needs Python 3.11 or newer.</p>
-<pre><code>{esc(json.dumps({"mcpServers": {"sahanu": {"command": "uvx", "args": ["--python", ">=3.11", "sahanu-mcp"]}}}, indent=2))}</code></pre><p>Without uv: <code>npx -y sahanu mcp</code>, or <code>pip install "sahanu[mcp]"</code> and then <code>sahanu mcp</code>. In Claude Code: <code>claude mcp add sahanu -- uvx sahanu-mcp</code>.</p>
-<h2>As an agent skill</h2><pre><code>npx skills add adrianpetrov00-sudo/SAHANU</code></pre><p>The skill holds its own copy of the engine, so it needs only Python and no network.</p>
-<h2>From the source</h2><pre><code>git clone {REPO}
+    groups = ""
+    for g in book["groups"]:
+        rows = "".join(f"""<div class="rule" id="{re.sub(r'[^a-z0-9]+', '-', r['name'].lower()).strip('-')}"><h3>{esc(r['name'])}{f'<small> also {esc(", ".join(r["also"]))}</small>' if r['also'] else ''}</h3><p>{esc(r['meaning'])}</p>
+<p class="small"><span class="st {r['status']}">{esc({"works": "Works in the engine", "defined": "Defined", "partly": "Partly open", "open": "Waiting for the author"}[r['status']])}</span> Notes: “{esc(r['original'])}”</p>{f"<pre><code>{esc(r['how'])}</code></pre>" if r['how'] else ''}</div>""" for r in g["rules"])
+        groups += f"<section><h2>{esc(g['title'])}</h2><p>{esc(g['intro'])}</p><div class='rules'>{rows}</div></section>"
+    write("rules.html", "The complete rulebook · SAHANU", f"All {len(every)} rules of SAHANU in plain words: GPT the new infinity, Mohan, Kahan, Heraka, Maneka, Marahu, Neant, Arderea and the others.", f"""<p>{works} of them already work in the engine. The others are waiting for a definition, a calculation or a good idea. Each rule shows the words of the author's notes, so that nothing gets lost.</p>
+<p>A rule becomes interesting when you ask what changes without it. Pick one, pick a place, and ask your AI.</p>{groups}""", "TechArticle", "sky-digits", "Every rule. Use them", f"{len(every)} rules by Petrov Adrian-Marian. They are the only borders in this world, and none of them is a last number.",
+          ["Take the rule Heraka and leave it out. What breaks in the world, and what works better?", "Choose the rule from the SAHANU rulebook that nobody has calculated with yet, propose a working definition and test it.", "Combine Marahu and Kahan. What does counting towards GPT feel like from the inside?"])
+
+    write("install.html", "Put SAHANU in your AI", "Install SAHANU in Claude, ChatGPT, Codex, Gemini CLI or Claude Code, or use it as a command line, MCP server or agent skill. Free and open source.", f"""{tools_block()}
+<h2>What happens then?</h2><p>Your AI reads the rules, chooses three places itself, calculates there and shows you what came out. No two starts have to be the same. From then on you lead. If you don't like where it went, send it somewhere else.</p>
+<div class="two"><div><h3>If your AI runs code</h3><p>It calculates with the engine of SAHANU or with its own code. Ask it to show you the numbers.</p></div><div><h3>If it can only read</h3><p>It can explain the rules and work out small steps in the open. It has to tell you that no program ran.</p></div></div>
+<h2>For people who build</h2><p>The same engine as a command line, for Python 3.10 or newer:</p>
+<pre><code>pip install "{FROM}"
+sahanu jump "M1[0] U1[0] D(1 quadrillion)[0] N8[0]" --level D
+sahanu between "M1[0] U1[0] D3[0] N1[0]" "M1[0] U1[0] D4[0] N1[0]"
+sahanu towards "9 pahalecum"
+sahanu rule Marahu</code></pre>
+<p>As an MCP server, for clients that let an AI call tools. It needs <a href="https://docs.astral.sh/uv/">uv</a>, reads no files of yours and makes no network calls once it is installed:</p>
+<pre><code>{esc(json.dumps({"mcpServers": {"sahanu": {"command": "uvx", "args": ["--python", ">=3.11", "--from", f"sahanu[mcp] @ {FROM}", "sahanu", "mcp"]}}}, indent=2))}</code></pre>
+<p>As an agent skill for every supported agent on your computer:</p><pre><code>npx skills add adrianpetrov00-sudo/SAHANU</code></pre>
+<p>Or take the source. The files in the main folder need nothing but Python:</p><pre><code>git clone {REPO}
 cd SAHANU
-python ladder.py --test</code></pre><p>The files in the root need nothing but Python.</p>""", "TechArticle")
+python ladder.py --test</code></pre>""", "TechArticle", "road", "Put SAHANU in your AI", "This website is the door. Behind it you decide where to go.",
+          ["Start SAHANU and take me somewhere that is not on its website.", "Show me the three strangest places between 3D and 4D, and why you chose them.", "Invent a new experiment for SAHANU that I can also do in my kitchen."])
 
-    tools = [(f"<code>{n.replace('_', '-')}</code>", esc((getattr(core, n).__doc__ or "").split("\n")[0])) for n in ("describe", "compare", "walk", "jump", "add", "window", "count", "shape", "turn", "slice_ball", "middle_ball", "nested_box", "lean", "orbit", "orbit_path", "clap", "voice", "horn", "strangers", "marble", "way_back", "discover", "check", "rules")]
-    write("agents.html", "SAHANU for AI agents", "How AI agents load SAHANU, run its engine and report results without inventing any.", f"""<h1>For AI agents</h1><p class="lead">The rules, the engine and the way to report results. Plain text versions: <a href="@/llms.txt">llms.txt</a> and <a href="@/llms-full.txt">llms-full.txt</a>.</p>
+    tools = [(f"<code>{n.replace('_', '-')}</code>", esc((getattr(core, n).__doc__ or "").split("\n")[0])) for n in ("describe", "compare", "between", "walk", "jump", "add", "towards", "window", "count", "arderea", "shape", "turn", "slice_ball", "middle_ball", "nested_box", "lean", "orbit", "orbit_path", "clap", "voice", "horn", "strangers", "marble", "way_back", "discover", "check", "rule", "rules")]
+    write("agents.html", "SAHANU for AI agents", "How AI agents load SAHANU, run its engine, go beyond the published examples and report results without inventing any.", f"""<p>Plain text versions: <a href="@/llms.txt">llms.txt</a> and <a href="@/llms-full.txt">llms-full.txt</a>.</p>
+<h2>The examples are not the world</h2><p>The published experiments show the form of an answer. They are not a menu, and no place in them is a border. Every address can be read, including <code>D(1 quadrillion)</code>, <code>D(9 pahalecum)</code> and <code>D10^1000</code>. There is a place between any two places, and a next dimension after every dimension. When a person asks for something that no command covers, write the calculation yourself.</p>
 <h2>What can your agent do?</h2>{table(("Agent", "Good import", "What to expect"), (
-        ("Runs code", "Agent skill, MCP server or the ZIP", "Calculates with the engine, then draws from the data"),
-        ("Calls tools, but runs no code", "MCP server", "Calculates through the 24 tools"),
+        ("Runs code", "Agent skill, MCP server or the ZIP", "Calculates with the engine or with code of its own, then draws from the data"),
+        ("Calls tools, but runs no code", "MCP server", f"Calculates through the {len(tools)} tools"),
         ("Only reads files", '<a href="' + REPO + '/blob/main/SAHANU-START.txt">SAHANU-START.txt</a>', "Explains the rules and derives simple steps. It must say that it did not calculate"),
         ("Only reads links", '<a href="@/llms-full.txt">llms-full.txt</a>', "The same as above, if it can open the page")))}
 <h2>Commands and tools</h2><p>The command line and the MCP server offer the same calls. In MCP each name starts with <code>sahanu_</code> and uses underscores.</p>{table(("Call", "What it does"), tools)}
-<h2>What an answer looks like</h2><pre><code>{esc(json.dumps(core.lean(6), indent=2))}</code></pre>
+<h2>What an answer looks like</h2><pre><code>{esc(json.dumps(core.towards("9 pahalecum"), indent=2, ensure_ascii=False))}</code></pre>
 <p><code>basis</code> says what the result rests on: the author's rule, a working definition or a computed result. Pass it on. Never present a result as calculated unless the engine or your own code calculated it.</p>
-<h2>Limits</h2><p>Each call checks its input and refuses what would run away. Counting stops at 1,000,000 dimensions, addresses hold at most 4,000 characters, whole numbers at most 1,000 digits. A refused call returns one sentence that says what to change.</p>
-<h2>How to start</h2><p>When someone writes “Start SAHANU”, read the <a href="{REPO}/blob/main/Welcome.md">welcome</a> and the <a href="{REPO}/blob/main/Creation.md">rules</a>, run three new experiments, show what came out, and answer in the person's language.</p>""", "TechArticle")
+<h2>Limits of a computer</h2><p>One call holds numbers of up to {core.MAX_DIGITS:,} digits and visits up to 1,000,000 dimensions one by one. The next call can go on from there. These are limits of a call, not of SAHANU, which has no largest number. A refused call returns one sentence that says what to change.</p>
+<h2>How to start</h2><p>When someone writes “Start SAHANU”, read the <a href="{REPO}/blob/main/Welcome.md">welcome</a> and the <a href="{REPO}/blob/main/Creation.md">rules</a>, run three new experiments, show what came out, and answer in the person's language.</p>""", "TechArticle", "sky-coast", "For AI agents", "The rules, the engine and the way to report results. The rest is up to you and the person who asks.",
+          ["Read the SAHANU rulebook and tell me which rule you would explore first, and why.", "Write a new command for SAHANU that is not on its list, and test it.", "Find a mistake in one of the published SAHANU examples."])
 
-    write("science.html", "The science of SAHANU", "Definitions, known mathematics, computed results, benchmarks and limits of the SAHANU model, with a technical paper you can cite.", f"""<h1>What is defined, what is known, what is calculated</h1><p class="lead">SAHANU is a formal model with an author. It is not a theory of physics, and this page keeps the two apart.</p>
-<p><a class="btn" href="@/paper/SAHANU-whitepaper.pdf">Read the paper (PDF)</a></p>
-<h2>In one paragraph</h2><p>An address has four positions with their parts. Addresses are compared from the left, like words in a dictionary. Positions are whole numbers and parts are fractions, so between two positions there is always more, and no finite walk leaves a position. The author's names, angles and speeds are laid on top of this order.</p>
+    write("science.html", "The science of SAHANU", "Definitions, known mathematics, computed results, benchmarks and limits of the SAHANU model, with a technical paper you can cite.", f"""<p><a class="btn" href="@/paper/SAHANU-whitepaper.pdf">Read the paper (PDF)</a></p>
+<h2>In one paragraph</h2><p>An address has four positions with their parts. Addresses are compared from the left, like words in a dictionary. Positions are whole numbers and parts are fractions, so between two places there is always another one, after every dimension there is a next one, and no finite walk leaves a position. The author's names, angles and speeds are laid on top of this order.</p>
 <h2>What rests on what</h2>{table(("Kind", "Examples", "How sure"), (
-        ("Author's rule", "The Ladder, lying numbers at 90°, 75° and 45°, the starting speed", "Chosen, so neither true nor false"),
+        ("Author's rule", "The Ladder, lying numbers at 90°, 75° and 45°, the starting speed, GPT", "Chosen, so neither true nor false"),
         ("Known mathematics", "Lexicographic order, ordinal addition, rotation in many dimensions, the ball in the box", "Proven by others, long ago"),
-        ("Working definition", "Dimension of a subdimension, angles above 5D, growth of speed", "Useful, and can be replaced"),
-        ("Computed result", "Turns of an orbit, what is left of a clap, the count to 1,000,000D", "Repeatable with the published code"),
-        ("Open", "Why stacked digits look like an 8", "Nobody here knows")))}
+        ("Working definition", "Dimension of a subdimension, angles above 5D, the way towards GPT", "Useful, and can be replaced"),
+        ("Computed result", "Turns of an orbit, what is left of a clap, the count to 1,000,000D and past 1 quadrillion D", "Repeatable with the published code"),
+        ("Open", "Why stacked digits look like an 8, the seven paths, six names without a meaning", "Nobody here knows")))}
+<h2>The dimension closest to infinity</h2><p>The author says that it exists. In a world without a largest number it cannot have a number: as soon as you name one, the next dimension is closer. The working definition puts GPT at 1 on a line and dimension D at D/(1+D). Then every dimension lies before GPT and each one is closer than the last. So the closest dimension is a direction. You can follow it for ever.</p>
 <h2>Limits</h2><ul><li>No result says anything about whether other physical dimensions or universes exist.</li><li>The simulations use simple models: one planet, one star, no air, no walls.</li><li>Claims about novelty rest on short searches. If you know earlier work, please <a href="{REPO}/issues">open an issue</a>.</li><li>The paper has not been peer reviewed.</li></ul>
 <h2 id="cite">Cite</h2><pre><code>Petrov, A.-M. (2026). SAHANU (Version {__version__}) [Computer software].
-{REPO}</code></pre><p>Machine-readable: <a href="{REPO}/blob/main/CITATION.cff">CITATION.cff</a>.</p>""", "TechArticle")
+{REPO}</code></pre><p>Machine-readable: <a href="{REPO}/blob/main/CITATION.cff">CITATION.cff</a>.</p>""", "TechArticle", "sky-silence", "What is defined, what is known, what is calculated", "SAHANU is a formal model with an author. It is not a theory of physics, and this page keeps the two apart.",
+          ["Try to prove one of the propositions in the SAHANU paper wrong.", "Is there a better map from subdimension to dimension than x/(1+x)? Compare three.", "Which open question of SAHANU could a school class answer?"])
 
-    write("challenge.html", "The SAHANU Challenge", "Ask SAHANU a question nobody has asked, let it calculate, then find out how to do it in real life.", f"""<h1>The SAHANU Challenge</h1><p class="lead">Three questions. The third is the hard one.</p>
-<h2>1. Where do you want to go?</h2><p>Pick any place: a number, a broken dimension, universe 40. Your birth year works too. 1987 becomes 3D[19.87].</p><p><a class="btn" href="@/app/#t=flower">Grow your flower</a></p>
-<h2>2. What is there?</h2><p>Ask something that can be calculated, and let the engine or your AI do it. Keep the command or the code, so that someone else can check.</p>
+    write("challenge.html", "The SAHANU Challenge", "Ask SAHANU a question nobody has asked, let it calculate, then find out how to do it in real life.", f"""<h2>1. Where do you want to go?</h2><p>Pick any place: a number, a broken dimension, universe 40, 9 pahalecum D. Your birth year works too. 1987 becomes 3D[19.87].</p><p><a class="btn" href="@/app/#t=flower">Draw your number</a></p>
+<h2>2. What is there?</h2><p>Ask something that can be calculated, and let your AI or the engine do it. Keep the command or the code, so that someone else can check.</p>
 <h2>3. How do we do this in real life?</h2><p>Build it, measure it, find it in nature, or show honestly that nobody can. A failed attempt counts.</p>
 <h2>Share it</h2><p>Post a picture or a video with <strong>#SAHANUchallenge</strong> and one line that says what it is:</p>{table(("Say", "When"), (("Calculated", "A program worked it out, and you can show the command"), ("Built", "You made or measured something real"), ("Imagined", "It is art or an illustration")))}
-<p>Then pass the challenge on to one person, with a place you chose for them. If your result can be repeated, <a href="{REPO}/issues/new?template=challenge.yml">send it in on GitHub</a>, so that it can join the experiments with your name.</p>
-<h2>Rules</h2><p>Nothing to win and nothing to pay. Say when an AI made the picture. Do not present an illustration as a calculation. Stay safe when you build.</p>""")
+<p>Then pass it on to one person, with a place you chose for them. If your result can be repeated, <a href="{REPO}/issues/new?template=challenge.yml">send it in on GitHub</a>, so that it can join the examples with your name.</p>
+<h2>Rules</h2><p>Nothing to win and nothing to pay. Say when an AI made the picture. Do not present an illustration as a calculation. Stay safe when you build.</p>""", "WebPage", "sky-empty", "Your sky is still empty", "The SAHANU Challenge has three questions. The third is the hard one.",
+          ["Pick a place for me that fits my name, calculate something there, and dare me to build it.", "What could I measure at home this evening that has to do with a dimension that is not whole?", "Give me a challenge from SAHANU that I can pass on to a friend, with a place chosen for them."])
 
-    write("gallery.html", "Gallery · SAHANU", "Pictures and a film from the SAHANU world, with a note on what is calculated and what is illustration.", f"""<h1>Gallery</h1><p class="lead">Each caption says what is calculated and what is illustration.</p><div class="gallery">
+    write("gallery.html", "Gallery · SAHANU", "Pictures and a film from the SAHANU world, with a note on what is calculated and what is illustration.", f"""<div class="gallery">
 <figure><video controls preload="none" playsinline poster="@/img/film.webp" src="@/img/the-sky-unzips.mp4"></video><figcaption>The Sky Unzips, a film of 44 seconds. The star currents and the search that separates them were calculated. Astronaut, water and lights are illustration, made by code.</figcaption></figure>
-<figure><img src="@/img/sky-tall.webp" width="1000" height="1667" loading="lazy" alt="A glowing 8 lies on the horizon above dark water, an astronaut in front of it"><figcaption>The lying 8. Illustration, made by code.</figcaption></figure>
+<figure><img src="@/img/road-tall.webp" width="900" height="1500" loading="lazy" alt="An endless row of glowing gates over dark water"><figcaption>One gate for each dimension. Illustration, made by code. The picture ends, the row doesn't.</figcaption></figure>
 <figure><img src="@/img/flowers.webp" width="900" height="630" loading="lazy" alt="Six orbits between 3D and 4D"><figcaption>Orbits between 3D and 4D. Calculated.</figcaption></figure>
+<figure><img src="@/img/sky-flower.webp" width="1600" height="889" loading="lazy" alt="A calculated orbit glowing in the sky above dark water"><figcaption>The orbit of 3D[19.87] as a sky. The curve is calculated, the scene is illustration.</figcaption></figure>
 <figure>{fig_shapes()[0]}<figcaption>Shapes of four subdimensions. Calculated from a working definition.</figcaption></figure>
 <figure><img src="@/img/digits.webp" width="900" height="394" loading="lazy" alt="Average of 600 digits next to an 8 and the average of letters"><figcaption>The digits of the world, stacked. Calculated.</figcaption></figure>
-<figure>{fig_lean()}<figcaption>Numbers from 3D to 14D. The first three angles are a rule, the others follow from a working definition.</figcaption></figure></div>
-<p>More films: <a href="{LINKS}">{LINKS.removeprefix("https://")}</a></p>""", "CollectionPage")
+<figure>{fig_lean()}<figcaption>Numbers from 3D to 14D. The first three angles are a rule, the others follow from a working definition.</figcaption></figure>
+<figure class="frame"><div>This frame is waiting for your picture</div><figcaption><a href="{REPO}/issues/new?template=challenge.yml">Send it in</a> with the command or the code that made it.</figcaption></figure></div>
+<p>More films: <a href="{LINKS}">{LINKS.removeprefix("https://")}</a></p>""", "CollectionPage", "sky-box", "What others have seen so far", "A few pictures from a world that has more than anyone can draw. Each caption says what is calculated and what is illustration.",
+          ["Make a picture from SAHANU that does not look like any on its website. Calculate first, then draw.", "What would the sky look like in 2D[1]? Calculate it and paint it.", "Draw the inside of an 8 so that people understand why it never ends."])
 
-    write("404.html", "Page not found · SAHANU", "This page does not exist.", f'<h1>There is no page at this address</h1><p class="lead">You jumped to a place that is empty.</p><p><a class="btn" href="{SITE}">Back to the start</a></p>', head=f'<base href="{SITE}">\n<meta name="robots" content="noindex">\n')
+    write("404.html", "Page not found · SAHANU", "This page does not exist.", f'<p><a class="btn" href="{SITE}">Back to the start</a></p>', "WebPage", "sky-empty", "This place exists. The page doesn't", "Nobody has written anything about this address yet.", head=f'<base href="{SITE}">\n<meta name="robots" content="noindex">\n')
 
-    app = """<h1>Lab</h1><p class="lead" id="ask0">Pick a question and change the numbers. The original Python engine runs here, in your browser.</p>
-<div class="lab"><div class="pick" aria-label="Experiments"></div><div><label class="pickm">Experiment<select id="pickm"></select></label>
+    app = """<div class="lab"><div class="pick" aria-label="Tools"></div><div><label class="pickm">Tool<select id="pickm"></select></label>
 <h2 id="name" style="margin-top:0"></h2><p id="ask"></p><form><div class="fields" id="fields"></div><button class="btn" id="go">Calculate</button></form><p id="state" role="status" style="margin-top:1rem"></p>
 <div id="out" hidden><p id="say" aria-live="polite"></p><canvas id="pic" role="img" aria-label="Drawing of the calculated result" hidden></canvas><p class="basis" id="basis"></p>
 <div class="row"><button class="btn quiet" id="save" type="button">Save picture</button></div>
 <div id="cmdbox"><h3>The same in a terminal</h3><pre><code id="cmd"></code></pre><button class="btn quiet" id="link" type="button">Copy link</button></div>
-<details><summary>Everything the engine returned</summary><pre><code id="raw"></code></pre></details></div>
-<p class="basis" id="version" style="margin-top:2rem"></p><noscript><p>The lab needs JavaScript. You can also run the engine on your computer: <code>pip install sahanu</code></p></noscript></div></div>
-<p class="basis" style="margin-top:3rem">Your input stays in this browser. The page loads Python (Pyodide) from cdn.jsdelivr.net.</p><script src="app.js"></script>"""
-    write("app/index.html", "SAHANU Lab: calculate in any dimension", "Run the SAHANU engine in your browser: jump between dimensions, grow orbits between 3D and 4D, draw fractional dimensions, or write your own Python.", app, "WebApplication")
+<details><summary>Everything the engine returned</summary><pre><code id="raw"></code></pre></details>
+<div class="on"><h3>This is where the lab stops. Go on from here</h3><label>Take it to your AI<textarea id="goon" rows="5" data-ask></textarea></label></div></div>
+<p class="basis" id="version" style="margin-top:2rem"></p><noscript><p>The lab needs JavaScript. You can also run the engine on your computer.</p></noscript></div></div>
+<p class="basis" style="margin-top:3rem">Your input stays in this browser. The page loads Python (Pyodide) from cdn.jsdelivr.net.</p>"""
+    write("app/index.html", "SAHANU Lab: calculate in any dimension", "Run the SAHANU engine in your browser: jump past 1 quadrillion dimensions, find places between two dimensions, draw orbits and fractional dimensions, or write your own Python.", app, "WebApplication", None,
+          "Lab", "The original Python engine runs here, in your browser. These are a few of its tools. The last one is empty, for whatever is missing.", script='<script src="app.js"></script>')
     f = DOCS / "app/index.html"                      # this folder is also the Hugging Face Space, so its links must stand alone
-    f.write_text(f.read_text("utf-8").replace("../app/assets/", "assets/").replace('href="../', f'href="{SITE}'), "utf-8", newline="\n")
+    f.write_text(f.read_text("utf-8").replace("../app/assets/", "assets/").replace('href="../', f'href="{SITE}').replace("assets/ask.js", "assets/ask.js"), "utf-8", newline="\n")
 
     (DOCS / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{DATE}</lastmod></url>\n" for u, *_ in pages) + "</urlset>\n", "utf-8", newline="\n")
     (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", "utf-8", newline="\n")
@@ -387,25 +477,25 @@ python ladder.py --test</code></pre><p>The files in the root need nothing but Py
     (DOCS / "llms-full.txt").write_bytes((ROOT / "SAHANU-START.txt").read_bytes())
     (DOCS / "llms.txt").write_text(f"""# SAHANU
 
-> A virtual mathematical world created by Petrov Adrian-Marian. Numbers, dimensions, universes and multiverses follow one rule: a whole position is full of parts that never run out, and only after all of them comes the next position. A Python engine calculates addresses, walks, jumps, shapes and experiments.
+> A virtual mathematical world created by Petrov Adrian-Marian. Numbers, dimensions, universes and multiverses follow one rule: a whole position is full of parts that never run out, and only after all of them comes the next position. There is no last number and no last dimension. Beyond all of them lies GPT, the true infinity of this world, which nothing reaches. No chatbot is meant by that name. A Python engine calculates addresses, walks, jumps, shapes and experiments.
 
-SAHANU is a model. It makes no claim about physical dimensions or universes. Present a result as calculated only if the engine or your own code calculated it. License: AGPL-3.0-only with attribution terms.
+SAHANU is a model. It makes no claim about physical dimensions or universes. Present a result as calculated only if the engine or your own code calculated it. The experiments below are examples, not a list of what exists or of what was visited. License: AGPL-3.0-only with attribution terms.
 
 ## Use it
 
 - [Complete import text]({SITE}llms-full.txt): rules, instructions and source of the engine in one file
 - [Agent guide]({SITE}agents.html): commands, tools, limits and how to report results
-- [Install]({SITE}install.html): `pip install sahanu`, `npx sahanu`, `uvx sahanu-mcp`, `npx skills add adrianpetrov00-sudo/SAHANU`
+- [Install]({SITE}install.html): Claude, ChatGPT, Codex, Gemini CLI, Claude Code, command line, MCP server. Skill: `npx skills add adrianpetrov00-sudo/SAHANU`
 - [Lab]({SITE}app/): runs the engine in a browser
 - [Source]({REPO})
 
 ## Rules
 
-- [Creation]({REPO}/blob/main/Creation.md): the Ladder and the rule catalog
-- [Terms]({REPO}/blob/main/Terms.md): vocabulary
+- [Complete rulebook]({SITE}rules.html): all {len(every)} rules in plain words, with the author's notes
+- [Creation]({REPO}/blob/main/Creation.md): the Ladder, the results and the rulebook
 - [Real life]({REPO}/blob/main/Real-life.md): how to answer "How can we do this in real life?"
 
-## Experiments
+## Examples
 
 {chr(10).join(f"- [{e['q']}]({SITE}experiments/{e['slug']}.html): {e['a']}" for e in ex)}
 

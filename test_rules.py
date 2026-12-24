@@ -6,7 +6,7 @@
 """Rules must not get lost again. Each one has to be present in Creation.md and in both AI files."""
 from pathlib import Path
 from zipfile import ZipFile
-import unittest
+import json, unittest
 
 ROOT = Path(__file__).resolve().parent
 RULES = {
@@ -26,7 +26,7 @@ WORDS = ("Mohan", "Mohanka", "Arderea", "Huhank", "Hahank", "Shanaru", "Heraka",
          "Manara", "Mahanna", "Nahana", "NaDru", "Kahan", "Sarcan", "Manerul", "Mahanela", "Maneka", "Pahane",
          "Hahanu", "Mahantkara", "Bahadku", "Tehana", "Bahanu", "Shahanke", "Tanka", "Jhana", "Kanha", "Kanaru",
          "Mahafu", "MHanu", "Marahu", "Canesu", "Suhana", "Cuhanaru", "Neant", "GPT/GBT", "Pahanc", "Muhaha",
-         "Gorilion", "Shuhatan", "Mahadecu", "Mohatcher", "Menharekushu", "adscareche", "Shahanecu", "Mohapche",
+         "Pahalecum", "Shuhatan", "Mahadecu", "Mohatcher", "Menharekushu", "adscareche", "Shahanecu", "Mohapche",
          "hetkanasarvuku")
 
 
@@ -40,6 +40,20 @@ class RulesTest(unittest.TestCase):
             for rule, sentence in RULES.items():
                 with self.subTest(file=name, rule=rule):
                     self.assertIn(sentence, text)
+
+    def test_rulebook_is_complete(self):
+        book = json.loads((ROOT / "rulebook.json").read_text(encoding="utf-8"))
+        rules = [r for g in book["groups"] for r in g["rules"]]
+        creation = (ROOT / "Creation.md").read_text(encoding="utf-8")
+        text = " ".join((creation + (ROOT / "Terms.md").read_text(encoding="utf-8")).split())
+        names = " ".join([r["name"] + " " + " ".join(r["also"]) for r in rules]).lower()
+        for word in WORDS:
+            with self.subTest(word=word):
+                self.assertIn(word.lower().split("/")[0], names)
+        for r in rules:
+            with self.subTest(rule=r["name"]):
+                self.assertIn(f"| **{r['name']}**", creation)
+                self.assertIn(" ".join(r["original"].split()), text)      # the author's own words stay in the notes
 
     def test_vocabulary(self):
         text = (ROOT / "SAHANU-START.txt").read_text(encoding="utf-8")

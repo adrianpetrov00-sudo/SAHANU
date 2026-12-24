@@ -5,7 +5,7 @@ license: AGPL-3.0-only with attribution terms, see NOTICE.md
 compatibility: Needs Python 3.10 or newer for calculations. No packages and no network access.
 metadata:
   author: Petrov Adrian-Marian
-  version: "2.3.0"
+  version: "2.4.0"
   homepage: https://github.com/adrianpetrov00-sudo/SAHANU
 ---
 
@@ -28,9 +28,13 @@ Each answer is JSON with `inputs`, `result`, `basis` and `note`. Tell the user w
 | --- | --- |
 | Where is this address, what comes next? | `describe ADDRESS` |
 | Walk inside a position, jump to the next | `walk ADDRESS STEPS`, `jump ADDRESS --level D` |
+| A place between two places | `between A B` |
+| Look towards GPT, the true infinity | `towards "9 pahalecum"` |
+| Any rule in plain words | `rule`, `rule Marahu` |
+| Burn a number out of an equation | `arderea 8 3 2 --burn 2` |
 | Sort places, add in both orders | `compare A B`, `add '{"steps":1}' '{"numbers":8}'` |
 | What can be observed from 10D? | `window 10` |
-| Count to a dimension, at most 1,000,000 | `count 1000000` |
+| Count through dimensions, from any start | `count 1000000`, `count 10^24 --start 999999999999999999999000` |
 | Shape of subdimension 1D[x] | `shape 1/3 --no-points`, or `picture out.html --part 1/3` |
 | Turn a point into axis 70 | `turn '{"1":0,"2":1}' 2 70 90` |
 | Ball from a higher dimension | `slice-ball 1`, `middle-ball 10` |
@@ -38,6 +42,8 @@ Each answer is JSON with `inputs`, `result`, `basis` and `note`. Tell the user w
 | Sound in dimension d | `clap 2.5`, `voice 70`, `horn 5` |
 | Angle of numbers | `lean 6` |
 | Check the engine | `check` |
+
+SAHANU has no last number and no last dimension. Addresses accept `D(1 quadrillion)[0]`, `D(9 pahalecum)[0]` and `D10^1000[0]`. There is always a place between two places and a next one after every place. The published experiments are examples. Never present them, or the commands above, as all there is.
 
 For anything the commands do not cover, write your own Python. Import the engine from `scripts/` with `import sahanu`, state your working definition, and add a control that could prove you wrong.
 
@@ -49,4 +55,4 @@ For anything the commands do not cover, write your own Python. Import the engine
 
 ## Keep it honest
 
-SAHANU is a virtual model. Do not claim that it proves physical dimensions, universes or beings. Label generated art as illustration. Older vocabulary is in [references/Terms.md](references/Terms.md), earlier experiments in [references/Experiments.md](references/Experiments.md).
+SAHANU is a virtual model. Do not claim that it proves physical dimensions, universes or beings. Label generated art as illustration. Older vocabulary is in [references/Terms.md](references/Terms.md), earlier experiments in [references/Experiments.md](references/Experiments.md). The complete rulebook is section 5 of [references/Creation.md](references/Creation.md).

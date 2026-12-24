@@ -12,13 +12,13 @@ from pathlib import Path
 import argparse, hashlib, json, re, shutil, subprocess, sys, zipfile
 
 ROOT, DIST = Path(__file__).resolve().parents[1], Path(__file__).resolve().parents[1] / "dist"
-ENGINE = ["ladder.py", "lab.py", "discoveries.py", "reallife.py", "observe.py"]
+ENGINE = ["ladder.py", "lab.py", "discoveries.py", "reallife.py", "observe.py", "rulebook.json"]
 DOCS = ["Creation.md", "Terms.md", "Real-life.md", "Experiments.md", "Welcome.md"]
 IMPORT = "SAHANU_COMPLETE_DROP_THIS_INTO_AI_AGENT_CHAT.zip"
 IN_IMPORT = """AGENTS.md README.md SAHANU-START.txt Welcome.md Creation.md Real-life.md CHANGELOG.md CITATION.cff CONTRIBUTING.md Experiments.md
 LICENSE NOTICE.md README_RO.md SAHANU-AI.zip Terms.md VERIFY-IMPORT.md build.py count-to-1000000D.json discoveries.json discoveries.py film-tests.json
 film-tests.json.license historical-sources.json historical-sources.json.license horn-air.c lab-1.5.py lab.py ladder-check.json ladder.py observe.py
-reallife.py records.json records.json.license sahanu-digits.png sahanu-flowers.png test_discoveries.py test_handoff.py test_ladder.py test_license.py
+reallife.py records.json records.json.license rulebook.json sahanu-digits.png sahanu-flowers.png test_discoveries.py test_handoff.py test_ladder.py test_license.py
 test_observe.py test_reallife.py test_rules.py test_view_runtime.cjs""".split()
 STAMP = (2026, 12, 24, 0, 0, 0)
 VERSIONED = {                                  # file: pattern with the version as group 2
@@ -45,6 +45,21 @@ def set_version(new):
         text, n = re.subn(pattern, lambda m: m[1] + new + m[3], f.read_text("utf-8"))
         assert n, f"No version found in {name}"
         f.write_text(text, "utf-8", newline="\n")
+
+
+def rulebook():
+    """Write rulebook.json into Creation.md as tables, so that the rules exist once."""
+    book = json.loads((ROOT / "rulebook.json").read_text("utf-8"))
+    out = []
+    for g in book["groups"]:
+        out += [f"### {g['title']}", "", g["intro"], "", "| Rule | What it means | Status | Try it |", "| --- | --- | --- | --- |"]
+        for r in g["rules"]:
+            also = f" ({', '.join(r['also'])})" if r["also"] else ""
+            out.append(f"| **{r['name']}**{also} | {r['meaning']} | {r['status'].capitalize()} | {'`' + r['how'] + '`' if r['how'] else ''} |")
+        out.append("")
+    f = ROOT / "Creation.md"
+    head, rest = f.read_text("utf-8").split("<!-- rulebook -->", 1)
+    return head + "<!-- rulebook -->\n\n" + "\n".join(out) + "\n<!-- /rulebook -->" + rest.split("<!-- /rulebook -->", 1)[1]
 
 
 def copy(names, target):
@@ -80,6 +95,7 @@ def run(*cmd, cwd=ROOT):
 
 def build():
     shutil.rmtree(DIST, ignore_errors=True)
+    (ROOT / "Creation.md").write_text(rulebook(), "utf-8", newline="\n")
     run(sys.executable, "build.py")
     pack(ROOT, ROOT / IMPORT, names=IN_IMPORT)
     skill(ROOT / "skills/sahanu")
@@ -121,6 +137,8 @@ def check():
     b = {p.relative_to(ROOT / "skills/sahanu"): p.read_bytes() for p in (ROOT / "skills/sahanu").rglob("*") if p.is_file() and "__pycache__" not in p.parts}
     shutil.rmtree(temp)
     problems = [str(k) for k in a.keys() | b.keys() if a.get(k) != b.get(k)]
+    if (ROOT / "Creation.md").read_text("utf-8") != rulebook():
+        problems.append("Creation.md does not match rulebook.json")
     v = version()
     for name, pattern in VERSIONED.items():
         problems += [f"{name} has version {m[2]}" for m in re.finditer(pattern, (ROOT / name).read_text("utf-8")) if m[2] != v]

@@ -10,21 +10,28 @@ const n = (x, d = 4) => Number(x).toLocaleString("en", { maximumFractionDigits: 
 const short = (s) => String(s).replace(/\d{40,}/g, (m) => /^10*$/.test(m) ? `10^${m.length - 1}` : `${m.slice(0, 6)}…${m.slice(-4)} (${m.length} digits)`);
 // f: [label, value, flag or null, choices]
 const TOOLS = [
-  { id: "flower", name: "Grow your flower", ask: "Every number between 0 and 100 bends gravity a little differently. Type yours and see how a planet moves there.",
-    f: [["Your number, 0 to 100", "19.87"], ["Turns to draw, 1 to 40", "40", "--turns"]], cmd: "orbit-path", also: (a) => [["orbit", a[1]]], draw: flower,
-    say: (r, i, [o]) => `This is a planet in subdimension <strong>3D[${esc(i.part)}]</strong>, which has dimension ${n(o.result.dimension)}. When its orbit is nearly a circle, it needs <strong>${n(o.result.turns_flown)} turns</strong> from one closest point to the next. In our space that is exactly 1.` },
+  { id: "flower", name: "Grow your flower", ask: "Every number bends gravity a little differently. Type yours and see how a planet moves there. 1 quadrillion works too.",
+    f: [["Your number", "19.87"], ["Turns to draw, 1 to 40", "40", "--turns"]], cmd: "orbit-path", also: (a) => [["orbit", a[1]]], draw: flower,
+    say: (r, i, [o]) => `This is a planet in subdimension <strong>3D[${esc(i.part)}]</strong>, which ${i.part > 5000 || !/^[\d.]+$/.test(i.part) ? `falls short of 4D by only ${o.result.short_of_4D_by.toPrecision(3)}` : `has dimension ${n(o.result.dimension)}`}. When its orbit is nearly a circle, it needs <strong>${n(o.result.turns_flown ?? o.result.turns_by_formula)} turns</strong> from one closest point to the next. In our space that is exactly 1.${o.result.turns_flown == null ? " So in 40 turns you hardly see it move." : ""}` },
+  { id: "towards", name: "Look towards GPT", ask: "Stand in any dimension, however high. How far is it to the new infinity?", f: [["Dimension", "9 pahalecum"]], cmd: "towards",
+    say: (r) => `You stand in dimension <strong>${esc(r.dimension)}</strong>. Ahead of you there are dimensions without end. The next one, ${esc(r.next_dimension)}, is closer to GPT, and so is every one after it. None is the closest, and none arrives.` },
+  { id: "between", name: "Find a place between two", ask: "Two numbers, two dimensions, two universes. There is always something between them.", f: [["First place", "M1[0] U1[0] D3[0] N1[0]"], ["Second place", "M1[0] U1[0] D3[0.1] N1[0]"]], cmd: "between",
+    say: (r) => `Between them lies <strong>${esc(r.short)}</strong>. Put it in one of the fields and look again. You will never be finished.` },
   { id: "jump", name: "Jump to another place", ask: "Cross the wall to the next number, dimension, universe or multiverse.",
-    f: [["Start address", HERE], ["What to cross", "D", "--level", LEVELS], ["How many positions", "1", "--by"]], cmd: "jump", say: (r) => `You land at <strong>${esc(short(r.to))}</strong>, before its first part.` },
+    f: [["Start address", HERE], ["What to cross", "D", "--level", LEVELS], ["How many positions", "1", "--by"]], cmd: "jump", say: (r) => `You land at <strong>${esc(r.short)}</strong>, before its first part.` },
   { id: "walk", name: "Walk inside a number", ask: "Take as many steps as you like. You can write 10^1000.",
     f: [["Start address", HERE], ["Steps", "10^1000"], ["Size of one step", "1", "--size"], ["Walk inside a", "N", "--level", LEVELS]], cmd: "walk",
-    say: (r) => `You are at <strong>${esc(short(r.to))}</strong>. The next position is still ${esc(short(r.next_position))}, and you have ${r.reached_next_position ? "" : "not "}reached it.` },
+    say: (r) => `You are at <strong>${esc(r.short)}</strong>. The next position is still ${esc(short(r.next_position))}, and you have ${r.reached_next_position ? "" : "not "}reached it.` },
   { id: "compare", name: "Put places in order", ask: "Write one address per field.", f: [["First", "M1[0] U1[0] D3[0] N9[0]"], ["Second", "M1[0] U1[0] D3[0] N8[1000000]"], ["Third", "M1[0] U1[0] D4[0] N1[0]"]], cmd: "compare",
     say: (r) => `In Ladder order: <strong>${r.in_order.map((x) => esc(short(x))).join("</strong>, then <strong>")}</strong>.` },
-  { id: "count", name: "Count to a million dimensions", ask: "The engine visits every dimension on the way. A million takes a while in a browser, so start with 100,000.", f: [["Count to dimension", "100000"]], cmd: "count",
+  { id: "count", name: "Count through dimensions", ask: "The engine visits every one of them. Start anywhere, also in 1 quadrillion. One run in the browser goes up to a million dimensions further.", f: [["Start in dimension", "1", "--start"], ["Count to dimension", "100000"]], cmd: "count",
     say: (r) => `${n(r.dimensions_visited)} dimensions visited, ${n(r.jumps)} jumps, ${n(r.stops)} stops, <strong>${r.strictly_in_order ? "all in order" : "order broken"}</strong>.` },
   { id: "shape", name: "Shape of a subdimension", ask: "Between a line and a plane there are endless shapes. Try 0.33, 1 or 50.", f: [["Part x of 1D[x]", "1/3"], ["Level of detail, 1 to 7", "6", "--depth"]], cmd: "shape", draw: curve,
     say: (r) => `<strong>${esc(r.subdimension)}</strong> is defined with dimension ${n(r.defined_dimension)}. Measuring this drawing gives ${r.measured_dimension == null ? "no value at this level of detail" : n(r.measured_dimension)}.` },
-  { id: "lean", name: "How numbers lean", ask: "In 3D numbers lie on their side. What do they do further up?", f: [["Dimension, 3 or more", "6"]], cmd: "lean", draw: leaning, say: (r, i) => `In ${n(i.dimension)}D numbers stand at <strong>${n(r.degrees)}°</strong>.` },
+  { id: "lean", name: "How numbers lean", ask: "In 3D numbers lie on their side. What do they do further up?", f: [["Dimension, 3 or more", "6"]], cmd: "lean", draw: leaning, say: (r, i) => `In dimension ${esc(typed())} numbers stand at <strong>${n(r.degrees)}°</strong>.` },
+  { id: "arderea", name: "Burn a number", ask: "Arderea takes a number out of an equation. That is not the same as zero.", f: [["Numbers, with spaces", "8 3 2", "many"], ["Operation", "times", "--operation", [["times", "times"], ["plus", "plus"]]], ["Burn which one, counted from 1", "2", "--burn"]], cmd: "arderea",
+    say: (r) => `Before: ${esc(r.before.equation)} = ${r.before.value}. Burned: <strong>${esc(r.burned.equation)} = ${r.burned.value}</strong>. With a zero in its place: ${r.with_zero_instead.value}.` },
+  { id: "rule", name: "Look up a rule", ask: "Mohan, Marahu, Neant, pahalecum. Type a name.", f: [["Name", "Marahu"]], cmd: "rule", say: (r) => r.rules.map((x) => `<strong>${esc(x.name)}</strong>: ${esc(x.meaning)}`).join("<br>") },
   { id: "clap", name: "A clap in another dimension", ask: "Does it end in silence? Whole and broken dimensions from 1 to 12.", f: [["Dimension", "4"]], cmd: "clap",
     say: (r, i) => `After the clap has passed, <strong>${n(100 * r.left_relative_to_peak, 6)}%</strong> of its peak is left in ${n(i.dimension)}D.` },
   { id: "voice", name: "One step back", ask: "How much quieter is a voice when you step from 1 m to 2 m?", f: [["Dimension", "70"], ["From distance", "1", "--near"], ["To distance", "2", "--far"]], cmd: "voice", say: (r) => `The voice gets <strong>${n(r.quieter_by_dB, 1)} dB</strong> quieter.` },
@@ -39,7 +46,7 @@ const TOOLS = [
   { id: "turn", name: "Turn into another axis", ask: "Turn a point away from what you can see.", f: [["Point as JSON", '{"1": 0, "2": 1}'], ["From axis", "2"], ["Towards axis", "70"], ["Degrees", "90"]], cmd: "turn",
     say: (r) => `You saw (${r.seen_before.map((x) => n(x)).join(", ")}). Now you see <strong>(${r.seen_after.map((x) => n(x)).join(", ")})</strong>. Its length went from ${n(r.length_before)} to ${n(r.length_after)}, so nothing was lost.` },
   { id: "check", name: "Check the engine", ask: "Writes random addresses, reads them back and tests the order.", f: [["Addresses", "2000", "--addresses"]], cmd: "check", say: (r) => `<strong>${r.passed ? "Every check passed" : "A check failed"}</strong>.` },
-  { id: "python", name: "Write your own", ask: "Python with the SAHANU engine, running only in this browser.", code: `from sahanu import ladder, core
+  { id: "python", name: "The empty tool", ask: "Whatever is missing above, write it here. Python with the SAHANU engine, running only in this browser.", code: `from sahanu import ladder, core
 
 # Walk a long way, then jump. Change anything.
 a = ladder.parse("M1[0] U40[0] D9[0] N1000000[0]")
@@ -52,6 +59,7 @@ for d in (3, 4, 5, 70):
 ` },
 ];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const typed = () => $("[name=f0]").value.trim().replace(/\s*D$/i, "").slice(0, 40);
 const quote = (s) => /^[\w.,/:=^-]+$/.test(s) ? s : `'${s.replaceAll("'", "'\\''")}'`;
 
 let worker, ids = 0, waiting = new Map(), tool, busy = false;
@@ -62,11 +70,6 @@ function start() {
 }
 const ask = (m) => new Promise((ok) => { const id = ++ids; waiting.set(id, ok); worker.postMessage({ ...m, id, base: window.SAHANU_PYODIDE }); });
 
-function power(v) {                       // 10^1000 and 1,000,000 are easier to type
-  const m = v.trim().match(/^(\d+)\^(\d+)$/);
-  if (m && Number(m[2]) <= 1000 && m[1].length <= 6) return (BigInt(m[1]) ** BigInt(m[2])).toString();
-  return /^\d{1,3}(,\d{3})+$/.test(v.trim()) ? v.replaceAll(",", "") : v.trim();
-}
 function choose(id, values) {
   tool = TOOLS.find((t) => t.id === id) || TOOLS[0];
   document.querySelectorAll(".pick button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.id === tool.id));
@@ -87,7 +90,7 @@ async function go() {
   if (t.code) a = await ask({ type: "script", text: vals[0] });
   else {
     const flags = [], places = [];
-    t.f.forEach(([, , flag], i) => { const v = power(vals[i]); if (flag) flags.push(flag, v); else places.push(v); });
+    t.f.forEach(([, , flag], i) => { const v = vals[i].trim(); if (flag === "many") places.push(...v.split(/[\s,]+/).filter(Boolean)); else if (flag) flags.push(flag, v); else places.push(v); });
     argv = [t.cmd, ...flags, ...(places.length ? ["--", ...places] : [])];
     a = await ask({ type: "run", argv });
     if (a.answer?.[0] === 0 && t.also) for (const x of t.also([t.cmd, ...places])) { const y = await ask({ type: "run", argv: x }); if (y.answer?.[0] === 0) more.push(JSON.parse(y.answer[1])); }
@@ -97,6 +100,7 @@ async function go() {
   $("#out").hidden = false; $("#pic").hidden = true; $("#save").hidden = true; $("#basis").textContent = ""; $("#raw").parentElement.parentElement.hidden = false; $("#cmdbox").hidden = !!t.code;
   if (a.failed) { $("#say").textContent = `The engine did not load: ${a.failed} Check your connection and press Calculate again.`; $("#raw").parentElement.parentElement.hidden = true; return; }
   const [code, out, err] = a.answer;
+  $("#goon").value = t.code ? "I wrote this for SAHANU:\n\n" + vals[0].trim() + "\n\nImprove it, run it, and take it one step further than I did." : `In the SAHANU lab I ran: sahanu ${[argv[0], ...argv.slice(1).filter((x) => x !== "--")].map((x) => quote(short(x))).join(" ")}\n\nThat was only an example. Repeat it, then change it into something that nobody would expect, and show me what comes out.`;
   if (t.code) { $("#say").textContent = code ? "Python stopped with an error:" : "Your code printed:"; $("#raw").textContent = out || "(nothing)"; $("#raw").parentElement.parentElement.open = true; return; }
   $("#cmd").textContent = `sahanu ${[argv[0], ...argv.slice(1).filter((x) => x !== "--")].map((x) => quote(short(x) === x ? x : x)).join(" ")}`;
   if (code) { $("#say").textContent = (err.trim().split("\n").pop() || "The engine refused this input.").replace(/^sahanu[^:]*: (error: )?/, ""); $("#raw").parentElement.parentElement.hidden = true; return; }
@@ -134,7 +138,7 @@ function curve(c, r) {
 }
 function leaning(c, r, i) {
   const g = board(c, 1080, 720); g.save(); g.translate(540, 320); g.rotate(r.degrees * Math.PI / 180); g.font = "800 440px Besley, serif"; g.textAlign = "center"; g.textBaseline = "middle";
-  const q = g.createLinearGradient(0, 200, 0, -200); q.addColorStop(0, "#ffc94d"); q.addColorStop(.5, "#fff"); q.addColorStop(1, "#79c1ff"); g.fillStyle = q; g.fillText("8", 0, 20); g.restore(); g.textBaseline = "alphabetic"; sign(g, 1080, 720, `${i.dimension}D`, "SAHANU by Petrov Adrian-Marian");
+  const q = g.createLinearGradient(0, 200, 0, -200); q.addColorStop(0, "#ffc94d"); q.addColorStop(.5, "#fff"); q.addColorStop(1, "#79c1ff"); g.fillStyle = q; g.fillText("8", 0, 20); g.restore(); g.textBaseline = "alphabetic"; sign(g, 1080, 720, `Dimension ${typed()}`, "SAHANU by Petrov Adrian-Marian");
 }
 function slices(c, r) {
   const g = board(c, 1080, 420), m = r.slices.length, top = Math.max(...r.slices.map((s) => s.radius)) || 1, u = Math.min(150, 500 / Math.sqrt(m));

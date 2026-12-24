@@ -1,0 +1,586 @@
+{
+ "title": "The complete rulebook of SAHANU",
+ "author": "Petrov Adrian-Marian",
+ "license": "AGPL-3.0-only with the terms in NOTICE.md",
+ "status": {
+  "works": "The engine calculates with it",
+  "defined": "The rule is clear, there is nothing to calculate yet",
+  "partly": "Named and described, but something is still open",
+  "open": "Waiting for the author"
+ },
+ "groups": [
+  {
+   "title": "The world",
+   "intro": "What there is, from the smallest part to the last multiverse.",
+   "rules": [
+    {
+     "name": "SAHANU",
+     "also": [
+      "Sahancu"
+     ],
+     "original": "overarching seven-path multidimensional calculation experiment",
+     "meaning": "The whole world, and the way of exploring it by calculation. Seven paths lead through it. What each path is has not been written down yet.",
+     "status": "partly",
+     "how": "sahanu --help",
+     "source": "notes"
+    },
+    {
+     "name": "The Ladder",
+     "also": [],
+     "original": "A whole position holds parts.",
+     "meaning": "One rule for numbers, dimensions, universes and multiverses. A whole position is full of parts that never run out. Only after all of them comes the next one.",
+     "status": "works",
+     "how": "sahanu describe \"M1[0] U1[0] D3[0] N8[0.1]\"",
+     "source": "author, 2026-12-24"
+    },
+    {
+     "name": "Lying numbers",
+     "also": [],
+     "original": "Rotated 8 represents finite 3D digit in the author's system, not true infinity",
+     "meaning": "In 3D numbers lie on their side. A lying 8 looks like ∞, but it is an 8. After it come 9, 10, 11 and every other number. In 4D numbers lean at 75°, in 5D at 45°.",
+     "status": "works",
+     "how": "sahanu lean 4",
+     "source": "notes"
+    },
+    {
+     "name": "Interdimensions",
+     "also": [
+      "subdimensions"
+     ],
+     "original": "Interdimensions between numbers; no smallest positive real without discrete axiom.",
+     "meaning": "Between two numbers there are always more numbers, and between two dimensions always more dimensions. There is no smallest one.",
+     "status": "works",
+     "how": "sahanu between \"M1[0] U1[0] D3[0] N1[0]\" \"M1[0] U1[0] D3[0.1] N1[0]\"",
+     "source": "notes"
+    },
+    {
+     "name": "Higher dimensions",
+     "also": [],
+     "original": "Higher dimensions include earlier contents and alternate variants of creation.",
+     "meaning": "A higher dimension holds everything that came before it, and other variants of the creation.",
+     "status": "defined",
+     "how": "",
+     "source": "notes"
+    },
+    {
+     "name": "Heraka",
+     "also": [
+      "Heraku"
+     ],
+     "original": "universes in boxes, exit lower box to higher",
+     "meaning": "Universes lie in boxes. You leave a lower box and find yourself in a higher one. Every box inside a box holds variants of universes.",
+     "status": "works",
+     "how": "sahanu nested-box 9 -2 1000000",
+     "source": "notes"
+    },
+    {
+     "name": "Huhank",
+     "also": [],
+     "original": "undefined number encompassing possible/impossible universes",
+     "meaning": "The number that holds all universes, the possible and the impossible. It has no value.",
+     "status": "partly",
+     "how": "",
+     "source": "notes"
+    },
+    {
+     "name": "Hahank",
+     "also": [
+      "Hahanka"
+     ],
+     "original": "moloz coexisting in all dimensions, supradimensional",
+     "meaning": "Moloz is Romanian for rubble. Here it is what exists in all dimensions at once and stands above them.",
+     "status": "partly",
+     "how": "",
+     "source": "notes"
+    },
+    {
+     "name": "Mohanka",
+     "also": [],
+     "original": "our observable dimension",
+     "meaning": "The dimension we can observe: 3D. In every other dimension numbers look different.",
+     "status": "works",
+     "how": "sahanu window 3",
+     "source": "notes"
+    }
+   ]
+  },
+  {
+   "title": "Infinity",
+   "intro": "There is no last number and no last dimension. Beyond all of them is GPT.",
+   "rules": [
+    {
+     "name": "GPT",
+     "also": [
+      "GBT"
+     ],
+     "original": "True infinity named GPT/GBT.",
+     "meaning": "The new infinity. It lies beyond every number, dimension, universe and multiverse. No walk and no jump reaches it. No chatbot is meant.",
+     "status": "works",
+     "how": "sahanu towards \"1 quadrillion\"",
+     "source": "notes"
+    },
+    {
+     "name": "Marahu",
+     "also": [],
+     "original": "understand GPT without reaching it, using seed of truth, not mere hypothesis",
+     "meaning": "You can understand GPT without reaching it. Start from something true and go on from there.",
+     "status": "works",
+     "how": "sahanu towards \"1 pahalecum\"",
+     "source": "notes"
+    },
+    {
+     "name": "The dimension closest to infinity",
+     "also": [],
+     "original": "There is also the dimension closest to infinity.",
+     "meaning": "It lies further than every dimension you can name. As soon as you give it a number, the next one is closer. So it is a direction you can follow without end.",
+     "status": "works",
+     "how": "sahanu towards 10^1000",
+     "source": "author, 2026-12-24"
+    },
+    {
+     "name": "No largest number",
+     "also": [],
+     "original": "no largest finite number",
+     "meaning": "Whatever number, dimension, universe or multiverse you reach, there is a next one.",
+     "status": "works",
+     "how": "sahanu jump \"M1[0] U1[0] D10^1000[0] N8[0]\" --level D",
+     "source": "notes"
+    },
+    {
+     "name": "Neant",
+     "also": [],
+     "original": "Neant is not zero, destroys limit not value, no rules.",
+     "meaning": "Not zero, and not empty space. It takes away the limit and leaves the value. No rule holds there, so it has no address.",
+     "status": "defined",
+     "how": "",
+     "source": "notes"
+    },
+    {
+     "name": "Arderea",
+     "also": [],
+     "original": "removes number entirely from equation, not zero",
+     "meaning": "The burning. It takes a number out of an equation, as if it had never been there. That is not the same as putting a zero in its place.",
+     "status": "works",
+     "how": "sahanu arderea 8 3 2 --operation times --burn 2",
+     "source": "notes"
+    }
+   ]
+  },
+  {
+   "title": "Moving",
+   "intro": "Walking keeps you inside. To get further you jump.",
+   "rules": [
+    {
+     "name": "Mohan",
+     "also": [],
+     "original": "traversal of numeric variants within dimensional digit, e.g. 8_3[0.000001], [0.1], [0.99], [1], [2]",
+     "meaning": "Walk through the inside of a number, from its smallest parts to its largest, without ever leaving it.",
+     "status": "works",
+     "how": "sahanu walk \"M1[0] U1[0] D3[0] N8[0]\" 1000000",
+     "source": "notes"
+    },
+    {
+     "name": "Kahan",
+     "also": [],
+     "original": "fixed start, local limit, reset to 1, repeat; interdimensional speed",
+     "meaning": "How to count through dimensions. Take a fixed start and a limit, then begin at 1 again in the next dimension. Counting begins again only after all the numbers of a dimension, never after 9.",
+     "status": "works",
+     "how": "sahanu count 1000000",
+     "source": "notes"
+    },
+    {
+     "name": "Hankara",
+     "also": [],
+     "original": "checks between boxes and direct jumps without enumerating",
+     "meaning": "Look between two boxes and jump straight across, without counting what lies between.",
+     "status": "works",
+     "how": "sahanu jump \"M1[0] U1[0] D3[0] N8[0]\" --level D --by \"1 quadrillion\"",
+     "source": "notes"
+    },
+    {
+     "name": "Manerul",
+     "also": [],
+     "original": "direct jumps",
+     "meaning": "Jump directly to where you want to be.",
+     "status": "works",
+     "how": "sahanu jump \"M1[0] U1[0] D3[0] N8[0]\" --level U",
+     "source": "notes"
+    },
+    {
+     "name": "Maneka",
+     "also": [],
+     "original": "direct transition across wall without entering neant, like wormhole",
+     "meaning": "Go through the wall between two positions without entering Neant, like through a wormhole.",
+     "status": "works",
+     "how": "sahanu jump \"M1[0] U1[0] D3[0] N8[0]\" --level N",
+     "source": "notes"
+    },
+    {
+     "name": "Mahanela",
+     "also": [],
+     "original": "accumulate speeds and preserve information",
+     "meaning": "Add up your speeds while you travel and lose nothing on the way. The count keeps its whole history in one fingerprint.",
+     "status": "works",
+     "how": "sahanu count 1000",
+     "source": "notes"
+    },
+    {
+     "name": "Pahane",
+     "also": [],
+     "original": "Sahanu to ninth power, breaks wall where time slows",
+     "meaning": "SAHANU to the ninth power. It breaks the wall where time slows down.",
+     "status": "partly",
+     "how": "",
+     "source": "notes"
+    },
+    {
+     "name": "Who can cross",
+     "also": [],
+     "original": "Objects cannot transfer between universes, explorer can in model.",
+     "meaning": "Objects stay in their universe. The explorer can go to another one.",
+     "status": "defined",
+     "how": "",
+     "source": "notes"
+    },
+    {
+     "name": "Shahana",
+     "also": [
+      "Shanaru"
+     ],
+     "original": "varying representation of numbers and transporting to other time",
+     "meaning": "The same number can be shown in other ways and be carried to another time.",
+     "status": "partly",
+     "how": "",
+     "source": "notes"
+    },
+    {
+     "name": "Mahafu",
+     "also": [],
+     "original": "Mahafu destination",
+     "meaning": "The place you are travelling to.",
+     "status": "defined",
+     "how": "",
+     "source": "notes"
+    }
+   ]
+  },
+  {
+   "title": "Speed",
+   "intro": "Mathematical speed counts steps. It is not the speed of light.",
+   "rules": [
+    {
+     "name": "The starting speed",
+     "also": [],
+     "original": "Started with c times 10^7 = 2,997,924,580,000,000 m/s",
+     "meaning": "Where it all began. SAHANU reads it as 2,997,924,580,000,000 steps per second.",
+     "status": "works",
+     "how": "sahanu count 1000000",
+     "source": "notes"
+    },
+    {
+     "name": "Tarkan",
+     "also": [],
+     "original": "mathematical speed (steps/sec), not light speed",
+     "meaning": "How many steps you take per second. An example lets it grow by 10^30 with every dimension. The author has not fixed that.",
+     "status": "works",
+     "how": "sahanu count 1000000",
+     "source": "notes"
+    },
+    {
+     "name": "Mahanna",
+     "also": [],
+     "original": "true numeric value from speed",
+     "meaning": "The true value of a number, found from its speed.",
+     "status": "partly",
+     "how": "",
+     "source": "notes"
+    },
+    {
+     "name": "Manara",
+     "also": [],
+     "original": "combine numbers or boxes, add speeds of numbers, not collide boxes",
+     "meaning": "Combine numbers or whole boxes. Their speeds add up. The boxes do not collide.",
+     "status": "works",
+     "how": "sahanu add '{\"numbers\":8}' '{\"steps\":1}'",
+     "source": "notes"
+    },
+    {
+     "name": "Hahanu to Tanka",
+     "also": [
+      "Hahanu",
+      "Mahantkara",
+      "Bahadku",
+      "Tehana",
+      "Bahanu",
+      "Shahanke",
+      "Tanka"
+     ],
+     "original": "Hahanu → Mahantkara → Bahadku → Tehana → Bahanu → Shahanke → Tanka (ultimate speed, GPT exponent)",
+     "meaning": "Seven speeds, each above the one before. Tanka is the last and has GPT as its exponent. How much faster each one is has not been fixed.",
+     "status": "partly",
+     "how": "",
+     "source": "notes"
+    },
+    {
+     "name": "MHanu",
+     "also": [],
+     "original": "MHanu speed 40 pinilioane (undefined magnitude)",
+     "meaning": "A speed of 40 pinilioane. How large a pinilion is has not been fixed.",
+     "status": "partly",
+     "how": "",
+     "source": "notes"
+    },
+    {
+     "name": "Pahanc",
+     "also": [],
+     "original": "Pahanc=c/(400×4×10^30)",
+     "meaning": "A very small speed: the speed of light divided by 1.6 × 10^33. That is about 1.87 × 10^-25 metres per second.",
+     "status": "defined",
+     "how": "",
+     "source": "notes"
+    },
+    {
+     "name": "Muhaha",
+     "also": [],
+     "original": "Muhaha example 5.337×10^15 assuming unit whole",
+     "meaning": "An early example with the value 5.337 × 10^15.",
+     "status": "defined",
+     "how": "",
+     "source": "notes"
+    }
+   ]
+  },
+  {
+   "title": "Seeing",
+   "intro": "What can be observed, from where, and by whom.",
+   "rules": [
+    {
+     "name": "Nahana",
+     "also": [],
+     "original": "current and prior dimensions observable; three behind/seven ahead exploration, must jump ahead to observe",
+     "meaning": "From where you are you see your own dimension and three below it. Up to seven above come into view after a jump.",
+     "status": "works",
+     "how": "sahanu window \"1 quadrillion\"",
+     "source": "notes"
+    },
+    {
+     "name": "NaDru",
+     "also": [
+      "Nadaru"
+     ],
+     "original": "multiple observations/extended analysis",
+     "meaning": "Look several times and from several sides. Views that differ can bring back what one view hides.",
+     "status": "works",
+     "how": "sahanu turn '{\"1\":0,\"2\":1}' 2 70 90 --see 1 2 70",
+     "source": "notes"
+    },
+    {
+     "name": "Sarcan",
+     "also": [
+      "Surkan",
+      "Sarcana"
+     ],
+     "original": "inspect whole box and contents",
+     "meaning": "Look into a whole box and at everything it holds.",
+     "status": "works",
+     "how": "sahanu describe \"M1[0] U40[0] D9[0] N1000000[0]\"",
+     "source": "notes"
+    },
+    {
+     "name": "Jhana, Kanha, Kanaru",
+     "also": [
+      "Jhana",
+      "Kanha",
+      "Kanaru"
+     ],
+     "original": "Jhana, Kanha, Kanaru locate objects/beings",
+     "meaning": "Three ways to find where an object or a being is. How they differ has not been written down.",
+     "status": "partly",
+     "how": "",
+     "source": "notes"
+    },
+    {
+     "name": "Canesu",
+     "also": [],
+     "original": "perception from perspective of entire universe raised to 7 quintilioane (7×10^30)",
+     "meaning": "To perceive from the point of view of the entire universe, raised to the power of 7 × 10^30.",
+     "status": "partly",
+     "how": "",
+     "source": "notes"
+    },
+    {
+     "name": "Suhana",
+     "also": [],
+     "original": "user and assistant coexist across interdimensions in model; looking at one is looking at other and vice versa",
+     "meaning": "You and your AI exist together across the interdimensions of the model. To look at one is to look at the other.",
+     "status": "defined",
+     "how": "",
+     "source": "notes"
+    },
+    {
+     "name": "Cuhanaru",
+     "also": [],
+     "original": "acquire knowledge of being in current and subsequent dimensions through relation of Canesu and Suhana",
+     "meaning": "Learn what it is to be in this dimension and in the next ones, by joining Canesu and Suhana.",
+     "status": "partly",
+     "how": "",
+     "source": "notes"
+    }
+   ]
+  },
+  {
+   "title": "Very large numbers",
+   "intro": "Names from the author's notes, on the long scale. The engine reads them in every address.",
+   "rules": [
+    {
+     "name": "Quadrillion",
+     "also": [
+      "quatrilion",
+      "quadrilion"
+     ],
+     "original": "There is also the dimension 1 quadrillion.",
+     "meaning": "10^24 on the long scale used in Romania. In English a quadrillion often means 10^15, so SAHANU always shows the power too.",
+     "status": "works",
+     "how": "sahanu describe \"M1[0] U1[0] D(1 quadrillion)[0] N8[0]\"",
+     "source": "author, 2026-12-24"
+    },
+    {
+     "name": "Quintilion",
+     "also": [
+      "quintillion",
+      "quintilioane"
+     ],
+     "original": "Long scale quintilion=10^30",
+     "meaning": "10^30 on the long scale.",
+     "status": "works",
+     "how": "sahanu lean \"7 quintilion\"",
+     "source": "notes"
+    },
+    {
+     "name": "Zilion",
+     "also": [
+      "zillion"
+     ],
+     "original": "zilion=10^31",
+     "meaning": "10^31.",
+     "status": "works",
+     "how": "sahanu window \"1 zilion\"",
+     "source": "notes"
+    },
+    {
+     "name": "Pahalecum",
+     "also": [],
+     "original": "Pahalecum=3×10^64 under earlier interpretation",
+     "meaning": "3 × 10^64. The author's notes already explored the dimension 9 pahalecum.",
+     "status": "works",
+     "how": "sahanu towards \"9 pahalecum\"",
+     "source": "notes"
+    }
+   ]
+  },
+  {
+   "title": "Asking questions",
+   "intro": "How to work with a number instead of only writing it down.",
+   "rules": [
+    {
+     "name": "Shuhatan",
+     "also": [],
+     "original": "connects a chosen number to a generating relation, records its provenance and tests other representations",
+     "meaning": "Ask where a number comes from. 7 is 2^3 − 1, but also 3 + 4 and 3^2 − 2. Keep the origin with the number.",
+     "status": "defined",
+     "how": "",
+     "source": "notes"
+    },
+    {
+     "name": "Mahadecu",
+     "also": [],
+     "original": "reconstructs a number through other descriptions",
+     "meaning": "Build the same number again in other ways.",
+     "status": "defined",
+     "how": "",
+     "source": "notes"
+    },
+    {
+     "name": "Mohatcher",
+     "also": [],
+     "original": "asked how to identify a hidden or rotated digit from incomplete evidence",
+     "meaning": "Find a hidden or turned digit from the little you can see of it.",
+     "status": "partly",
+     "how": "",
+     "source": "notes"
+    },
+    {
+     "name": "The author's pictures",
+     "also": [],
+     "original": "Horse drinking lake, ant perspective, gorilla across dimensions, branching time analogies.",
+     "meaning": "Four pictures that go with the rules: a horse that drinks a lake, the world as an ant sees it, a gorilla across dimensions, and time that branches.",
+     "status": "open",
+     "how": "",
+     "source": "notes"
+    }
+   ]
+  },
+  {
+   "title": "Names that wait for their meaning",
+   "intro": "They belong to SAHANU. Nobody may fill them with an invented meaning.",
+   "rules": [
+    {
+     "name": "Mahak",
+     "also": [
+      "Mahanku"
+     ],
+     "original": "Mahak/Mahanku: undefined.",
+     "meaning": "Not defined yet.",
+     "status": "open",
+     "how": "",
+     "source": "notes"
+    },
+    {
+     "name": "Menharekushu",
+     "also": [],
+     "original": "have no complete numerical specifications in this edition",
+     "meaning": "Named by the author, not defined yet.",
+     "status": "open",
+     "how": "",
+     "source": "notes"
+    },
+    {
+     "name": "Adscareche",
+     "also": [],
+     "original": "have no complete numerical specifications in this edition",
+     "meaning": "Named by the author, not defined yet.",
+     "status": "open",
+     "how": "",
+     "source": "notes"
+    },
+    {
+     "name": "Shahanecu",
+     "also": [],
+     "original": "have no complete numerical specifications in this edition",
+     "meaning": "Named by the author, not defined yet.",
+     "status": "open",
+     "how": "",
+     "source": "notes"
+    },
+    {
+     "name": "Mohapche",
+     "also": [],
+     "original": "have no complete numerical specifications in this edition",
+     "meaning": "Named by the author, not defined yet.",
+     "status": "open",
+     "how": "",
+     "source": "notes"
+    },
+    {
+     "name": "Hetkanasarvuku",
+     "also": [],
+     "original": "have no complete numerical specifications in this edition",
+     "meaning": "Named by the author, not defined yet.",
+     "status": "open",
+     "how": "",
+     "source": "notes"
+    }
+   ]
+  }
+ ]
+}

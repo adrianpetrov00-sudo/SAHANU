@@ -25,20 +25,23 @@ def main(argv=None):
     A, seed = ("address", {}), ("--seed", {"type": int})
     cmd("describe", core.describe, A)
     cmd("compare", core.compare, ("addresses", {"nargs": "+"}))
-    cmd("walk", core.walk, A, ("steps", {"type": int}), ("--size", {"default": "1"}), ("--level", {"default": "N", "choices": list("MUDN")}))
-    cmd("jump", core.jump, A, ("--level", {"default": "D", "choices": list("MUDN")}), ("--by", {"type": int, "default": 1}))
+    cmd("walk", core.walk, A, ("steps", {}), ("--size", {"default": "1"}), ("--level", {"default": "N", "choices": list("MUDN")}))
+    cmd("jump", core.jump, A, ("--level", {"default": "D", "choices": list("MUDN")}), ("--by", {"default": 1}))
     cmd("add", core.add, ("first", {"type": json.loads, "help": "JSON, for example '{\"steps\": 1}'"}), ("second", {"type": json.loads}))
-    cmd("window", core.window, ("dimension", {"type": int}))
-    cmd("count", core.count, ("target", {"type": int}), ("--finest", {"type": int, "default": -6}), ("--limit", {"type": int, "default": 6}))
+    cmd("between", core.between, ("first", {}), ("second", {}))
+    cmd("towards", core.towards, ("dimension", {}))
+    cmd("window", core.window, ("dimension", {}))
+    cmd("count", core.count, ("target", {}), ("--start", {"default": 1}), ("--finest", {"type": int, "default": -6}), ("--limit", {"type": int, "default": 6}))
     cmd("shape", core.shape, ("part", {}), ("--depth", {"type": int, "default": 6}), ("--no-points", {"dest": "points", "action": "store_false"}))
-    cmd("turn", core.turn, ("point", {"type": json.loads, "help": "JSON, for example '{\"1\": 0, \"2\": 1}'"}), ("from_axis", {"type": int}), ("to_axis", {"type": int}),
+    cmd("turn", core.turn, ("point", {"type": json.loads, "help": "JSON, for example '{\"1\": 0, \"2\": 1}'"}), ("from_axis", {}), ("to_axis", {}),
         ("degrees", {"type": float}), ("--see", {"type": int, "nargs": "+", "default": [1, 2, 3]}))
     cmd("slice-ball", core.slice_ball, ("radius", {"type": float}), ("--steps", {"type": int, "default": 21}))
     cmd("middle-ball", core.middle_ball, ("dimension", {"type": int}))
     cmd("nested-box", core.nested_box, ("point", {"type": int, "nargs": "+"}))
-    cmd("lean", core.lean, ("dimension", {"type": int}))
-    cmd("orbit", core.orbit, ("part", {"type": float}))
-    cmd("orbit-path", core.orbit_path, ("part", {"type": float}), ("--push", {"type": float, "default": .35}), ("--turns", {"type": int, "default": 6}))
+    cmd("lean", core.lean, ("dimension", {}))
+    cmd("arderea", core.arderea, ("numbers", {"nargs": "+"}), ("--operation", {"default": "times", "choices": ["plus", "times"]}), ("--burn", {"type": int, "default": 1, "help": "which number leaves, counted from 1"}))
+    cmd("orbit", core.orbit, ("part", {}))
+    cmd("orbit-path", core.orbit_path, ("part", {}), ("--push", {"type": float, "default": .35}), ("--turns", {"type": int, "default": 6}))
     cmd("clap", core.clap, ("dimension", {"type": float}))
     cmd("voice", core.voice, ("dimension", {"type": float}), ("--near", {"type": float, "default": 1.}), ("--far", {"type": float, "default": 2.}))
     cmd("horn", core.horn, ("dimension", {"type": float}), ("--length-cm", {"type": float, "default": 30.}), ("--throat-mm", {"type": float, "default": 8.}),
@@ -48,6 +51,7 @@ def main(argv=None):
     cmd("way-back", core.way_back, ("--walks", {"type": int, "default": 300}), seed)
     cmd("discover", core.discover)
     cmd("check", core.check, ("--addresses", {"type": int, "default": 2000}), seed)
+    cmd("rule", core.rule, ("name", {"nargs": "?"}))
     cmd("rules", core.rules, ("topic", {"nargs": "?", "default": "creation", "choices": list(core.DOCS)}), ("--search", {}))
     cmd("picture", core.picture, ("path", {}), ("--part", {"default": "1"}), ("--depth", {"type": int, "default": 6}))
     s.add_parser("start", help="Print the complete import text for an AI chat")
@@ -70,7 +74,8 @@ def main(argv=None):
             sys.stdout.reconfigure(encoding="utf-8")
             print(core.rules("start")["result"]["text"] if name == "start" else fn(**o)["result"]["text"])
         else:
-            print(json.dumps(fn(**o), indent=2))
+            utf8 = (sys.stdout.encoding or "").lower().replace("-", "") == "utf8"
+            print(json.dumps(fn(**o), indent=2, ensure_ascii=not utf8))
     except (ValueError, OverflowError) as e:
         print(f"sahanu: {e}", file=sys.stderr)
         return 2

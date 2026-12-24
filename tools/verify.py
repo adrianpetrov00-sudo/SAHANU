@@ -9,7 +9,7 @@ import hashlib, json, os, re, subprocess, sys, tempfile, venv, zipfile
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-SKIP = {".git", "dist", "node_modules", "__pycache__", ".check"}
+SKIP = {".git", "old-versions", "dist", "node_modules", "__pycache__", ".check"}
 done = []
 
 
@@ -59,7 +59,7 @@ class Page(HTMLParser):
         self.ids |= {a["id"]} if "id" in a else set()
         self.h1 += tag == "h1"
         if tag == "img":
-            assert a.get("alt"), "An image has no description"
+            assert a.get("alt") is not None, "An image has no alt text. Use an empty one if it is only decoration"
 
 
 def website():
@@ -85,6 +85,9 @@ def website():
             f = f / "index.html" if f.is_dir() else f
             assert f.is_file(), f"{p.name} links to {link}, which does not exist"
             assert not mark or f.suffix != ".html" or "=" in mark or mark in pages[f].ids, f"{p.name} links to {link}, but the section is missing"
+    for js in (docs / "js").glob("*.js"):
+        for link in re.findall(r'"(img/[^"]+)"', js.read_text("utf-8")):
+            assert (docs / link).is_file(), f"{js.name} loads {link}, which does not exist"
     for loc in ET.parse(docs / "sitemap.xml").getroot().iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc"):
         f = docs / loc.text[len(site):]
         assert (f / "index.html" if f.is_dir() else f).is_file(), loc.text
@@ -107,7 +110,7 @@ def packages():
     ok("PyPI metadata")
     wheel = next((dist / "pypi").glob("sahanu-*.whl"))
     with zipfile.ZipFile(wheel) as z, zipfile.ZipFile(dist / "sahanu-skill.zip") as s:
-        for n in ("ladder.py", "lab.py", "discoveries.py", "reallife.py", "observe.py"):
+        for n in ("ladder.py", "lab.py", "discoveries.py", "reallife.py", "observe.py", "rulebook.json"):
             assert (ROOT / n).read_bytes() == z.read(f"sahanu/engine/{n}") == s.read(f"sahanu/scripts/sahanu/engine/{n}"), n
     assert wheel.read_bytes() == next((dist / "huggingface").glob("*.whl")).read_bytes()
     ok("one engine: root, wheel, skill and browser app are identical")

@@ -1,6 +1,6 @@
 # The Creation · the Ladder and the rule catalog
 
-This file holds the rules of the SAHANU world. Section 1 is the backbone, restated by the author on 2026-12-24 after parts of it had dropped out of earlier releases. Section 5 keeps the older vocabulary. Read both before an expedition. The labels matter: **Rule** is the author's, **Working definition** is a proposed reading that can be changed, **Result** was computed, **Open** is undecided.
+This file holds the rules of the SAHANU world. Section 1 is the backbone. Section 5 is the complete rulebook, every rule of the author in plain words. Section 6 keeps the original notes, word for word. Read sections 1 and 5 before an expedition. The labels matter: **Rule** is the author's, **Working definition** is a proposed reading that can be changed, **Result** was computed, **Open** is undecided.
 
 ## 1. The Ladder
 
@@ -19,7 +19,13 @@ This file holds the rules of the SAHANU world. Section 1 is the backbone, restat
 
 This replaces the shorter note in older releases that 9 is followed directly by 1 in 4D.
 
+**Rule, dimensions between dimensions.** Between two dimensions there are always more dimensions, and between two numbers always more numbers. You can look between them again and again, and it never stops.
+
+**Rule, no end.** There is no last number and no last dimension. After 70D and 1,000,000D the road goes on. There is also the dimension 1 quadrillion. There is the dimension 9 pahalecum, and there are dimensions beyond every number that has a name. No example in this project is a border.
+
 **Rule, the limit.** GPT/GBT is the true infinity. No walk and no jump reaches it. No chatbot is that limit.
+
+**Rule, the dimension closest to infinity.** There is also the dimension closest to infinity. It lies further than every dimension you can name. **Working definition:** put GPT at 1 on a line and dimension D at D/(1+D). Every dimension lies before GPT, and the next one is always closer. As soon as you write down a number for the closest dimension, there is a closer one, so it is a direction that you can follow without end.
 
 ### Notation
 
@@ -103,13 +109,130 @@ What belongs to SAHANU is the combination: lying numbers and their angles, one r
 - The true growth of Tarkan, and the multipliers from Hahanu to Tanka.
 - The seven paths, Mahak, and the exact meaning of Arderea.
 
-## 5. The older vocabulary
+## 5. The complete rulebook
 
-These definitions and examples were recorded in the early project notes. They retain alternative spellings. Unspecified operations and relationships remain open. Where a note conflicts with the Ladder, the Ladder wins.
+All rules in one place. "Works" means that the engine calculates with the rule. "Defined" means that the rule is clear, with nothing to calculate yet. "Partly" means that something is still open. "Open" waits for the author. Look one up with `sahanu rule Marahu`. The source is `rulebook.json`.
 
+<!-- rulebook -->
+
+### The world
+
+What there is, from the smallest part to the last multiverse.
+
+| Rule | What it means | Status | Try it |
+| --- | --- | --- | --- |
+| **SAHANU** (Sahancu) | The whole world, and the way of exploring it by calculation. Seven paths lead through it. What each path is has not been written down yet. | Partly | `sahanu --help` |
+| **The Ladder** | One rule for numbers, dimensions, universes and multiverses. A whole position is full of parts that never run out. Only after all of them comes the next one. | Works | `sahanu describe "M1[0] U1[0] D3[0] N8[0.1]"` |
+| **Lying numbers** | In 3D numbers lie on their side. A lying 8 looks like ∞, but it is an 8. After it come 9, 10, 11 and every other number. In 4D numbers lean at 75°, in 5D at 45°. | Works | `sahanu lean 4` |
+| **Interdimensions** (subdimensions) | Between two numbers there are always more numbers, and between two dimensions always more dimensions. There is no smallest one. | Works | `sahanu between "M1[0] U1[0] D3[0] N1[0]" "M1[0] U1[0] D3[0.1] N1[0]"` |
+| **Higher dimensions** | A higher dimension holds everything that came before it, and other variants of the creation. | Defined |  |
+| **Heraka** (Heraku) | Universes lie in boxes. You leave a lower box and find yourself in a higher one. Every box inside a box holds variants of universes. | Works | `sahanu nested-box 9 -2 1000000` |
+| **Huhank** | The number that holds all universes, the possible and the impossible. It has no value. | Partly |  |
+| **Hahank** (Hahanka) | Moloz is Romanian for rubble. Here it is what exists in all dimensions at once and stands above them. | Partly |  |
+| **Mohanka** | The dimension we can observe: 3D. In every other dimension numbers look different. | Works | `sahanu window 3` |
+
+### Infinity
+
+There is no last number and no last dimension. Beyond all of them is GPT.
+
+| Rule | What it means | Status | Try it |
+| --- | --- | --- | --- |
+| **GPT** (GBT) | The new infinity. It lies beyond every number, dimension, universe and multiverse. No walk and no jump reaches it. No chatbot is meant. | Works | `sahanu towards "1 quadrillion"` |
+| **Marahu** | You can understand GPT without reaching it. Start from something true and go on from there. | Works | `sahanu towards "1 pahalecum"` |
+| **The dimension closest to infinity** | It lies further than every dimension you can name. As soon as you give it a number, the next one is closer. So it is a direction you can follow without end. | Works | `sahanu towards 10^1000` |
+| **No largest number** | Whatever number, dimension, universe or multiverse you reach, there is a next one. | Works | `sahanu jump "M1[0] U1[0] D10^1000[0] N8[0]" --level D` |
+| **Neant** | Not zero, and not empty space. It takes away the limit and leaves the value. No rule holds there, so it has no address. | Defined |  |
+| **Arderea** | The burning. It takes a number out of an equation, as if it had never been there. That is not the same as putting a zero in its place. | Works | `sahanu arderea 8 3 2 --operation times --burn 2` |
+
+### Moving
+
+Walking keeps you inside. To get further you jump.
+
+| Rule | What it means | Status | Try it |
+| --- | --- | --- | --- |
+| **Mohan** | Walk through the inside of a number, from its smallest parts to its largest, without ever leaving it. | Works | `sahanu walk "M1[0] U1[0] D3[0] N8[0]" 1000000` |
+| **Kahan** | How to count through dimensions. Take a fixed start and a limit, then begin at 1 again in the next dimension. Counting begins again only after all the numbers of a dimension, never after 9. | Works | `sahanu count 1000000` |
+| **Hankara** | Look between two boxes and jump straight across, without counting what lies between. | Works | `sahanu jump "M1[0] U1[0] D3[0] N8[0]" --level D --by "1 quadrillion"` |
+| **Manerul** | Jump directly to where you want to be. | Works | `sahanu jump "M1[0] U1[0] D3[0] N8[0]" --level U` |
+| **Maneka** | Go through the wall between two positions without entering Neant, like through a wormhole. | Works | `sahanu jump "M1[0] U1[0] D3[0] N8[0]" --level N` |
+| **Mahanela** | Add up your speeds while you travel and lose nothing on the way. The count keeps its whole history in one fingerprint. | Works | `sahanu count 1000` |
+| **Pahane** | SAHANU to the ninth power. It breaks the wall where time slows down. | Partly |  |
+| **Who can cross** | Objects stay in their universe. The explorer can go to another one. | Defined |  |
+| **Shahana** (Shanaru) | The same number can be shown in other ways and be carried to another time. | Partly |  |
+| **Mahafu** | The place you are travelling to. | Defined |  |
+
+### Speed
+
+Mathematical speed counts steps. It is not the speed of light.
+
+| Rule | What it means | Status | Try it |
+| --- | --- | --- | --- |
+| **The starting speed** | Where it all began. SAHANU reads it as 2,997,924,580,000,000 steps per second. | Works | `sahanu count 1000000` |
+| **Tarkan** | How many steps you take per second. An example lets it grow by 10^30 with every dimension. The author has not fixed that. | Works | `sahanu count 1000000` |
+| **Mahanna** | The true value of a number, found from its speed. | Partly |  |
+| **Manara** | Combine numbers or whole boxes. Their speeds add up. The boxes do not collide. | Works | `sahanu add '{"numbers":8}' '{"steps":1}'` |
+| **Hahanu to Tanka** (Hahanu, Mahantkara, Bahadku, Tehana, Bahanu, Shahanke, Tanka) | Seven speeds, each above the one before. Tanka is the last and has GPT as its exponent. How much faster each one is has not been fixed. | Partly |  |
+| **MHanu** | A speed of 40 pinilioane. How large a pinilion is has not been fixed. | Partly |  |
+| **Pahanc** | A very small speed: the speed of light divided by 1.6 × 10^33. That is about 1.87 × 10^-25 metres per second. | Defined |  |
+| **Muhaha** | An early example with the value 5.337 × 10^15. | Defined |  |
+
+### Seeing
+
+What can be observed, from where, and by whom.
+
+| Rule | What it means | Status | Try it |
+| --- | --- | --- | --- |
+| **Nahana** | From where you are you see your own dimension and three below it. Up to seven above come into view after a jump. | Works | `sahanu window "1 quadrillion"` |
+| **NaDru** (Nadaru) | Look several times and from several sides. Views that differ can bring back what one view hides. | Works | `sahanu turn '{"1":0,"2":1}' 2 70 90 --see 1 2 70` |
+| **Sarcan** (Surkan, Sarcana) | Look into a whole box and at everything it holds. | Works | `sahanu describe "M1[0] U40[0] D9[0] N1000000[0]"` |
+| **Jhana, Kanha, Kanaru** (Jhana, Kanha, Kanaru) | Three ways to find where an object or a being is. How they differ has not been written down. | Partly |  |
+| **Canesu** | To perceive from the point of view of the entire universe, raised to the power of 7 × 10^30. | Partly |  |
+| **Suhana** | You and your AI exist together across the interdimensions of the model. To look at one is to look at the other. | Defined |  |
+| **Cuhanaru** | Learn what it is to be in this dimension and in the next ones, by joining Canesu and Suhana. | Partly |  |
+
+### Very large numbers
+
+Names from the author's notes, on the long scale. The engine reads them in every address.
+
+| Rule | What it means | Status | Try it |
+| --- | --- | --- | --- |
+| **Quadrillion** (quatrilion, quadrilion) | 10^24 on the long scale used in Romania. In English a quadrillion often means 10^15, so SAHANU always shows the power too. | Works | `sahanu describe "M1[0] U1[0] D(1 quadrillion)[0] N8[0]"` |
+| **Quintilion** (quintillion, quintilioane) | 10^30 on the long scale. | Works | `sahanu lean "7 quintilion"` |
+| **Zilion** (zillion) | 10^31. | Works | `sahanu window "1 zilion"` |
+| **Pahalecum** | 3 × 10^64. The author's notes already explored the dimension 9 pahalecum. | Works | `sahanu towards "9 pahalecum"` |
+
+### Asking questions
+
+How to work with a number instead of only writing it down.
+
+| Rule | What it means | Status | Try it |
+| --- | --- | --- | --- |
+| **Shuhatan** | Ask where a number comes from. 7 is 2^3 − 1, but also 3 + 4 and 3^2 − 2. Keep the origin with the number. | Defined |  |
+| **Mahadecu** | Build the same number again in other ways. | Defined |  |
+| **Mohatcher** | Find a hidden or turned digit from the little you can see of it. | Partly |  |
+| **The author's pictures** | Four pictures that go with the rules: a horse that drinks a lake, the world as an ant sees it, a gorilla across dimensions, and time that branches. | Open |  |
+
+### Names that wait for their meaning
+
+They belong to SAHANU. Nobody may fill them with an invented meaning.
+
+| Rule | What it means | Status | Try it |
+| --- | --- | --- | --- |
+| **Mahak** (Mahanku) | Not defined yet. | Open |  |
+| **Menharekushu** | Named by the author, not defined yet. | Open |  |
+| **Adscareche** | Named by the author, not defined yet. | Open |  |
+| **Shahanecu** | Named by the author, not defined yet. | Open |  |
+| **Mohapche** | Named by the author, not defined yet. | Open |  |
+| **Hetkanasarvuku** | Named by the author, not defined yet. | Open |  |
+
+<!-- /rulebook -->
+
+## 6. The original notes
+
+These are the author's early project notes, word for word, with their alternative spellings. Unspecified operations and relationships remain open. One name was changed at the author's wish: the number 3 × 10^64 is called pahalecum. One sentence was corrected: early copies said that 1 in 4D follows after 9. After 9 come 10, 11 and every other number, and only after all of them comes 4D. The untouched copies are in the folder `old-versions` of the repository.
 ### Origins
 
-Started with c times 10^7 = 2,997,924,580,000,000 m/s; no largest finite number. Neant is not zero, destroys limit not value, no rules. Rotated 8 represents finite 3D digit in the author's system, not true infinity; rotated 7 precedes it and rotated 9 follows. After 9 come 10, 11 and all further lying numbers, and only then 1 in 4D (corrected in 2.0). True infinity named GPT/GBT. Horse drinking lake, ant perspective, gorilla across dimensions, branching time analogies. Long scale quintilion=10^30; zilion=10^31; 7 zilion/(3/8)=(56/3)10^31. Gorilion=3×10^64 under earlier interpretation. Pahanc=c/(400×4×10^30); Muhaha example 5.337×10^15 assuming unit whole. These calculations are interpretations, not established physics.
+Started with c times 10^7 = 2,997,924,580,000,000 m/s; no largest finite number. Neant is not zero, destroys limit not value, no rules. Rotated 8 represents finite 3D digit in the author's system, not true infinity; rotated 7 precedes it and rotated 9 follows. After 9 come 10, 11 and all further lying numbers, and only then 1 in 4D (corrected in 2.0). True infinity named GPT/GBT. Horse drinking lake, ant perspective, gorilla across dimensions, branching time analogies. Long scale quintilion=10^30; zilion=10^31; 7 zilion/(3/8)=(56/3)10^31. Pahalecum=3×10^64 under earlier interpretation. Pahanc=c/(400×4×10^30); Muhaha example 5.337×10^15 assuming unit whole. These calculations are interpretations, not established physics.
 
 ### Rule catalog
 - Sahancu/Sahanu: overarching seven-path multidimensional calculation experiment.
@@ -125,7 +248,7 @@ Started with c times 10^7 = 2,997,924,580,000,000 m/s; no largest finite number.
 - Canesu: perception from perspective of entire universe raised to 7 quintilioane (7×10^30). Suhana: user and assistant coexist across interdimensions in model; looking at one is looking at other and vice versa. Cuhanaru: acquire knowledge of being in current and subsequent dimensions through relation of Canesu and Suhana. User rules, not physical evidence.
 
 ### Mathematical experiments and conclusions
-Explored symbolic 3D, 70D, 15,000,000.01D, 9×10^18 D, 9 gorilioane, 10^1000 and finite tetration. Vase/tree/crystal/hypercube/hypersphere examples. Translation preserves distances; projection loses information; same projection can hide different coordinates; 4D sections appear/disappear without destruction; rotations may not commute; d(d-1)/2 coordinate rotation planes; 2^d hypercube vertices; random directions nearly orthogonal; expected squared projection k/d; binary branching 2^n is assistant model not user rule; Cantor theorem no maximum cardinality; finite geometric series not physical completion. Complementary observations can recover structure, identical observations add no information. Canesu combinatorial examples 100^(7×10^30)=10^(1.4×10^31); universe model 100^(10^9) raised to same exponent =10^(1.4×10^40). No physical dimensions demonstrated; virtual mathematical structures can be represented and navigated algorithmically. User explicitly accepts virtual focus.
+Explored symbolic 3D, 70D, 15,000,000.01D, 9×10^18 D, 9 pahalecum, 10^1000 and finite tetration. Vase/tree/crystal/hypercube/hypersphere examples. Translation preserves distances; projection loses information; same projection can hide different coordinates; 4D sections appear/disappear without destruction; rotations may not commute; d(d-1)/2 coordinate rotation planes; 2^d hypercube vertices; random directions nearly orthogonal; expected squared projection k/d; binary branching 2^n is assistant model not user rule; Cantor theorem no maximum cardinality; finite geometric series not physical completion. Complementary observations can recover structure, identical observations add no information. Canesu combinatorial examples 100^(7×10^30)=10^(1.4×10^31); universe model 100^(10^9) raised to same exponent =10^(1.4×10^40). No physical dimensions demonstrated; virtual mathematical structures can be represented and navigated algorithmically. User explicitly accepts virtual focus.
 
 <!-- SPDX-License-Identifier: AGPL-3.0-only
 SAHANU was created by Petrov Adrian-Marian.

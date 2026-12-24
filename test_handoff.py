@@ -53,7 +53,7 @@ class TestHandoff(unittest.TestCase):
             self.assertFalse((ROOT/name).exists())
         for name in ("Welcome.md","AGENTS.md","SAHANU-START.txt","README.md","README_RO.md","VERIFY-IMPORT.md"):
             txt=(ROOT/name).read_text().lower()
-            self.assertNotRegex(txt,r"gemini|gem-instructions")
+            self.assertNotRegex(txt,r"gemini\.md|gem-instructions")
         with zipfile.ZipFile(ROOT/"SAHANU-AI.zip") as z:
             self.assertNotIn("GEMINI.md",z.namelist())
             self.assertNotIn("GEM-INSTRUCTIONS.txt",z.namelist())
@@ -74,7 +74,7 @@ class TestHandoff(unittest.TestCase):
         for file in ("README.md","README_RO.md"):
             for link in re.findall(r"\]\(([^)]+)\)",(ROOT/file).read_text()):
                 if not "://" in link and not link.startswith("#"):
-                    self.assertTrue((ROOT/link).exists(),(file,link))
+                    self.assertTrue((ROOT/link.split("#")[0]).exists(),(file,link))
 
 if __name__=="__main__":
     unittest.main()

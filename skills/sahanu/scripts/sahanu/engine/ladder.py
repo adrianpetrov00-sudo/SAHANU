@@ -47,6 +47,52 @@ class Address:
         return " ".join(f"{k}{v[2*i]}[{v[2*i+1]}]" for i, k in enumerate(LEVELS))
 
 
+# Names of very large numbers. The author's notes use the long scale: a quintilion is 10^30.
+NAMES = {"million": 10**6, "quadrillion": 10**24, "quintilion": 10**30, "zilion": 10**31, "pahalecum": 3 * 10**64}
+SPELLED = {"milion": "million", "milioane": "million", "quatrilion": "quadrillion", "quadrilion": "quadrillion", "quadrilioane": "quadrillion",
+           "quintillion": "quintilion", "quintilioane": "quintilion", "zillion": "zilion", "zilioane": "zilion"}
+
+
+def number(text, digits=4000):
+    """Read a whole number the way people write it: 1000000, 1,000,000, 10^1000, 1 quadrillion, 9 pahalecum.
+
+    A computer has to stop somewhere, so one number may have at most `digits` digits. SAHANU itself has no largest number.
+    """
+    t = str(text).strip().lower().strip("()").strip()
+    hit = re.fullmatch(r"(?:(\d{1,3}(?:,\d{3})+|\d+)(?:\s*\^\s*(\d+))?)?\s*([a-z]+)?", t)
+    if not hit or not t:
+        raise ValueError(f"Cannot read {str(text)[:60]!r} as a whole number. Write 1000000, 10^24, 1 quadrillion or 9 pahalecum")
+    base, power, name = hit.groups()
+    if name and (name := SPELLED.get(name, name)) not in NAMES:
+        raise ValueError(f"The name {name[:40]!r} has no fixed size. Known names: {', '.join(NAMES)}")
+    base, power = int((base or "1").replace(",", "")) if len(base or "") <= digits * 2 else 10**digits, int((power or "1")[:9])
+    if base > 1 and power * log10(base) + log10(NAMES.get(name, 1)) >= digits:
+        raise ValueError(f"One call can hold a number of at most {digits} digits. That is a limit of the computer. SAHANU has no largest number")
+    return base**power * NAMES.get(name, 1)
+
+
+def short(n):
+    """Write a very large number so that people can read it: 10^24 instead of 25 digits, 10^24 + 1 for the one after it."""
+    s = str(n)
+    if len(s) <= 15:
+        return s
+    power = len(s) - 1
+    unit = 10 ** (power - 5)
+    near = (n + unit // 2) // unit * unit      # the closest number with six leading digits
+    rest = n - near
+    if abs(rest) < 10**12:
+        head = str(near).rstrip("0")
+        lead, power = head[0] + ("." + head[1:] if head[1:] else ""), len(str(near)) - 1
+        return (f"10^{power}" if lead == "1" else f"{lead} × 10^{power}") + (f" + {rest}" if rest > 0 else f" - {-rest}" if rest else "")
+    return f"about {s[0]}.{s[1:4]} × 10^{power}"
+
+
+def short_address(a):
+    v = astuple(a)
+    part = [f"{short(p.numerator)}" + ("" if p.denominator == 1 else f"/{short(p.denominator)}") for p in v[1::2]]
+    return " ".join(f"{k}{short(w) if len(short(w)) == len(str(w)) else '(' + short(w) + ')'}[{q}]" for k, w, q in zip(LEVELS, v[::2], part))
+
+
 def parse(text):
     """Read 'M1[0.2] U3[7] D4[1/2] N8[0.1]'. Every level must be present, in order."""
     hit = re.fullmatch(r"\s*" + r"\s+".join(k + r"(\d+)\[([0-9./]+)\]" for k in LEVELS) + r"\s*", text)
@@ -75,6 +121,37 @@ def jump(a, level, by=1):
     for j in range(i + 1, 4):
         v[2*j], v[2*j+1] = 1, Fraction(0)
     return Address(*v)
+
+
+def between(a, b):
+    """A place strictly between two places. There always is one: between two numbers, two dimensions, two universes."""
+    a, b = sorted((a, b))
+    if a == b:
+        raise ValueError("Give two different places")
+    x, y = astuple(a), astuple(b)
+    i = next(i for i in range(8) if x[i] != y[i])
+    v = list(x)
+    if i % 2:                              # same position, different parts: take the middle
+        v[i] = (x[i] + y[i]) / 2
+    else:                                  # an earlier position has parts without end: go one further inside it
+        i += 1
+        v[i] = x[i] + 1
+    for j in range(i + 1, 8):
+        v[j] = Fraction(0) if j % 2 else 1
+    mid = Address(*v)
+    assert a < mid < b
+    return mid
+
+
+def towards(dimension):
+    """Marahu: look towards GPT from a dimension. Working definition: put GPT at 1 on a line and dimension D at D/(1+D).
+
+    The order stays, every dimension is below 1, and the next one is always closer. So no dimension is the closest."""
+    if type(dimension) is not int or dimension < 1:
+        raise ValueError("Dimensions start at 1")
+    here, there = squeeze(dimension), squeeze(dimension + 1)
+    assert here < there < 1
+    return {"way_covered": here, "way_left": 1 - here, "next": dimension + 1, "next_is_closer": True}
 
 
 def window(dimension):
@@ -154,45 +231,51 @@ def box_count_dimension(pts, sub=6):
 
 
 # ---- counting -----------------------------------------------------------------------------------
-def count_dimensions(target=1_000_000, finest=-6, limit=6):
+def count_dimensions(target=1_000_000, finest=-6, limit=6, start=1):
     """Kahan: fixed start, local limit, reset, repeat. Really visits every dimension.
 
     In each dimension it stops at 10^finest ... 10^limit, then jumps the wall. Mahanela keeps the
     whole history in one running hash. The times below are model times from the stated speeds.
+    It can start in any dimension. The times are given for a start in 1D only.
     """
-    if not (type(target) is int and target >= 2 and finest <= 0 <= limit):
-        raise ValueError("Choose a target from 2D and exponents around 0")
+    if not (type(target) is int and type(start) is int and 1 <= start < target and finest <= 0 <= limit):
+        raise ValueError("Choose a target above the start and exponents around 0")
     began = time.perf_counter()
     exps = range(finest, limit + 1)
     history = sha256()
     before, stops, ordered = (0, 0), 0, True
-    for dim in range(1, target):
+    size = max(8, (target.bit_length() + 7) // 8)
+    dim = start
+    while dim < target:
         for e in exps:
             here = (dim, e)
             ordered &= before < here
             before = here
             stops += 1
-        history.update(dim.to_bytes(8, "big"))
+        history.update(dim.to_bytes(size, "big"))
+        dim += 1
     arrival = (target, finest)
     ordered &= before < arrival
-    history.update(target.to_bytes(8, "big"))
+    history.update(target.to_bytes(size, "big"))
     steps = 10 ** (limit - finest)
-    first = steps / START_SPEED
-    year = 31_557_600
-    return {
-        "from": f"1D[10^{finest}]", "to": f"{target}D[10^{finest}]",
-        "dimensions_visited": target, "jumps": target - 1, "stops": stops + 1,
+    found = {
+        "from": f"{short(start)}D[10^{finest}]" if start > 10**15 else f"{start}D[10^{finest}]",
+        "to": f"{short(target)}D[10^{finest}]" if target > 10**15 else f"{target}D[10^{finest}]",
+        "dimensions_visited": target - start + 1, "jumps": target - start, "stops": stops + 1,
         "strictly_in_order": ordered, "history_sha256": history.hexdigest(),
         "computer_seconds": round(time.perf_counter() - began, 2),
         "steps_per_dimension": steps,
-        "model": {
-            "one_step_per_second_years": (target - 1) * steps / year,
+    }
+    if start == 1:
+        first = steps / START_SPEED
+        found["model"] = {
+            "one_step_per_second_years": (target - 1) * steps / 31_557_600,
             "constant_start_speed_seconds": (target - 1) * steps / START_SPEED,
             "with_tarkan_growth_seconds": first / (1 - 10.0 ** -GROWTH_ZEROS),
             "share_of_time_after_1D": 10.0 ** -GROWTH_ZEROS,
             "digits_in_final_speed": GROWTH_ZEROS * (target - 1) + int(log10(START_SPEED)) + 1,
-        },
-    }
+        }
+    return found
 
 
 # ---- what counting looks like -------------------------------------------------------------------
@@ -245,6 +328,10 @@ def selfcheck(addresses=20_000, line_pairs=5_000, seed=None):
     assert here < far < jump(here, "N")                       # a walk never reaches the next number
     assert walk(here, 10**1000, level="D") < jump(here, "D")   # nor the next dimension
     assert jump(jump(here, "D"), "U") < jump(here, "U", 2) < jump(here, "M")
+    for _ in range(min(addresses, 2000)):                     # there is always a place between two places
+        a, b = sorted((random_address(r), random_address(r)))
+        assert a == b or a < between(a, b) < b
+    assert number("9 pahalecum") == 27 * 10**64 and number("1 quatrilion") == number("10^24")
     x = Fraction(1)
     for _ in range(1000):                                     # there is always a smaller part
         assert here < walk(here, 1, x / 2) < walk(here, 1, x)

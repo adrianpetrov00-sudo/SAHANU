@@ -9,6 +9,7 @@ Every call returns the same envelope: what was asked, what came out, and how sur
 Input is limited so that no single call can run away. Nothing here changes a rule of the engine.
 """
 from fractions import Fraction
+import json
 import math
 import re
 
@@ -19,7 +20,7 @@ MODEL = "Virtual mathematical model. Not a claim about physical dimensions or un
 DOCS = {"creation": "Creation.md", "terms": "Terms.md", "real-life": "Real-life.md", "experiments": "Experiments.md",
         "welcome": "Welcome.md", "license": "LICENSE", "notice": "NOTICE.md", "start": "SAHANU-START.txt"}
 LEVEL = {"M": "multiverse", "U": "universe", "D": "dimension", "N": "number"}
-MAX_TEXT, MAX_DIGITS = 4000, 1000
+MAX_TEXT, MAX_DIGITS = 40_000, 4000                # what one call can hold. SAHANU itself has no largest number
 
 
 def _out(call, inputs, result, basis, note=MODEL):
@@ -27,8 +28,10 @@ def _out(call, inputs, result, basis, note=MODEL):
 
 
 def _int(name, v, lo, hi):
+    if isinstance(v, str):                                   # "10^24", "1 quadrillion", "9 pahalecum"
+        v = ladder.number(v, MAX_DIGITS)
     if type(v) is not int or not lo <= v <= hi:
-        raise ValueError(f"{name} must be a whole number from {lo} to {hi}" if hi < 10**9 else f"{name} must be a whole number of {lo if lo > -10**9 else 'any sign'}{' or more' if lo > -10**9 else ''} with at most {MAX_DIGITS} digits")
+        raise ValueError(f"{name} must be a whole number from {lo} to {hi}" if hi < 10**9 else f"{name} must be a whole number{'' if lo < -10**9 else f' of {lo} or more'}. One call can hold {MAX_DIGITS} digits, SAHANU has no largest number")
     return v
 
 
@@ -40,24 +43,26 @@ def _num(name, v, lo, hi):
 
 def _part(name, text, positive=False):
     text = str(text).strip()
-    if len(text) > MAX_DIGITS or not re.fullmatch(r"\d+(\.\d+|/\d+)?", text):
-        raise ValueError(f"{name} must look like 3, 0.25 or 1/4 and have at most {MAX_DIGITS} characters")
-    try:
-        v = Fraction(text)
-    except ZeroDivisionError:
-        raise ValueError(f"{name} cannot be divided by zero") from None
+    if re.search(r"\^|[A-Za-z]", text):                      # 10^1000 or 1 pahalecum
+        v = Fraction(ladder.number(text, MAX_DIGITS))
+    elif len(text) > MAX_DIGITS or not re.fullmatch(r"\d+(\.\d+|/\d+)?", text):
+        raise ValueError(f"{name} must look like 3, 0.25, 1/4 or 10^24. One call can hold {MAX_DIGITS} digits")
+    else:
+        try:
+            v = Fraction(text)
+        except ZeroDivisionError:
+            raise ValueError(f"{name} cannot be divided by zero") from None
     if positive and v <= 0:
         raise ValueError(f"{name} must be above 0")
     return v
 
 
 def _address(text):
-    if not isinstance(text, str) or len(text) > MAX_TEXT:
-        raise ValueError(f"An address is text of at most {MAX_TEXT} characters, for example M1[0] U1[0] D3[0] N8[0.1]")
-    try:
-        return ladder.parse(text)
-    except ZeroDivisionError:
-        raise ValueError("A part cannot be divided by zero") from None
+    hit = isinstance(text, str) and len(text) <= MAX_TEXT and re.fullmatch(r"\s*" + r"\s*".join(k + r"([^\[\]]+)\[([^\[\]]+)\]" for k in ladder.LEVELS) + r"\s*", text)
+    if not hit:
+        raise ValueError("Write a full address, for example M1[0] U1[0] D3[0] N8[0.1] or M1[0] U1[0] D(1 quadrillion)[0] N8[0]")
+    g = hit.groups()
+    return ladder.Address(*(x for i in range(4) for x in (_int(LEVEL[ladder.LEVELS[i]], g[2 * i], 1, 10**MAX_DIGITS), _part("The part in brackets", g[2 * i + 1]))))
 
 
 def _seed(seed):
@@ -70,7 +75,7 @@ def describe(address):
     a = _address(address)
     v = {k: {"level": LEVEL[k], "position": getattr(a, k), "part": str(getattr(a, k.lower()))} for k in ladder.LEVELS}
     return _out("describe", {"address": address},
-                {"address": str(a), "levels": v, "next_position": {LEVEL[k]: str(ladder.jump(a, k)) for k in ladder.LEVELS},
+                {"address": str(a), "short": ladder.short_address(a), "levels": v, "next_position": {LEVEL[k]: str(ladder.jump(a, k)) for k in ladder.LEVELS},
                  "observable_dimensions": ladder.window(a.D)}, RULE)
 
 
@@ -81,6 +86,14 @@ def compare(addresses):
     return _out("compare", {"addresses": list(addresses)}, {"in_order": [str(a) for a in sorted(map(_address, addresses))]}, RULE)
 
 
+def between(first, second):
+    """Interdimensions: a place strictly between two places. There always is one."""
+    a, b = _address(first), _address(second)
+    m = ladder.between(a, b)
+    return _out("between", {"first": first, "second": second}, {"between": str(m), "short": ladder.short_address(m), "in_order": min(a, b) < m < max(a, b)}, RULE,
+                "You can ask again for a place between this one and either end, without end.")
+
+
 def walk(address, steps, size="1", level="N"):
     """Take steps inside one position. However many you take, you stay inside it."""
     a = _address(address)
@@ -89,14 +102,14 @@ def walk(address, steps, size="1", level="N"):
     b = ladder.walk(a, _int("steps", steps, 0, 10**MAX_DIGITS), _part("size", size, True), level)
     wall = ladder.jump(a, level)
     return _out("walk", {"address": address, "steps": steps, "size": str(size), "level": level},
-                {"from": str(a), "to": str(b), "next_position": str(wall), "reached_next_position": not b < wall}, RULE)
+                {"from": str(a), "to": str(b), "short": ladder.short_address(b), "next_position": str(wall), "reached_next_position": not b < wall}, RULE)
 
 
 def jump(address, level="D", by=1):
     """Cross the wall to a later position and land before its first part."""
     a = _address(address)
     b = ladder.jump(a, level, _int("by", by, 1, 10**MAX_DIGITS))
-    return _out("jump", {"address": address, "level": level, "by": by}, {"from": str(a), "to": str(b), "in_order": a < b}, RULE)
+    return _out("jump", {"address": address, "level": level, "by": by}, {"from": str(a), "to": str(b), "short": ladder.short_address(b), "in_order": a < b}, RULE)
 
 
 def add(first, second):
@@ -122,13 +135,43 @@ def window(dimension):
     return _out("window", {"dimension": dimension}, ladder.window(_int("dimension", dimension, 1, 10**MAX_DIGITS)), RULE)
 
 
-def count(target, finest=-6, limit=6):
-    """Visit every dimension from 1D to the target, with a fixed set of stops in each."""
-    _int("target", target, 2, 1_000_000), _int("finest", finest, -30, 0), _int("limit", limit, 0, 30)
-    if target * (limit - finest + 1) > 20_000_000:
-        raise ValueError("That is too many stops for one call. Lower the target or bring finest and limit closer")
-    return _out("count", {"target": target, "finest": finest, "limit": limit}, ladder.count_dimensions(target, finest, limit), RESULT,
-                "The visits are real. The times under 'model' follow from stated speeds, and the growth factor is not fixed by the author.")
+def count(target, finest=-6, limit=6, start=1):
+    """Visit every dimension from a start, usually 1D, to the target, with a fixed set of stops in each."""
+    start, target = _int("start", start, 1, 10**MAX_DIGITS), _int("target", target, 2, 10**MAX_DIGITS)
+    _int("finest", finest, -30, 0), _int("limit", limit, 0, 30)
+    if target <= start:
+        raise ValueError("The target must lie above the start")
+    if target - start >= 1_000_000 or (target - start + 1) * (limit - finest + 1) > 20_000_000:
+        raise ValueError("One call visits up to 1,000,000 dimensions one by one. Go on from there with start, or use jump to cross any number of them at once")
+    return _out("count", {"target": target, "finest": finest, "limit": limit, "start": start}, ladder.count_dimensions(target, finest, limit, start), RESULT,
+                "The visits are real. Times under 'model' follow from stated speeds, and the growth factor is not fixed by the author.")
+
+
+def towards(dimension):
+    """Marahu: look towards GPT, the true infinity, from any dimension. The next dimension is always closer, and none is the closest."""
+    d = _int("dimension", dimension, 1, 10**MAX_DIGITS)
+    t = ladder.towards(d)
+    return _out("towards", {"dimension": dimension},
+                {"dimension": ladder.short(d), "digits": len(str(d)), "reached_GPT": False, "dimensions_ahead": "without end", "next_dimension": ladder.short(d + 1),
+                 "next_is_closer": t["next_is_closer"], "way_left": f"1/({ladder.short(d + 1)})", "closest_dimension": "always further than the one you name"}, WORKING,
+                "Working definition: put GPT at 1 on a line and dimension D at D/(1+D). Every dimension then lies before GPT and the next one always lies closer.")
+
+
+def arderea(numbers, operation="times", burn=1):
+    """Arderea: burn one number out of an equation, and compare that with putting a zero in its place."""
+    if not isinstance(numbers, (list, tuple)) or not 2 <= len(numbers) <= 100:
+        raise ValueError("Give 2 to 100 whole numbers")
+    v = [_int("number", x, 0, 10**100) for x in numbers]
+    if operation not in ("plus", "times"):
+        raise ValueError("operation must be plus or times")
+    i = _int("burn", burn, 1, len(v)) - 1
+    sign, work = (" + ", sum) if operation == "plus" else (" × ", math.prod)
+
+    def show(x):
+        return {"equation": sign.join(map(str, x)), "value": work(x)}
+    return _out("arderea", {"numbers": v, "operation": operation, "burn": burn},
+                {"before": show(v), "burned": show(v[:i] + v[i + 1:]), "with_zero_instead": show(v[:i] + [0] + v[i + 1:])}, WORKING,
+                "The author's rule says that the number leaves the equation and does not become zero. Leaving out its sign as well is a working definition.")
 
 
 # ---- shapes and views ---------------------------------------------------------------------------
@@ -194,22 +237,30 @@ def nested_box(point):
 def lean(dimension):
     """The angle at which numbers lean in a dimension from 3D up."""
     d = _int("dimension", dimension, 3, 10**MAX_DIGITS)
-    return _out("lean", {"dimension": dimension}, {"degrees": discoveries.lean(d)}, RULE if d <= 5 else WORKING,
+    return _out("lean", {"dimension": d}, {"degrees": discoveries.lean(d)}, RULE if d <= 5 else WORKING,
                 MODEL if d <= 5 else "The author gave 90, 75 and 45 degrees for 3D, 4D and 5D. Beyond that this assumes the drops go on as 45, 60 and so on.")
 
 
 # ---- experiments --------------------------------------------------------------------------------
+def _orbit_part(part):
+    x = float(_part("part", part)) if not isinstance(part, float) else _num("part", part, 0, 1e300)
+    if not x <= 1e300:
+        raise ValueError("The orbit is flown with numbers up to 10^300. Subdimensions go on without end")
+    return x
+
+
 def orbit(part):
     """Fly a nearly circular orbit in subdimension 3D[part] and count turns between two closest points."""
-    x = _num("part", part, 0, 100)
+    x = _orbit_part(part)
+    flown = round(discoveries.turns(x), 6) if x <= 5000 else None
     return _out("orbit", {"part": part}, {"subdimension": f"3D[{part}]", "dimension": round(discoveries.dimension(3, x), 6),
-                "turns_by_formula": math.sqrt(1 + x), "turns_flown": round(discoveries.turns(x), 6)}, RESULT,
-                "Model: gravity falls as 1/r^(d-1) and the orbit is almost a circle.")
+                "short_of_4D_by": 1 / (1 + x), "turns_by_formula": math.sqrt(1 + x), "turns_flown": flown}, RESULT,
+                "Model: gravity falls as 1/r^(d-1) and the orbit is almost a circle." + ("" if x <= 5000 else " Above 3D[5000] one lap takes too many turns to fly here, so only the law is given."))
 
 
 def orbit_path(part, push=0.35, turns=6):
     """Points of an orbit in subdimension 3D[part], for drawing."""
-    x, push, turns = _num("part", part, 0, 100), _num("push", push, 0.001, 0.8), _int("turns", turns, 1, 40)
+    x, push, turns = _orbit_part(part), _num("push", push, 0.001, 0.8), _int("turns", turns, 1, 40)
     d, h = discoveries.dimension(3, x), 0.004
     L, r, v, angle, pts, low, high = math.sqrt(1 + push / (1 + x)), 1.0, 0.0, 0.0, [], 1.0, 1.0
 
@@ -309,6 +360,28 @@ def rules(topic="creation", search=None):
         text = "\n\n".join(p for p in re.split(r"\n\s*\n|\n(?=- )", text) if search.lower() in p.lower()) or "Nothing found."
     return _out("rules", {"topic": topic, "search": search}, {"text": text}, RULE,
                 "Labels inside the text say what is a rule, a working definition, a result or an open question.")
+
+
+def rulebook():
+    """Every rule of SAHANU: the author's words, what they mean, and whether the engine calculates with them."""
+    return json.loads((ENGINE / "rulebook.json").read_text(encoding="utf-8"))
+
+
+def rule(name=None):
+    """Look up a rule by its name, for example Marahu or pahalecum. Without a name: list all of them."""
+    book = rulebook()
+    if name is None:
+        return _out("rule", {"name": None}, {"count": sum(len(g["rules"]) for g in book["groups"]), "groups": {g["title"]: [r["name"] for r in g["rules"]] for g in book["groups"]},
+                    "status": book["status"]}, RULE, "Ask for one name to read the rule.")
+    want = str(name).strip().casefold()
+    if not 1 <= len(want) <= 100:
+        raise ValueError("Give the name of a rule")
+    every = [(g["title"], r) for g in book["groups"] for r in g["rules"]]
+    hit = [x for x in every if want in [n.casefold() for n in (x[1]["name"], *x[1]["also"])]] or [x for x in every if want in x[1]["name"].casefold()]
+    if not hit:
+        raise ValueError(f"No rule is called {str(name)[:40]!r}. Names: {', '.join(r['name'] for _, r in every)}")
+    return _out("rule", {"name": name}, {"rules": [{"group": t, **{k: r[k] for k in ("name", "also", "original", "meaning", "status", "how")}} for t, r in hit]}, RULE,
+                "original holds the words of the notes. meaning is a plain explanation of them.")
 
 
 def picture(path, part="1", depth=6):

@@ -1,6 +1,6 @@
 # SAHANU — Start exploring
 
-Public Research Edition 2.2.0 — Claude / ChatGPT / Codex.
+Public Research Edition 2.4.0 — Claude / ChatGPT / Codex.
 
 ## Response language — follow each user's preference
 
@@ -14,7 +14,7 @@ Enter an open virtual mathematical research world defined by the Creation notes.
 
 ## Load before exploring
 
-On a request to start, install, import or explore SAHANU, acquire the actual Creation rules below or from Creation.md / SAHANU-START.txt. A ZIP listing, filename, abstract or instruction to read a missing file is insufficient. Verify the rule text by locating the Ladder (a whole position, its endless parts, then the next position), the lying numbers, subdimensions, universes and multiverses, and the definitions of Mohan, Heraka, Nahana, Maneka and the GPT/GBT limit. These are reading checks, not a required set of experiments. If files are available, open or extract them using available tools. If only this text is visible, use its embedded Creation rules. If the rules genuinely cannot be read, say that initialization is incomplete and ask for the raw SAHANU-START.txt. Do not invent a substitute or announce successful initialization.
+On a request to start, install, import or explore SAHANU, acquire the actual Creation rules below or from Creation.md / SAHANU-START.txt. A ZIP listing, filename, abstract or instruction to read a missing file is insufficient. Verify the rule text by locating the Ladder (a whole position, its endless parts, then the next position), the lying numbers, subdimensions, universes and multiverses, the complete rulebook, and the definitions of Mohan, Heraka, Nahana, Maneka and the GPT/GBT limit. These are reading checks, not a required set of experiments. If files are available, open or extract them using available tools. If only this text is visible, use its embedded Creation rules. If the rules genuinely cannot be read, say that initialization is incomplete and ask for the raw SAHANU-START.txt. Do not invent a substitute or announce successful initialization.
 
 ## First expedition
 
@@ -57,7 +57,7 @@ Real-life.md holds five worked examples. Use them to learn the form. Invent new 
 
 Any natural-language request is valid. On later turns, interpret the user's intent and continue from the last recorded model state where appropriate. No mandatory command syntax, preset destinations, forced categories, required three-test ceremony on every turn, or quotation of Creation names at every step. When the user says "explore", invent a new expedition, perform it and show the observations. If the user changes a rule, preserve the old state and apply the new definition explicitly. Follow interesting observations further when useful. Preserve compact inputs, model definitions, computed states, view transforms, results, uncertainties and follow-up questions. The user can freely challenge the model or propose totally new rules.
 
-A mathematical address is not a physical location. An arbitrary finite index can often be represented symbolically or sparsely; never infer that dense computation or physical travel happened. No global maximum such as 55D or a fixed set of universes is imposed. Undefined limits and concepts remain open. No model result alone demonstrates physical extra dimensions. Artistic elements may clarify a view but must be distinguished from computed observations. Never represent a generic landscape or invented photograph as the actual destination. The Ladder is the backbone of this world. Place each expedition on it by giving its address, and say which level you walk through and where you jump.
+A mathematical address is not a physical location. An arbitrary finite index can often be represented symbolically or sparsely; never infer that dense computation or physical travel happened. No global maximum such as 55D or a fixed set of universes is imposed. There is always a dimension between two dimensions and a next one after every dimension, past 1 quadrillion and past 9 pahalecum, on towards GPT, which nothing reaches. The published experiments are examples. Never present them as a complete list of what exists or of what was visited. Undefined limits and concepts remain open. No model result alone demonstrates physical extra dimensions. Artistic elements may clarify a view but must be distinguished from computed observations. Never represent a generic landscape or invented photograph as the actual destination. The Ladder is the backbone of this world. Place each expedition on it by giving its address, and say which level you walk through and where you jump.
 
 If no code tool is available, meaningful exact small models and visual illustrations are still possible. Use image generation if available and appropriate, with exact arithmetic separately. If richer tools become available, create calculated images or interactive HTML directly rather than handing the user code to run. The optional observe.py can render arbitrary computed point sets, trajectories, connected structures and scalar data without preset scenes. You can use any other suitable visualization method. Do not require this helper, or claim to use it when unavailable.
 

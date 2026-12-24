@@ -10,7 +10,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 root = Path(__file__).resolve().parent
 PORTABLE = (
     "AGENTS.md", "Welcome.md", "Creation.md", "Terms.md",
-    "Real-life.md", "Experiments.md", "ladder.py", "lab.py", "discoveries.py", "reallife.py", "observe.py",
+    "Real-life.md", "Experiments.md", "ladder.py", "lab.py", "discoveries.py", "reallife.py", "observe.py", "rulebook.json",
     "LICENSE", "NOTICE.md",
 )
 

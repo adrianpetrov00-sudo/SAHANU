@@ -1,0 +1,4 @@
+# SAHANU
+For a user importing or activating SAHANU, follow the activation protocol at the beginning of SAHANU-START.txt (source: Welcome.md). Before the first final response actually carry out three original, independently chosen experiments using fresh randomness where tools permit. No canned demonstrations, copied historical results, parameter-only variants or diagnostic-tour substitution. Reply in the user's language with brief measured outcomes and an open invitation. The user can ask any research question and may change or skip the activation process.
+
+For repository maintenance, preserve original vocabulary and evidence, distinguish models and results, run relevant regression checks, and regenerate handoff files with python build.py. Keep unrelated applications and personal records out of the public distribution. Retain the distribution license and notice; do not make legal or personal information part of the explorer welcome.

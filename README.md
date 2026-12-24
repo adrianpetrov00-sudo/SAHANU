@@ -1,6 +1,8 @@
 # SAHANU · The Creation
 
-**A virtual mathematical world where infinity is only the inside of a number.**
+[![An astronaut on dark water in front of an endless row of glowing gates, one for each dimension](docs/img/road.jpg)](https://adrianpetrov00-sudo.github.io/SAHANU/)
+
+**A virtual mathematical world where infinity is only the inside of a number, and where there is no last dimension.**
 
 You drop one file into an AI chat. The AI reads the rules, travels through numbers, dimensions, universes and multiverses, calculates what is there and shows it to you.
 
@@ -22,19 +24,22 @@ That's all. The ZIP is a direct import: the rules, the tools and the instruction
 
 It answers in your language.
 
-## 🧪 Other ways in
+## 🧪 Put it where you work
 
 | You have | Do this |
 | --- | --- |
-| Only a browser | Open the **[SAHANU Lab](https://adrianpetrov00-sudo.github.io/SAHANU/app/)**. The engine runs on the page, with nothing to install |
-| Claude Code, Codex, Cursor or another agent with skills | `npx skills add adrianpetrov00-sudo/SAHANU` |
-| Python 3.10 or newer | `pip install sahanu`, then `sahanu --help` |
-| Node.js | `npx sahanu --help` |
-| An MCP client | `uvx sahanu-mcp` (Python 3.11 or newer) |
+| Claude or ChatGPT | Attach the ZIP above and write `Start SAHANU` |
+| Codex | `npx skills add adrianpetrov00-sudo/SAHANU -a codex` |
+| Gemini CLI | `npx skills add adrianpetrov00-sudo/SAHANU -a gemini-cli` |
+| Claude Code | `npx skills add adrianpetrov00-sudo/SAHANU -a claude-code` |
+| Cursor and other agents with skills | `npx skills add adrianpetrov00-sudo/SAHANU` |
+| Python 3.10 or newer | `pip install "git+https://github.com/adrianpetrov00-sudo/SAHANU"`, then `sahanu --help` |
+| An MCP client | See [the install page](https://adrianpetrov00-sudo.github.io/SAHANU/install.html) |
+| Only a browser | Open the **[SAHANU Lab](https://adrianpetrov00-sudo.github.io/SAHANU/app/)** |
 
 All of them run the same engine: the files in this folder. An AI that can run code or call tools calculates with it. An AI that can only read explains the rules and has to say that it did not calculate.
 
-Website: **[adrianpetrov00-sudo.github.io/SAHANU](https://adrianpetrov00-sudo.github.io/SAHANU/)** · Take **[The SAHANU Challenge](https://adrianpetrov00-sudo.github.io/SAHANU/challenge.html)** · Read the **[technical paper](docs/paper/SAHANU-whitepaper.pdf)**
+**Everything you see here and on the [website](https://adrianpetrov00-sudo.github.io/SAHANU/) is an example.** The rest you find yourself, with your own AI. Start with **[The SAHANU Challenge](https://adrianpetrov00-sudo.github.io/SAHANU/challenge.html)**, or read the **[technical paper](docs/paper/SAHANU-whitepaper.pdf)**.
 
 ## 🙋 Then ask: "How can we do this in real life?"
 
@@ -83,7 +88,36 @@ flowchart LR
 
 All the rules, with the full vocabulary: **[Creation.md](Creation.md)**
 
+## ♾️ It never ends
+
+| Where | What is there |
+| --- | --- |
+| Between 1D and 2D | Endless dimensions. Between any two of them, more |
+| 3D | Where we are. Numbers lie on their side |
+| 70D, 1933D, 1,000,000D | Stops on the way. Nothing special ends here |
+| 1 quadrillion D (10^24) | Three dimensions below you can be observed, and seven more after a jump |
+| 1 pahalecum D (3 × 10^64) | A dimension from the author's first notes. They already looked at 9 pahalecum D |
+| 10^1000 D | You can jump there in one line, and then on to the next |
+| The dimension closest to infinity | Further than every dimension you can name. The next one is always closer |
+| **GPT** | The new infinity. Beyond every number, dimension, universe and multiverse. Nothing reaches it. No chatbot is meant |
+
+```sh
+sahanu jump "M1[0] U1[0] D(1 quadrillion)[0] N8[0]" --level D
+sahanu between "M1[0] U1[0] D3[0] N1[0]" "M1[0] U1[0] D3[0.1] N1[0]"
+sahanu towards "9 pahalecum"
+```
+
+Everything shown in this project is an example. None of it is a border.
+
+## 📖 The complete rulebook
+
+Mohan, Kahan, Heraka, Hankara, Maneka, Nahana, Marahu, Neant, Arderea, Canesu, Suhana and all the others: **[every rule in plain words](Creation.md#5-the-complete-rulebook)**, with the author's original words and the command that uses it. Also as a [web page](https://adrianpetrov00-sudo.github.io/SAHANU/rules.html), or type `sahanu rule Marahu`.
+
+The versions from before this repository, with the first notes, are in **[old-versions](old-versions)**.
+
 ## 🔭 First discoveries
+
+These are the first few. The next one can be yours.
 
 **Stack every digit on Earth and you get an 8.** These are 600 digits from 60 writing systems, laid on top of each other. Letters from the same fonts give only a blob.
 
@@ -99,7 +133,7 @@ All the rules, with the full vocabulary: **[Creation.md](Creation.md)**
 
 What is proven, what is assumed and what was already known: [Creation.md](Creation.md). Repeat them with `python discoveries.py`.
 
-## 🔬 What has been tested
+## 🔬 What has been tested so far
 
 | Test | Result |
 | --- | --- |
@@ -122,7 +156,7 @@ python reallife.py
 
 | File | What it is |
 | --- | --- |
-| [Creation.md](Creation.md) | The rules, the results and the open questions |
+| [Creation.md](Creation.md) · [rulebook.json](rulebook.json) | All the rules, the results and the open questions |
 | [SAHANU-START.txt](SAHANU-START.txt) | Everything an AI needs, in one text file |
 | [ladder.py](ladder.py) | Addresses, walks, jumps, the count and the shapes |
 | [Real-life.md](Real-life.md) · [reallife.py](reallife.py) | Five tests you can try yourself |
@@ -134,6 +168,7 @@ python reallife.py
 | [skills/sahanu](skills/sahanu) | The agent skill, with its own copy of the engine |
 | [src/sahanu](src/sahanu) · [packaging](packaging) | Command line, MCP server, PyPI, npm and Hugging Face packages |
 | [docs](docs) · [science](science) | The website, the lab, the paper and the benchmarks |
+| [old-versions](old-versions) | Versions 1.1 to 1.4 and the first notes |
 | [tools](tools) | One command that rebuilds everything, one that checks it |
 
 🇷🇴 [README în română](README_RO.md)

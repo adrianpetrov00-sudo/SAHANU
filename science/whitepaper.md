@@ -1,6 +1,6 @@
 # SAHANU: a lexicographic model of numbers, dimensions, universes and multiverses
 
-**Petrov Adrian-Marian** · Technical whitepaper for version 2.3.0 · 24 December 2026
+**Petrov Adrian-Marian** · Technical whitepaper for version 2.4.0 · 24 December 2026
 
 *Prepared with AI assistance at the author's direction. Not peer reviewed. Code and data: github.com/adrianpetrov00-sudo/SAHANU, AGPL-3.0-only with attribution terms.*
 
@@ -35,6 +35,10 @@ Artistic pictures and films made for SAHANU are illustrations. They are not evid
 
 **Proposition 3 (no smallest part and no last part).** Inside every position, for each part p > 0 there is a smaller part above 0, and for each part there is a larger one. *Proof.* Take p/2 and p + 1. ∎
 
+**Proposition 3a (always something between, always something after).** Between any two different addresses there is another address, and after every dimension there is a next one. *Proof.* Let a < b differ first at coordinate i. If i is a part, take the average and set every later level to position 1 and part 0. If i is a position, raise the part that follows it in a by 1. The result lies strictly between. A jump gives a later dimension. ∎
+
+**Proposition 3b (no dimension closest to GPT).** Put dimension D at D/(1+D) on a line and GPT at 1 (Working definition). Every dimension lies before GPT and each one lies closer than the one before. So no dimension with a number is the closest. *Proof.* D/(1+D) < (D+1)/(D+2) < 1. ∎ The author's rule that there is a dimension closest to infinity is therefore read as a direction that can be followed without end.
+
 **Proposition 4 (the order alone forgets the levels).** The set of all addresses, with the order of Definition 2, is isomorphic to the non-negative rational numbers. *Proof.* The set is countable, has a least element, and has no greatest one. It is dense: let a < b differ first at coordinate i. If i is the last coordinate, take the average of the two parts. If not, raise the last part of a by 1. The result is above a and still below b. By Cantor's theorem on countable dense orders the claim follows. ∎
 
 Proposition 4 matters for honest reading. The levels are extra structure that the author puts on the order. They cannot be recovered from the order alone.
@@ -63,7 +67,7 @@ With fractional parts this fails, because 1, 1/2, 1/4, … descends for ever.
 
 ### 4.1 Counting
 
-The engine visited every dimension from 1D to 1,000,000D with 13 stops in each: 999,999 jumps and 12,999,988 stops, all strictly in order. The path has a SHA-256 fingerprint in `count-to-1000000D.json`. In a separate check, 200,000 random addresses were written, read back and compared without an error.
+The engine visited every dimension from 1D to 1,000,000D with 13 stops in each: 999,999 jumps and 12,999,988 stops, all strictly in order. The path has a SHA-256 fingerprint in `count-to-1000000D.json`. A second run started in dimension 10²⁴, called 1 quadrillion on the long scale, and visited 100,001 dimensions from there, also strictly in order. Neither run is a border: `count` can start in any dimension. In a separate check, 200,000 random addresses were written, read back and compared without an error.
 
 ### 4.2 Shapes
 
@@ -105,7 +109,9 @@ The average of 600 digits from 60 writing systems correlates best with the Benga
 
 Addresses use Python integers and fractions, so the order is exact and has no rounding. Geometry, orbits and waves use double precision. One layer checks inputs and wraps every answer with its basis. The command line, the MCP server, the agent skill, the npm launcher and the browser application all call this layer. There is one copy of the mathematics.
 
-Limits per call: whole numbers of up to 1,000 digits, addresses of up to 4,000 characters, counting up to 1,000,000 dimensions, orbits up to `3D[100]`, waves from 1D to 12D.
+Limits belong to one call on a computer and not to the model, which has no largest number. One call holds whole numbers of up to 4,000 digits and addresses of up to 40,000 characters, and visits up to 1,000,000 dimensions one by one, starting anywhere. Orbits accept any subdimension. They are flown up to `3D[5000]`, and above that only the law is given. Waves run from 1D to 12D.
+
+All rules of the author, 54 entries, are stored in `rulebook.json` with the words of the notes, an explanation and a status. The document, the website and the tools read this one file.
 
 ## 6. Benchmarks
 

@@ -1,0 +1,6 @@
+{
+  "exactNewtonSamplesAndRGB": 172800,
+  "realAddressAndExpressionRoundtrips": 20000,
+  "largeAddressRoundtrip": true,
+  "originChecks": true
+}

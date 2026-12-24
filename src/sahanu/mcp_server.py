@@ -14,7 +14,8 @@ from pydantic import BaseModel, Field
 
 from . import __version__, core
 
-INSTRUCTIONS = """SAHANU is a virtual mathematical world by Petrov Adrian-Marian. Use these tools to calculate. Never invent a
+INSTRUCTIONS = """SAHANU is a virtual mathematical world by Petrov Adrian-Marian. It has no last number, dimension, universe or multiverse;
+beyond all of them lies GPT, the true infinity, which nothing reaches. The published experiments are examples, not the borders. Use these tools to calculate. Never invent a
 result that a tool can compute. Say which parts are the author's rule, a working definition or a computed result: every
 answer carries that in "basis". Read the resource sahanu://docs/creation before inventing an experiment. After results,
 people may ask "How can we do this in real life?": read sahanu://docs/real-life and answer honestly, also when nobody can."""
@@ -35,15 +36,11 @@ HINTS = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_
 Address = Annotated[str, Field(description="Full address, for example M1[0] U1[0] D3[0] N8[0.1]", max_length=core.MAX_TEXT)]
 Level = Annotated[Literal["M", "U", "D", "N"], Field(description="M multiverse, U universe, D dimension, N number")]
 Seed = Annotated[int | None, Field(description="Give a seed to repeat a run exactly", ge=0, le=2**64 - 1)]
-Big = Annotated[int | str, Field(description="Whole number from 0. Send it as text if it is longer than 15 digits")]
+Big = Annotated[int | str, Field(description="Whole number. Send large ones as text: 10^24, 1 quadrillion (long scale, 10^24), 1 pahalecum (3 x 10^64)")]
 
 
 def _big(v):
-    if isinstance(v, str):
-        if not v.isascii() or not v.isdigit() or len(v) > core.MAX_DIGITS + 1:
-            raise ValueError(f"Use a whole number with at most {core.MAX_DIGITS} digits")
-        return int(v)
-    return v
+    return core.ladder.number(v, core.MAX_DIGITS) if isinstance(v, str) else v
 
 
 def tool(title):
@@ -80,6 +77,30 @@ def compare(addresses: Annotated[list[str], Field(min_length=2, max_length=200)]
     return answer(core.compare(addresses))
 
 
+@tool("Find a place between two places")
+def between(first: Address, second: Address) -> Answer:
+    """Interdimensions: return a place strictly between two places. There always is one, between any two numbers, dimensions or universes."""
+    return answer(core.between(first, second))
+
+
+@tool("Look towards GPT, the true infinity")
+def towards(dimension: Big) -> Answer:
+    """Marahu: from any dimension, however high, see that GPT is not reached and that the next dimension is always closer."""
+    return answer(core.towards(_big(dimension)))
+
+
+@tool("Burn a number out of an equation")
+def arderea(numbers: Annotated[list[Big], Field(min_length=2, max_length=100)], operation: Literal["plus", "times"] = "times", burn: Annotated[int, Field(ge=1, description="Which number leaves, counted from 1")] = 1) -> Answer:
+    """Arderea: remove one number from a sum or product and compare that with replacing it by zero."""
+    return answer(core.arderea([_big(x) for x in numbers], operation, burn))
+
+
+@tool("Look up a SAHANU rule")
+def rule(name: Annotated[str | None, Field(description="Name such as Marahu, Kahan or pahalecum. Leave out to list all rules", max_length=100)] = None) -> Answer:
+    """The complete rulebook: the author's words, their meaning, and whether the engine calculates with the rule."""
+    return answer(core.rule(name))
+
+
 @tool("Walk inside a position")
 def walk(address: Address, steps: Big, size: Annotated[str, Field(description="Step size such as 1, 0.25 or 1/4")] = "1", level: Level = "N") -> Answer:
     """Take steps inside one position and see whether the next position was reached. A walk never reaches it."""
@@ -105,9 +126,9 @@ def window(dimension: Big) -> Answer:
 
 
 @tool("Count through dimensions")
-def count(target: Annotated[int, Field(ge=2, le=1_000_000)], finest: Annotated[int, Field(ge=-30, le=0)] = -6, limit: Annotated[int, Field(ge=0, le=30)] = 6) -> Answer:
-    """Really visit every dimension from 1D to the target (at most 1,000,000D) and return the counts, a history hash and model times."""
-    return answer(core.count(target, finest, limit))
+def count(target: Big, finest: Annotated[int, Field(ge=-30, le=0)] = -6, limit: Annotated[int, Field(ge=0, le=30)] = 6, start: Big = 1) -> Answer:
+    """Really visit every dimension from a start (usually 1D) to the target, up to 1,000,000 of them per call, and return counts and a history hash. The start can be any dimension."""
+    return answer(core.count(_big(target), finest, limit, _big(start)))
 
 
 @tool("Shape of a subdimension")
@@ -147,13 +168,13 @@ def lean(dimension: Big) -> Answer:
 
 
 @tool("Orbit in a subdimension")
-def orbit(part: Annotated[float, Field(ge=0, le=100)]) -> Answer:
+def orbit(part: Annotated[str | float, Field(description="Part x of 3D[x]: any number from 0, such as 0.5, 19.87 or 1 quadrillion")]) -> Answer:
     """Fly an orbit in subdimension 3D[x] and compare the counted turns with the formula sqrt(1+x)."""
     return answer(core.orbit(part))
 
 
 @tool("Path of an orbit")
-def orbit_path(part: Annotated[float, Field(ge=0, le=100)], push: Annotated[float, Field(ge=0.001, le=0.8)] = 0.35, turns: Annotated[int, Field(ge=1, le=12)] = 4) -> Answer:
+def orbit_path(part: Annotated[str | float, Field(description="Part x of 3D[x]: any number from 0, such as 0.5, 19.87 or 1 quadrillion")], push: Annotated[float, Field(ge=0.001, le=0.8)] = 0.35, turns: Annotated[int, Field(ge=1, le=12)] = 4) -> Answer:
     """Points of an orbit in subdimension 3D[x], for drawing."""
     return answer(core.orbit_path(part, push, turns))
 

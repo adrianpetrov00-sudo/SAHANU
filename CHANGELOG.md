@@ -1,5 +1,20 @@
 # SAHANU release history
 
+## 2.4.0 · 2026-12-24
+
+SAHANU was created by Petrov Adrian-Marian. Modified on 2026-12-24 at the author's direction, with AI assistance.
+
+**The rules are in front again.** The author's notes were still in the project, but as one dense block at the end, and the website and README showed only a few rules. That made SAHANU look small.
+
+- `rulebook.json`: every rule with the author's words, a plain explanation, its status and the command that uses it. It fills Creation.md, the website, `sahanu rule` and the MCP server. `test_rules.py` fails if one is missing.
+- No end: the engine reads 1 quadrillion, 7 quintilion, 1 zilion, 9 pahalecum and 10^1000 in every address. A test jumps past each of them.
+- The number 3 × 10^64 is now called pahalecum, at the author's wish.
+- New calls: `between` (there is always a dimension between two dimensions), `towards` (Marahu: look towards GPT, which nothing reaches), `arderea` (burn a number out of an equation), `rule`.
+- `count` can start in any dimension. Orbits accept any subdimension, not only 0 to 100.
+- Limits of a call are now described as limits of the computer, not of SAHANU.
+- New design for the website, with an endless flight through the dimensions.
+- `old-versions`: versions 1.1 to 1.4 and the first notes of 9 December.
+
 ## 2.3.0 · 2026-12-24
 
 SAHANU was created by Petrov Adrian-Marian. Modified on 2026-12-24 at the author's direction, with AI assistance.

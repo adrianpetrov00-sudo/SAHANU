@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explore SAHANU, an open mathematical lab and offline atlas."><title>SAHANU · The Creation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f5f7fb;background:#080e18;font:17px/1.53 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:0 6vw 32px}header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:26px 0;border-bottom:1px solid #283346}header b{letter-spacing:.24em}a{color:#a7eeed;text-underline-offset:5px}section{display:grid;grid-template-columns:1.04fr 1fr;gap:3vw;align-items:center;padding:56px 0}h1{font-size:clamp(54px,7vw,98px);letter-spacing:-.06em;line-height:1;margin:20px 0}h2{font-size:24px;line-height:1.18}p{color:#bac6d8;max-width:44ch}small{color:#9df2eb;letter-spacing:.14em;font:600 12px monospace}nav{display:flex;gap:12px;flex-wrap:wrap;padding-top:14px}nav a{font-size:16px;text-decoration:none;padding:14px 19px;border-radius:32px;background:#a5f8ee;color:#051823;font-weight:650}nav a+a{background:#1b2b40;color:white}figure{margin:0;text-align:center}canvas{width:100%;border-radius:50%;box-shadow:0 0 52px #5371aa19;aspect-ratio:1}figcaption{font-size:13px;color:#99aec9}article{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;border-top:1px solid #354050;padding:30px 0}article p,footer{font-size:15px}footer{border-block:1px solid #283346}a:hover{filter:brightness(1.13)}a:focus-visible{outline:3px solid orange}#origin{color:#f9f9ff;text-decoration:none}
+@media(max-width:770px){section,article{grid-template-columns:1fr;gap:24px}section{padding:32px 0}figure{width:min(100%,360px);margin:auto}article{gap:4px}header{font-size:13px}nav a{font-size:15px;padding:12px 15px}}
+</style>
+<main><header><b>SAHANU</b><a href="#start">Get started ↓</a></header>
+<section><div><small>THE CREATION &nbsp; / &nbsp; OPEN LAB</small><h1>Explore without<br>a fixed itinerary.</h1><p>Ask anything about a virtual mathematical world. Let an AI invent three fresh experiments, then travel between mathematical dimensions, number structures and alternate universe models on your own terms.</p><nav><a href="SAHANU-Open-Atlas.html">Open the Atlas ↗</a><a href="SAHANU-START.txt" download>Get the AI file ↓</a></nav></div>
+<figure><canvas width="680" height="680" aria-label="Five basins of convergence for the fifth roots of unity"></canvas><figcaption>One view from the optional Open Atlas · Newton’s method · z⁵ = 1</figcaption></figure></section>
+<article id="start"><div><small>01 / EXPLORE</small><h2>Explore the Atlas</h2><p>Enter the mirror, choose Explore atlas and inspect a point on the border. Compare the 2D map and 3D geometry.</p><a download href="SAHANU-Open-Atlas.html">Save the offline Atlas</a></div>
+<div><small>02 / ASK</small><h2>Bring your question</h2><p>Attach the AI text file to a new chat. Send “Start SAHANU” or ask in your own language. The assistant should perform three new, independently chosen experiments in its first reply.</p><a download href="SAHANU-AI.zip">Download the AI ZIP</a></div>
+<div><small>03 / VERIFY</small><h2>Design a new experiment</h2><p>Use the reference Python functions or build a new mathematical model. Compare calculated results with independent checks.</p><a download href="lab.py">Download lab.py</a></div></article>
+<footer><span><a href="NOTICE.md">Project credits</a></span><a id="origin" href="README.md">Project &amp; optional support ↗</a></footer></main>
+<script>
+let a=document.querySelector('canvas'),c=a.getContext('2d'),im=c.createImageData(680,680),pal=[[68,198,217],[236,158,83],[145,117,225],[98,196,135],[225,98,148]]
+for(let j=0;j<680;j++)for(let i=0;i<680;i++){
+ let x=(i-339.5)/210,y=(339.5-j)/210,n=0
+ for(;n<=65;n++){let r=x*x-y*y,t=2*x*y,u=r*r-t*t,v=2*r*t,f=u*x-v*y-1,g=u*y+v*x,d=5*(u*u+v*v)
+ if(f*f+g*g<=1e-16)break
+ if(d*5<=1e-28|| !isFinite(d)){n=66;break}
+ x-=(u*f+v*g)/d;y-=(u*g-v*f)/d}
+ let k=(Math.round(Math.atan2(y,x)*5/(2*Math.PI))+5)%5,b=.27+.73*Math.exp(-n/17),p=(j*680+i)*4
+ for(let z=0;z<3;z++)im.data[p+z]=n>65?8:Math.floor(pal[k][z]*b)
+ im.data[p+3]=255
+}
+c.putImageData(im,0,0)
+const h=location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i),repo=location.pathname.split('/')[1]
+if(h && /^[\w.-]+$/.test(repo))document.querySelector('#origin').href='https://github.com/'+h[1]+'/'+repo+'#support'
+</script></html>

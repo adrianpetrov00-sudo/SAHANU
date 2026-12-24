@@ -1,0 +1,12 @@
+const tags=['int','+','−','×','÷','^','sin','cos','tan','abs','sqrt','exp','ln','atan','min','max'];
+const binary=new Set(['+','−','×','÷','^','min','max']);
+const zz=n=>n%2n===0n?n/2n:-(n+1n)/2n, izz=n=>n>=0n?2n*n:-2n*n-1n;
+function isqrt(n){if(n<2n)return n;let a=1n<<BigInt(Math.ceil(n.toString(2).length/2));while(true){let b=(a+n/a)/2n;if(b>=a)return a;a=b}}
+function pair(a,b){let s=a+b;return s*(s+1n)/2n+b}
+function unpair(n){let w=(isqrt(8n*n+1n)-1n)/2n,t=w*(w+1n)/2n,b=n-t;return[w-b,b]}
+function decode(n){if(n<4n)return{op:['x','y','π','e'][Number(n)]};let k=n-4n,op=tags[Number(k%16n)],q=k/16n;if(op==='int')return{op,v:zz(q)};if(binary.has(op)){let[a,b]=unpair(q);return{op,a:decode(a),b:decode(b)}}return{op,a:decode(q)}}
+function encode(t){let p=['x','y','π','e'].indexOf(t.op);if(p>=0)return BigInt(p);let q=t.op==='int'?izz(t.v):binary.has(t.op)?pair(encode(t.a),encode(t.b)):encode(t.a);return 4n+16n*q+BigInt(tags.indexOf(t.op))}
+function addr(x,y,z){x=BigInt(x);y=BigInt(y);z=BigInt(z);let r=[x,y,z].map(v=>v<0n?-v:v).reduce((a,b)=>a>b?a:b);if(!r)return 0n;let a=2n*r+1n,b=a-2n,base=b**3n;if(x===-r||x===r)return base+(x===r?a*a:0n)+(y+r)*a+(z+r);base+=2n*a*a;if(y===-r||y===r)return base+(y===r?b*a:0n)+(x+r-1n)*a+(z+r);base+=2n*b*a;return base+(z===r?b*b:0n)+(x+r-1n)*b+(y+r-1n)}
+function unaddr(n){if(n===0n)return[0,0,0];let lo=1n,hi=1n;while((2n*hi+1n)**3n<=n)hi*=2n;while(lo<hi){let m=(lo+hi)/2n;if((2n*m+1n)**3n>n)hi=m;else lo=m+1n}let r=lo,a=2n*r+1n,b=a-2n,q=n-b**3n,x,y,z;if(q<2n*a*a){x=q<a*a?-r:r;q%=a*a;y=q/a-r;z=q%a-r}else{q-=2n*a*a;if(q<2n*b*a){y=q<b*a?-r:r;q%=b*a;x=q/a-r+1n;z=q%a-r}else{q-=2n*b*a;z=q<b*b?-r:r;q%=b*b;x=q/b-r+1n;y=q%b-r+1n}}return[x,y,z].map(Number)}
+function fmt(t){let o=t.op;if(o==='int')return t.v.toString();if(!t.a)return o;if(o==='min'||o==='max')return o+'('+fmt(t.a)+', '+fmt(t.b)+')';if(t.b)return '('+fmt(t.a)+' '+o+' '+fmt(t.b)+')';return o+'('+fmt(t.a)+')'}
+function evaluate(t,x,y){let o=t.op;if(o==='x')return x;if(o==='y')return y;if(o==='π')return Math.PI;if(o==='e')return Math.E;if(o==='int')return Number(t.v);let a=evaluate(t.a,x,y),b=t.b?evaluate(t.b,x,y):0;if(!Number.isFinite(a)||!Number.isFinite(b))return NaN;switch(o){case '+':return a+b;case '−':return a-b;case '×':return a*b;case '÷':return b===0?NaN:a/b;case '^':return a===0&&b===0?NaN:Math.pow(a,b);case 'min':return Math.min(a,b);case 'max':return Math.max(a,b);case 'ln':return Math.log(a);default:return Math[o](a)}}
