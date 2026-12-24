@@ -1,0 +1,75 @@
+{
+  "turns_between_closest_points": {
+    "3D[0]": {
+      "law": 1.0,
+      "flown": 1.0
+    },
+    "3D[0.5625]": {
+      "law": 1.25,
+      "flown": 1.25
+    },
+    "3D[1.25]": {
+      "law": 1.5,
+      "flown": 1.5
+    },
+    "3D[3]": {
+      "law": 2.0,
+      "flown": 2.0
+    },
+    "3D[8]": {
+      "law": 3.0,
+      "flown": 3.0
+    },
+    "3D[15]": {
+      "law": 4.0,
+      "flown": 4.0
+    }
+  },
+  "left_after_a_clap": {
+    "2D": 0.206,
+    "2.5D": 0.0561,
+    "3D": 2.9e-09,
+    "3.5D": 0.0119,
+    "4D": 0.00861,
+    "5D": 4.56e-08
+  },
+  "our_subdimension_is_below_about": 1.1e-11,
+  "subdimension_that_would_explain_43_arcsec": 1.6e-07,
+  "upright_again": [
+    6,
+    15,
+    38,
+    47
+  ],
+  "upside_down": [
+    14,
+    23,
+    30,
+    39
+  ],
+  "angles_used": 16,
+  "repeats_after": 48,
+  "way_back": {
+    "seed": "17174368830329599812",
+    "walks": 300,
+    "reached_the_start": 300,
+    "longest": 2252
+  },
+  "digits_of_the_world": {
+    "digit_systems": 60,
+    "digits": 600,
+    "method": "Every Unicode decimal digit system with an available open font, mostly Noto. The ten digits of a system share one scale and are centred. All 600 are averaged and compared with each digit by correlation.",
+    "closest_digit": "BENGALI DIGIT FOUR, written like an 8",
+    "correlation": 0.713,
+    "western_8_correlation": 0.644,
+    "western_8_rank": 5,
+    "first_place_in_400_resamplings": {
+      "same scale": 387,
+      "same scale, blurred": 400,
+      "every digit stretched to the same height": 70,
+      "stretched and blurred": 193
+    },
+    "note": "When every digit is stretched to the same height, the Brahmi zero, an open ring, competes for first place.",
+    "control": "590 random letters from the same fonts average to a blob. Its best correlation with any digit is 0.568, and that digit is not an 8."
+  }
+}

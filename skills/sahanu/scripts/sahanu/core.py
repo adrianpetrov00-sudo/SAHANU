@@ -1,0 +1,320 @@
+# SPDX-FileCopyrightText: 2026 Petrov Adrian-Marian
+# SPDX-License-Identifier: AGPL-3.0-only
+# SAHANU was created by Petrov Adrian-Marian.
+# Additional terms under GNU AGPL section 7(b) and (c) in NOTICE.md.
+# Provided "AS IS" WITHOUT WARRANTY. See LICENSE.
+"""One set of checked calls into the engine. The command line, the MCP server and the web page all use this file.
+
+Every call returns the same envelope: what was asked, what came out, and how sure we are of it.
+Input is limited so that no single call can run away. Nothing here changes a rule of the engine.
+"""
+from fractions import Fraction
+import math
+import re
+
+from . import ENGINE, __version__, discoveries, lab, ladder, observe, reallife
+
+RULE, WORKING, RESULT = "author's rule", "working definition", "computed result"
+MODEL = "Virtual mathematical model. Not a claim about physical dimensions or universes."
+DOCS = {"creation": "Creation.md", "terms": "Terms.md", "real-life": "Real-life.md", "experiments": "Experiments.md",
+        "welcome": "Welcome.md", "license": "LICENSE", "notice": "NOTICE.md", "start": "SAHANU-START.txt"}
+LEVEL = {"M": "multiverse", "U": "universe", "D": "dimension", "N": "number"}
+MAX_TEXT, MAX_DIGITS = 4000, 1000
+
+
+def _out(call, inputs, result, basis, note=MODEL):
+    return {"call": call, "engine_version": __version__, "inputs": inputs, "result": result, "basis": basis, "note": note}
+
+
+def _int(name, v, lo, hi):
+    if type(v) is not int or not lo <= v <= hi:
+        raise ValueError(f"{name} must be a whole number from {lo} to {hi}" if hi < 10**9 else f"{name} must be a whole number of {lo if lo > -10**9 else 'any sign'}{' or more' if lo > -10**9 else ''} with at most {MAX_DIGITS} digits")
+    return v
+
+
+def _num(name, v, lo, hi):
+    if type(v) not in (int, float) or not math.isfinite(v) or not lo <= v <= hi:
+        raise ValueError(f"{name} must be a number from {lo} to {hi}")
+    return float(v)
+
+
+def _part(name, text, positive=False):
+    text = str(text).strip()
+    if len(text) > MAX_DIGITS or not re.fullmatch(r"\d+(\.\d+|/\d+)?", text):
+        raise ValueError(f"{name} must look like 3, 0.25 or 1/4 and have at most {MAX_DIGITS} characters")
+    try:
+        v = Fraction(text)
+    except ZeroDivisionError:
+        raise ValueError(f"{name} cannot be divided by zero") from None
+    if positive and v <= 0:
+        raise ValueError(f"{name} must be above 0")
+    return v
+
+
+def _address(text):
+    if not isinstance(text, str) or len(text) > MAX_TEXT:
+        raise ValueError(f"An address is text of at most {MAX_TEXT} characters, for example M1[0] U1[0] D3[0] N8[0.1]")
+    try:
+        return ladder.parse(text)
+    except ZeroDivisionError:
+        raise ValueError("A part cannot be divided by zero") from None
+
+
+def _seed(seed):
+    return None if seed is None else _int("seed", seed, 0, 2**64 - 1)
+
+
+# ---- the Ladder ---------------------------------------------------------------------------------
+def describe(address):
+    """Read an address: where it is, what comes next and what can be observed from there."""
+    a = _address(address)
+    v = {k: {"level": LEVEL[k], "position": getattr(a, k), "part": str(getattr(a, k.lower()))} for k in ladder.LEVELS}
+    return _out("describe", {"address": address},
+                {"address": str(a), "levels": v, "next_position": {LEVEL[k]: str(ladder.jump(a, k)) for k in ladder.LEVELS},
+                 "observable_dimensions": ladder.window(a.D)}, RULE)
+
+
+def compare(addresses):
+    """Put addresses in Ladder order, from the first to the last."""
+    if not isinstance(addresses, (list, tuple)) or not 2 <= len(addresses) <= 200:
+        raise ValueError("Give 2 to 200 addresses")
+    return _out("compare", {"addresses": list(addresses)}, {"in_order": [str(a) for a in sorted(map(_address, addresses))]}, RULE)
+
+
+def walk(address, steps, size="1", level="N"):
+    """Take steps inside one position. However many you take, you stay inside it."""
+    a = _address(address)
+    if level not in ladder.LEVELS:
+        raise ValueError("level must be M, U, D or N")
+    b = ladder.walk(a, _int("steps", steps, 0, 10**MAX_DIGITS), _part("size", size, True), level)
+    wall = ladder.jump(a, level)
+    return _out("walk", {"address": address, "steps": steps, "size": str(size), "level": level},
+                {"from": str(a), "to": str(b), "next_position": str(wall), "reached_next_position": not b < wall}, RULE)
+
+
+def jump(address, level="D", by=1):
+    """Cross the wall to a later position and land before its first part."""
+    a = _address(address)
+    b = ladder.jump(a, level, _int("by", by, 1, 10**MAX_DIGITS))
+    return _out("jump", {"address": address, "level": level, "by": by}, {"from": str(a), "to": str(b), "in_order": a < b}, RULE)
+
+
+def add(first, second):
+    """Walk the first, then the second. Order matters: 1 + 8 is 8, while 8 + 1 is 8[1]."""
+    names = ("steps", "numbers", "dimensions", "universes", "multiverses")
+
+    def read(x):
+        if not isinstance(x, dict) or not set(x) <= set(names):
+            raise ValueError(f"Use a mapping with any of {', '.join(names)}")
+        return {names.index(k): _int(k, v, 0, 10**MAX_DIGITS) for k, v in x.items() if v}
+
+    def show(d):
+        return {names[k]: d[k] for k in sorted(d, reverse=True)}
+    a, b = read(first), read(second)
+    ab, ba = ladder.add(a, b), ladder.add(b, a)
+    return _out("add", {"first": first, "second": second},
+                {"first_then_second": show(ab), "second_then_first": show(ba), "order_matters": ab != ba}, RULE,
+                "This is Cantor's ordinal addition, written in Ladder levels.")
+
+
+def window(dimension):
+    """Nahana: which dimensions are observable, and which need a jump first."""
+    return _out("window", {"dimension": dimension}, ladder.window(_int("dimension", dimension, 1, 10**MAX_DIGITS)), RULE)
+
+
+def count(target, finest=-6, limit=6):
+    """Visit every dimension from 1D to the target, with a fixed set of stops in each."""
+    _int("target", target, 2, 1_000_000), _int("finest", finest, -30, 0), _int("limit", limit, 0, 30)
+    if target * (limit - finest + 1) > 20_000_000:
+        raise ValueError("That is too many stops for one call. Lower the target or bring finest and limit closer")
+    return _out("count", {"target": target, "finest": finest, "limit": limit}, ladder.count_dimensions(target, finest, limit), RESULT,
+                "The visits are real. The times under 'model' follow from stated speeds, and the growth factor is not fixed by the author.")
+
+
+# ---- shapes and views ---------------------------------------------------------------------------
+def shape(part, depth=6, points=True):
+    """Draw subdimension 1D[part] as a self-similar curve and measure its dimension independently."""
+    p = _part("part", part)
+    _int("depth", depth, 1, 7)
+    pts = ladder.shape(p, depth)
+    try:
+        seen = round(ladder.box_count_dimension(pts), 4)
+    except ValueError:
+        seen = None
+    r = {"subdimension": f"1D[{p}]", "defined_dimension": round(ladder.shape_dimension(p), 6), "measured_dimension": seen,
+         "point_count": len(pts)}
+    if points:
+        r["points"] = [[round(z.real, 6), round(z.imag, 6)] for z in pts]
+    return _out("shape", {"part": str(part), "depth": depth, "points": points}, r, WORKING,
+                "Box counting on a finite drawing is usually off by a few hundredths." + ("" if seen else " This depth is too small to measure."))
+
+
+def turn(point, from_axis, to_axis, degrees, see=(1, 2, 3)):
+    """Turn a point from one axis towards another in any dimension, and project it on the axes you can see."""
+    if not isinstance(point, dict) or not 1 <= len(point) <= 1000:
+        raise ValueError("Give 1 to 1000 coordinates, for example {\"1\": 0.5, \"70\": 1}")
+    try:
+        v = {_int("axis", int(k), 1, 10**MAX_DIGITS): _num("coordinate", x, -1e100, 1e100) for k, x in point.items()}
+        see = [_int("axis", int(a), 1, 10**MAX_DIGITS) for a in see]
+    except TypeError:
+        raise ValueError("Axes are whole numbers from 1") from None
+    if not 1 <= len(see) <= 100:
+        raise ValueError("Look along 1 to 100 axes")
+    w = lab.rotate(v, _int("from_axis", from_axis, 1, 10**MAX_DIGITS), _int("to_axis", to_axis, 1, 10**MAX_DIGITS),
+                   math.radians(_num("degrees", degrees, -1e6, 1e6)))
+    return _out("turn", {"point": point, "from_axis": from_axis, "to_axis": to_axis, "degrees": degrees, "see": see},
+                {"seen_before": list(lab.project(v, see)), "seen_after": list(lab.project(w, see)),
+                 "coordinates": {str(k): x for k, x in w.items()},
+                 "length_before": math.sqrt(lab.norm2(v)), "length_after": math.sqrt(lab.norm2(w))}, RESULT)
+
+
+def slice_ball(radius, steps=21):
+    """Pass a ball from one dimension higher through our space and return the radius of each slice."""
+    r = _num("radius", radius, 0, 1e100)
+    _int("steps", steps, 2, 2001)
+    hs = [r * (2 * i / (steps - 1) - 1) for i in range(steps)]
+    return _out("slice_ball", {"radius": radius, "steps": steps}, {"slices": [{"height": h, "radius": lab.section(r, h)} for h in hs]}, RESULT)
+
+
+def middle_ball(dimension):
+    """The ball that touches all unit balls in the corners of a box. Above 9D it sticks out of the box."""
+    r = lab.middle_ball(_int("dimension", dimension, 1, 10**300))
+    return _out("middle_ball", {"dimension": dimension}, {"radius": r, "box_half_width": 2, "sticks_out": r > 2}, RESULT, "A known result of geometry.")
+
+
+def nested_box(point):
+    """Heraka: the smallest nested box [-2^k, 2^k] that holds a point with whole coordinates."""
+    if not isinstance(point, (list, tuple)) or not 1 <= len(point) <= 10_000:
+        raise ValueError("Give 1 to 10,000 whole coordinates")
+    for v in point:
+        _int("coordinate", v, -10**MAX_DIGITS, 10**MAX_DIGITS)
+    return _out("nested_box", {"point": list(point)}, {"box": lab.box_of(tuple(point))}, WORKING)
+
+
+def lean(dimension):
+    """The angle at which numbers lean in a dimension from 3D up."""
+    d = _int("dimension", dimension, 3, 10**MAX_DIGITS)
+    return _out("lean", {"dimension": dimension}, {"degrees": discoveries.lean(d)}, RULE if d <= 5 else WORKING,
+                MODEL if d <= 5 else "The author gave 90, 75 and 45 degrees for 3D, 4D and 5D. Beyond that this assumes the drops go on as 45, 60 and so on.")
+
+
+# ---- experiments --------------------------------------------------------------------------------
+def orbit(part):
+    """Fly a nearly circular orbit in subdimension 3D[part] and count turns between two closest points."""
+    x = _num("part", part, 0, 100)
+    return _out("orbit", {"part": part}, {"subdimension": f"3D[{part}]", "dimension": round(discoveries.dimension(3, x), 6),
+                "turns_by_formula": math.sqrt(1 + x), "turns_flown": round(discoveries.turns(x), 6)}, RESULT,
+                "Model: gravity falls as 1/r^(d-1) and the orbit is almost a circle.")
+
+
+def orbit_path(part, push=0.35, turns=6):
+    """Points of an orbit in subdimension 3D[part], for drawing."""
+    x, push, turns = _num("part", part, 0, 100), _num("push", push, 0.001, 0.8), _int("turns", turns, 1, 40)
+    d, h = discoveries.dimension(3, x), 0.004
+    L, r, v, angle, pts, low, high = math.sqrt(1 + push / (1 + x)), 1.0, 0.0, 0.0, [], 1.0, 1.0
+
+    def pull(r):
+        return L * L / r**3 - r ** (1 - d)
+    for i in range(400_000):
+        if i % 6 == 0:
+            pts.append([round(r * math.cos(angle), 5), round(r * math.sin(angle), 5)])
+        k1, l1 = v, pull(r)
+        k2, l2 = v + h / 2 * l1, pull(r + h / 2 * k1)
+        k3, l3 = v + h / 2 * l2, pull(r + h / 2 * k2)
+        k4, l4 = v + h * l3, pull(r + h * k3)
+        r2 = r + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+        v += h / 6 * (l1 + 2 * l2 + 2 * l3 + l4)
+        angle += L * h * 2 / (r * r + r2 * r2)
+        r = r2
+        low, high = min(low, r), max(high, r)
+        if angle > 2 * math.pi * turns or r > 30 or r < 0.02:
+            break
+    return _out("orbit_path", {"part": part, "push": push, "turns": turns},
+                {"points": pts, "turns_drawn": round(angle / (2 * math.pi), 3), "closest": low, "farthest": high, "left": r > 30}, RESULT,
+                "Model: gravity falls as 1/r^(d-1). Drawn with a fixed step, so it is a picture, not a precision result.")
+
+
+def clap(dimension):
+    """How much of a clap is left after it has passed, in a whole or broken dimension."""
+    d = _num("dimension", dimension, 1, 12)
+    return _out("clap", {"dimension": dimension}, {"left_relative_to_peak": discoveries.clap_tail(d)}, RESULT,
+                "In 3D, 5D and 7D the exact answer is silence. Small values there are the error of the grid.")
+
+
+def voice(dimension, near=1.0, far=2.0):
+    """Decibels lost between two distances from a voice."""
+    n, f = _num("near", near, 1e-9, 1e9), _num("far", far, 1e-9, 1e9)
+    return _out("voice", {"dimension": dimension, "near": near, "far": far},
+                {"quieter_by_dB": reallife.quieter(_num("dimension", dimension, 1, 1e6), n, f)}, RESULT)
+
+
+def horn(dimension, length_cm=30.0, throat_mm=8.0, start_cm=10.0, rows=9):
+    """Inside widths of a horn you can build, in which sound spreads as it would in that dimension."""
+    d, z0, z1 = _num("dimension", dimension, 1, 12), _num("start_cm", start_cm, 0.1, 1000), _num("length_cm", length_cm, 0.1, 10_000)
+    t = _num("throat_mm", throat_mm, 0.1, 1000)
+    _int("rows", rows, 2, 200)
+    if z1 <= z0:
+        raise ValueError("length_cm must be larger than start_cm")
+    zs = [z0 + (z1 - z0) * i / (rows - 1) for i in range(rows)]
+    return _out("horn", {"dimension": dimension, "length_cm": length_cm, "throat_mm": throat_mm, "start_cm": start_cm, "rows": rows},
+                {"rows": [{"at_cm": round(z, 3), "inside_width_mm": round(reallife.horn_width(d, z, t, z0), 2)} for z in zs]}, RESULT,
+                "See Real-life.md for how to build it and what to expect.")
+
+
+def strangers(dimension=70, pairs=4000, seed=None):
+    """Angle between two random people who each rated that many songs."""
+    d, p = _int("dimension", dimension, 2, 2000), _int("pairs", pairs, 10, 20_000)
+    if d * p > 1_000_000:
+        raise ValueError("Keep dimension times pairs at or below 1,000,000")
+    return _out("strangers", {"dimension": d, "pairs": p, "seed": seed}, reallife.strangers(d, p, _seed(seed)), RESULT)
+
+
+def marble(dimension, push=1.0):
+    """Roll a marble in a funnel shaped like gravity in that dimension."""
+    t, end = reallife.marble(_num("dimension", dimension, 2.1, 8), _num("push", push, 0.5, 1.5))
+    return _out("marble", {"dimension": dimension, "push": push}, {"seconds": round(t, 3), "ends_at": end}, RESULT)
+
+
+def way_back(walks=300, seed=None):
+    """Go down the Ladder at random with whole steps. Every way down ends."""
+    return _out("way_back", {"walks": walks, "seed": seed}, discoveries.way_back(_int("walks", walks, 1, 5000), _seed(seed)), RESULT,
+                "Known: this is Cantor's well-ordering.")
+
+
+def discover():
+    """Repeat the published discoveries."""
+    return _out("discover", {}, discoveries.run(), RESULT, "See Creation.md for what was already known.")
+
+
+def check(addresses=2000, seed=None):
+    """Run the exact checks of the engine."""
+    r = ladder.selfcheck(_int("addresses", addresses, 10, 200_000), min(addresses, 5000), _seed(seed))
+    lab.selfcheck()
+    return _out("check", {"addresses": addresses, "seed": seed}, {"passed": True, **r}, RESULT)
+
+
+# ---- rules and pictures -------------------------------------------------------------------------
+def rules(topic="creation", search=None):
+    """Read the SAHANU rules and documents, or only the paragraphs that hold a word."""
+    if topic not in DOCS:
+        raise ValueError(f"topic must be one of {', '.join(DOCS)}")
+    places = [ENGINE / DOCS[topic], ENGINE.parent.parent.parent / "references" / DOCS[topic]]      # second: inside an agent skill
+    found = next((f for f in places if f.is_file()), None)
+    if not found:
+        raise ValueError(f"{DOCS[topic]} is not part of this copy. Read it at https://github.com/adrianpetrov00-sudo/SAHANU")
+    text = found.read_text(encoding="utf-8")
+    if search:
+        if len(search) > 200:
+            raise ValueError("Search for at most 200 characters")
+        text = "\n\n".join(p for p in re.split(r"\n\s*\n|\n(?=- )", text) if search.lower() in p.lower()) or "Nothing found."
+    return _out("rules", {"topic": topic, "search": search}, {"text": text}, RULE,
+                "Labels inside the text say what is a rule, a working definition, a result or an open question.")
+
+
+def picture(path, part="1", depth=6):
+    """Write an offline page with the shape of a subdimension, drawn by the original viewer."""
+    r = shape(part, depth)["result"]
+    pts = r["points"]
+    return str(observe.write_view(path, [{"label": r["subdimension"], "points": pts, "edges": [[i, i + 1] for i in range(len(pts) - 1)]}],
+                                  ["x", "y"], f"{r['subdimension']} · dimension {r['defined_dimension']}",
+                                  "Cesaro curve with the dimension of the subdimension (working definition)"))

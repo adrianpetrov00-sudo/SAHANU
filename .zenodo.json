@@ -1,0 +1,12 @@
+{
+  "title": "SAHANU: a virtual mathematical world of numbers, dimensions, universes and multiverses",
+  "upload_type": "software",
+  "version": "2.3.0",
+  "description": "<p>SAHANU is a virtual mathematical model created by Petrov Adrian-Marian. One lexicographic rule orders numbers, dimensions, universes and multiverses. The release holds the engine, a command line, an MCP server, an agent skill, a browser application and a technical whitepaper that separates rules, working definitions, computed results and open questions.</p><p>It makes no claim about physical dimensions or universes.</p>",
+  "creators": [{ "name": "Petrov, Adrian-Marian" }],
+  "license": "AGPL-3.0-only",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": ["mathematics", "ordinals", "lexicographic order", "fractal dimension", "higher dimensions", "simulation", "AI agents", "Model Context Protocol"],
+  "related_identifiers": [{ "identifier": "https://github.com/adrianpetrov00-sudo/SAHANU", "relation": "isSupplementTo", "scheme": "url" }]
+}

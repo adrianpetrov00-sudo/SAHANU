@@ -2,7 +2,7 @@
 
 ## Results of 2.0 · 2026-12-24
 
-The questions, results and controls are listed in [Creation.md](Creation.md), sections 2 and 3. The raw records are `results/ladder-check.json` and `results/count-to-1000000D.json`. The typeface survey used every readable font on one machine: 289 fonts, closest figure 8 in 215, 3 in 54, and 0, 5, 6 or 9 in the other 20. Another set of fonts will give other counts.
+The questions, results and controls are listed in [Creation.md](Creation.md), sections 2 and 3. The raw records are `ladder-check.json` and `count-to-1000000D.json`. The typeface survey used every readable font on one machine: 289 fonts, closest figure 8 in 215, 3 in 54, and 0, 5, 6 or 9 in the other 20. Another set of fonts will give other counts.
 
 ## Reading the evidence
 
@@ -10,7 +10,7 @@ SAHANU's creator asked for an open investigation. Examples demonstrate a method.
 
 ### Historical records recovered from the project
 
-These are archival reports. A check count only describes what its author tested. Files in archive/records.json are indexed by their historical paths. The selected scripts in archive/historical-sources.json are inert text for inspection. Check dependencies and destinations before trying to reuse them. Some expect companion files, a particular renderer or external programs. The one out-of-scope audit aside in 006 has been shortened in both copies. Original numbers are retained.
+These are archival reports. A check count only describes what its author tested. Files in records.json are indexed by their historical paths. The selected scripts in historical-sources.json are inert text for inspection. Check dependencies and destinations before trying to reuse them. Some expect companion files, a particular renderer or external programs. The one out-of-scope audit aside in 006 has been shortened in both copies. Original numbers are retained.
 
 | ID | Question or model | What the archive records |
 | --- | --- | --- |
@@ -29,13 +29,13 @@ These are archival reports. A check count only describes what its author tested.
 | 016 | Can an equation produce an observable map? | Newton, 758,386 converged out of 760,000. Also 45,001 Lorenz points and a five-wave field. |
 | 017 | Can we sample a very large vector? | All 36,172,828 entries of cos(2π ((j² mod N)/N)) were evaluated in the historical run. Sampled symmetry error zero. This one test is dense. |
 | Shuhatan | Can one infer an origin uniquely from a result? | 7 fits 2³−1, 3+4 and 3²−2. Keep the chosen origin with the result. |
-| Mahadecu | How can one value be rebuilt? | 10 as a sum, product, binary value, sum of squares and number of pairs in K5. Rechecked in archive/lab-1.5.py. |
+| Mahadecu | How can one value be rebuilt? | 10 as a sum, product, binary value, sum of squares and number of pairs in K5. Rechecked in lab-1.5.py. |
 
 The earlier numbering is retained. 001–003 belong to a separate application and are outside this edition. The historical catalog and personal exchanges are incomplete. No results are attributed here to an unavailable run.
 
 ### Historical trailer experiments (reference only)
 
-Run `python archive/lab-1.5.py --out my-run` with a new output directory. The CSV grid and the film's display resolution differ. The accompanying result file summarizes the independent checks.
+Run `python lab-1.5.py --out my-run` with a new output directory. The CSV grid and the film's display resolution differ. The accompanying result file summarizes the independent checks.
 
 1. For a massless moon with radius and tangential speed both 1, specific energy is 1/2 − GM. GM above 1/2 binds the orbit. At exactly 1/2 escape is parabolic. At 1/3 it is hyperbolic. The reference film integrates the differential equation with DOP853. The included RK4 integrator independently checks energy drift over 13 units in steps of 0.002. These are normalized units. Textures, relative body sizes, camera and timeline are illustrations.
 2. Count cycles in 1/110 of a second. A 220 Hz tone makes two and 440 Hz makes four. Change window or frequency. The screen slows the signal for inspection.

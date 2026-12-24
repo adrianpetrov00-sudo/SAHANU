@@ -1,0 +1,127 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Nothing here runs by itself. The author starts it by hand, picks one target, and types the version to confirm.
+name: Publish
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: What to publish
+        type: choice
+        required: true
+        options: [github-release, pypi, pypi-mcp, npm, mcp-registry, hugging-face]
+      version:
+        description: Type the version, for example 2.3.0
+        required: true
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: The typed version must be the version in the code
+        env:
+          TYPED: ${{ inputs.version }}
+        run: test "$TYPED" = "$(python -c 'import sys;sys.path.insert(0,"src");import sahanu;print(sahanu.__version__)')"
+      - run: python -m pip install --quiet build==1.6.1 twine==7.0.0 skills-ref==0.1.1
+      - run: python tools/build_all.py
+      - run: python tools/verify.py --engine --packages
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+  github-release:
+    needs: build
+    if: inputs.target == 'github-release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: dist, path: dist }
+      - name: Create a draft release, so that the author can read it before anyone sees it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ inputs.version }}
+        run: gh release create "v$V" dist/pypi/* dist/npm/* dist/*.zip dist/ai-import/* dist/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --title "SAHANU $V" --notes "See CHANGELOG.md. Check the files with SHA256SUMS.txt."
+  pypi:
+    needs: build
+    if: inputs.target == 'pypi'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: dist, path: dist }
+      - run: mkdir up && cp dist/pypi/sahanu-* up/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with: { packages-dir: up }
+  pypi-mcp:
+    needs: build
+    if: inputs.target == 'pypi-mcp'
+    runs-on: ubuntu-latest
+    environment: pypi-mcp
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: dist, path: dist }
+      - run: mkdir up && cp dist/pypi/sahanu_mcp-* up/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with: { packages-dir: up }
+  npm:
+    needs: build
+    if: inputs.target == 'npm'
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: dist, path: dist }
+      - name: Publish. The token is needed only the first time, before a trusted publisher can be set
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          [ -n "$NODE_AUTH_TOKEN" ] || unset NODE_AUTH_TOKEN
+          npm publish ./dist/npm/sahanu-*.tgz --access public --provenance
+  mcp-registry:
+    needs: build
+    if: inputs.target == 'mcp-registry'
+    runs-on: ubuntu-latest
+    environment: mcp-registry
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          curl -fsSL -o p.tgz https://github.com/modelcontextprotocol/registry/releases/download/v1.8.42/mcp-publisher_linux_amd64.tar.gz
+          echo "f4d61a0bff64fb829bb9be5baaa09e9d1fa3f63ada3f25d2017ce3a4109ba694  p.tgz" | sha256sum -c
+          tar xzf p.tgz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
+  hugging-face:
+    needs: build
+    if: inputs.target == 'hugging-face'
+    runs-on: ubuntu-latest
+    environment: hugging-face
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: dist, path: dist }
+      - run: pip install --quiet huggingface_hub==2.8.0
+      - env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: hf upload aditz291/SAHANU dist/huggingface . --repo-type space --commit-message "SAHANU ${{ github.sha }}"

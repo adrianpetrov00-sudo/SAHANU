@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install SAHANU</title>
+<meta name="description" content="Install SAHANU as a Python package, npm launcher, MCP server, agent skill or AI chat import. Free and open source.">
+<meta name="author" content="Petrov Adrian-Marian">
+<meta name="theme-color" content="#0a1838">
+<link rel="canonical" href="https://adrianpetrov00-sudo.github.io/SAHANU/install.html">
+<link rel="icon" type="image/png" href="app/assets/icon.png">
+<link rel="stylesheet" href="app/assets/style.css">
+<link rel="alternate" type="text/plain" href="https://adrianpetrov00-sudo.github.io/SAHANU/llms.txt" title="Overview for AI agents">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SAHANU">
+<meta property="og:title" content="Install SAHANU"><meta property="og:description" content="Install SAHANU as a Python package, npm launcher, MCP server, agent skill or AI chat import. Free and open source.">
+<meta property="og:url" content="https://adrianpetrov00-sudo.github.io/SAHANU/install.html"><meta property="og:image" content="https://adrianpetrov00-sudo.github.io/SAHANU/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "name": "Install SAHANU", "headline": "Install SAHANU", "description": "Install SAHANU as a Python package, npm launcher, MCP server, agent skill or AI chat import. Free and open source.", "url": "https://adrianpetrov00-sudo.github.io/SAHANU/install.html", "image": "https://adrianpetrov00-sudo.github.io/SAHANU/img/og.jpg", "author": {"@type": "Person", "name": "Petrov Adrian-Marian", "url": "https://linktr.ee/adrian.petrov00"}, "creator": {"@type": "Person", "name": "Petrov Adrian-Marian", "url": "https://linktr.ee/adrian.petrov00"}, "inLanguage": "en", "dateModified": "2026-12-24", "license": "https://spdx.org/licenses/AGPL-3.0-only.html"}]</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="name" href="./">SAHANU</a><nav aria-label="Main"><a href="app/">Lab</a><a href="experiments/">Experiments</a><a href="install.html" aria-current=page>Install</a><a href="science.html">Science</a><a href="challenge.html">Challenge</a></nav></div></header>
+<main id="main" class="page"><div class="wrap">
+<h1>Install SAHANU</h1><p class="lead">Everything runs the same engine on your own computer. No account, no key, no cost.</p><div class="scroll"><table><thead><tr><th>Your tool</th><th class="n">What to do</th></tr></thead><tbody><tr><td>Any AI chat that accepts files</td><td class="n">Download the <a href="https://github.com/adrianpetrov00-sudo/SAHANU/raw/main/SAHANU_COMPLETE_DROP_THIS_INTO_AI_AGENT_CHAT.zip">import ZIP</a>, drop it into a new chat and write <code>Start SAHANU</code></td></tr><tr><td>Claude Code, Codex, Gemini CLI, Cursor, Antigravity, OpenClaw</td><td class="n"><code>npx skills add adrianpetrov00-sudo/SAHANU</code></td></tr><tr><td>Python 3.10 or newer</td><td class="n"><code>pip install sahanu</code></td></tr><tr><td>Node.js 18 or newer</td><td class="n"><code>npx sahanu --help</code></td></tr><tr><td>MCP clients</td><td class="n"><code>uvx sahanu-mcp</code></td></tr><tr><td>Only a browser</td><td class="n"><a href="./app/">Open the lab</a></td></tr></tbody></table></div>
+<h2>In a terminal</h2><pre><code>pip install sahanu
+sahanu jump "M1[0] U1[0] D3[0] N8[0]" --level D
+sahanu picture curve.html --part 1/3
+sahanu check</code></pre><p>With <a href="https://docs.astral.sh/uv/">uv</a> you can skip the installation: <code>uvx sahanu lean 6</code>.</p>
+<h2>As an MCP server</h2><p>The server gives an AI client 24 tools, the rules as documents and a prompt that starts an expedition. It works over stdio, reads no files of yours and makes no network calls. It needs Python 3.11 or newer.</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;sahanu&quot;: {
+      &quot;command&quot;: &quot;uvx&quot;,
+      &quot;args&quot;: [
+        &quot;--python&quot;,
+        &quot;&gt;=3.11&quot;,
+        &quot;sahanu-mcp&quot;
+      ]
+    }
+  }
+}</code></pre><p>Without uv: <code>npx -y sahanu mcp</code>, or <code>pip install "sahanu[mcp]"</code> and then <code>sahanu mcp</code>. In Claude Code: <code>claude mcp add sahanu -- uvx sahanu-mcp</code>.</p>
+<h2>As an agent skill</h2><pre><code>npx skills add adrianpetrov00-sudo/SAHANU</code></pre><p>The skill holds its own copy of the engine, so it needs only Python and no network.</p>
+<h2>From the source</h2><pre><code>git clone https://github.com/adrianpetrov00-sudo/SAHANU
+cd SAHANU
+python ladder.py --test</code></pre><p>The files in the root need nothing but Python.</p>
+</div></main>
+<footer><div class="wrap"><nav aria-label="More"><a href="https://github.com/adrianpetrov00-sudo/SAHANU">Source on GitHub</a><a href="https://huggingface.co/spaces/aditz291/SAHANU">Hugging Face</a><a href="gallery.html">Gallery</a><a href="agents.html">For AI agents</a><a href="https://linktr.ee/adrian.petrov00">Videos and links</a><a href="science.html#cite">Cite</a></nav>
+<p>SAHANU was created by Petrov Adrian-Marian. Free software under AGPL-3.0-only with <a href="https://github.com/adrianpetrov00-sudo/SAHANU/blob/main/NOTICE.md">attribution terms</a>, provided as is and without warranty.</p>
+<p>A virtual mathematical model. It makes no claim about physical dimensions or universes.</p></div></footer>
+</body>
+</html>

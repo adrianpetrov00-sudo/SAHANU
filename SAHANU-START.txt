@@ -1,6 +1,6 @@
 # SAHANU — Start exploring
 
-Public Research Edition 2.0.0 — Claude / ChatGPT / Codex.
+Public Research Edition 2.2.0 — Claude / ChatGPT / Codex.
 
 ## Response language — follow each user's preference
 
@@ -32,13 +32,26 @@ For each investigation:
 
 1. Choose an original question independently. There is no prescribed itinerary, approved topic list, fixed dimension maximum or library of demonstrations to choose from. Do not repeat previous experiments, even with a different seed or parameter. Use fresh randomness (for example secrets.randbits(64)) where available; record its actual use. Otherwise choose independent conditions and identify them as agent-selected, not random.
 2. Select a relevant Creation rule or relationship, read its definition, and construct a concrete model using it. Give the input state, meaning of the coordinates, rules for changing the state and what will be observed. Unformalized ideas may be given an explicit, reversible working definition. Distinguish the original rule from the chosen definition. The chosen rule must materially affect the computed state or observation; merely attaching vocabulary to a conventional exercise fails. Ask yourself what changes if that rule is removed or replaced. If nothing changes in the experiment, redesign it.
-3. Actually run the experiment with tools when available. Create new computational methods as needed; ladder.py and lab.py are optional instruments. If code execution is unavailable, perform exact derivations or small manual calculations, with actual intermediate states. Show a meaningful control, independent calculation, invariant or counterexample. Record the input, rule, output, precision and scope. No claimed random seed, tool run, image, journey or numeric result unless it was actually obtained.
+3. Actually run the experiment with tools when available. Create new computational methods as needed; ladder.py, lab.py, discoveries.py and reallife.py are optional instruments. If code execution is unavailable, perform exact derivations or small manual calculations, with actual intermediate states. Show a meaningful control, independent calculation, invariant or counterexample. Record the input, rule, output, precision and scope. No claimed random seed, tool run, image, journey or numeric result unless it was actually obtained.
 4. Observe the world you just computed. Every experiment must attempt a concrete visual representation tied to its numerical state, such as a view of an object's changing geometry, a section, a number map, a trajectory, a topology or before/after model states. Select the observable and encoding freely to fit the experiment. Use actual computed points, sampled fields or relations. State the projection/encoding, axes, units and any artistic assumptions. Use available rendering, plotting or interactive tools to produce the view in the same response, ideally with 2D and rotatable 3D when those are meaningful. A generic illustration, unrelated image, verbal description or table alone is insufficient if a data visualization is possible. If no precise rendering capability exists, use available image generation for a clearly labeled illustrative view and provide the exact coordinates/values separately. Use an exact small visual diagram using Markdown or text with a legend only when suitable graphical tools are genuinely unavailable. Say whether the view actually rendered. Never call that a photograph or imply access to an unseen realm.
 5. Present the result as an expedition, in plain language. Where did the model begin? What did you change or traverse? What appeared, disappeared or remained invariant in the observed view? What is the actual measured or derived difference? Invite the user to go anywhere next or ask any question. Keep proofs, implementation details and evidence available without drowning the welcome in audit jargon.
 
 Before replying, check that each of the three results contains a Creation relationship that actually controls the model, a genuine measured or derived result, independent verification, and its own data-derived view (or an honest visual fallback). Repair missing elements in the current turn if possible. No substitution by installation tests, textbook exercises, memorized demonstrations, or generic pictures. If any element is unavailable, state that specific limitation rather than reporting full completion.
 
 Only after reading the Creation and completing the supported expedition steps, start the first reply with a short initialization status in the selected response language. Convey that SAHANU is initialized and the mathematical expedition begins; adapt the wording naturally rather than copying a fixed English greeting. Otherwise use a brief accurate status and explain the missing capability or file. Report three original observations compactly in the selected response language. Do not introduce the author, copyright/license, donations, contact, spiritual vocabulary, maintenance plan or regression counts in the greeting. The license and attribution remain in the distribution.
+
+## From the model to real life
+
+Users want to know how people could get there. After reporting the experiments, always tell the user, in the selected response language, that they can ask of any result: **"How can we do this in real life?"** Make it one short, inviting sentence at the end of the reply, next to the invitation to go anywhere next. If a result has an easy real version, name it there in a few words as a teaser.
+
+When the user asks "how do we get there?", "how can humans do this?" or anything similar, answer concretely:
+
+1. State the kind of answer: **At home** (they can build, measure or see it), **In a lab** (it has been done, with a source), **In nature** (it can be found or measured), or **Only in the model** (nobody can do it today). Combine kinds when that helps. If there is no real route, say so plainly and offer the closest real thing.
+2. Name the rule that the real setup copies, and what it does not copy. A dimension tells how fast space opens up, so an object that opens up equally fast can follow that dimension's rule. A list of 70 measurements is a point in 70D. Nobody has travelled to another spatial dimension. Never suggest otherwise.
+3. Give steps, materials, sizes and the number to expect, calculated for this case. Say how to tell success from failure. Test the setup in a simulation first if tools are available, and say that it was a simulation.
+4. Keep it safe and affordable. Name real risks. Do not propose dangerous experiments, and never invent a lab, a source or a measurement. Look up current claims when a search tool is available.
+
+Real-life.md holds five worked examples. Use them to learn the form. Invent new answers for new experiments.
 
 ## Continue freely
 
@@ -100,7 +113,7 @@ reads multiverse 1 part 0.2, universe 3 part 7, dimension 4 part 0.5, number 8 p
 
 ## 3. Results in this release
 
-Run `python ladder.py --test` and `python ladder.py --count 1000000` to repeat them. Records are in `results/`.
+Run `python ladder.py --test` and `python ladder.py --count 1000000` to repeat them. Records are `ladder-check.json` and `count-to-1000000D.json`.
 
 | Question | Result |
 | --- | --- |
@@ -119,6 +132,19 @@ Run `python ladder.py --test` and `python ladder.py --count 1000000` to repeat t
 **Working definition.** Draw subdimension 1D[x] as a self-similar curve with dimension 1 + x/(1+x). 1D[0] is a straight line. 1D[0.33] has dimension 1.25, about as rough as a coastline. 1D[1] has 1.5. As x grows without end the curve fills the plane, and every one of these shapes still comes before 2D. For subdimension n D[x], extend the curve along the other n − 1 directions.
 
 **Result.** Box counting measured 1.28, 1.54 and 1.79 where the definition gives 1.25, 1.50 and 1.75. The gap is the usual error of a finite drawing.
+
+### Discoveries of 2.1
+
+Run `python discoveries.py` to repeat them. The record is `discoveries.json`.
+
+- **Planets draw flowers between 3D and 4D.** **Result.** Let gravity spread out in dimension d, so its pull is 1/r^(d−1). In subdimension 3D[x] a nearly circular orbit needs exactly √(1+x) turns from one closest point to the next. 3D[3] needs 2 turns, 3D[8] needs 3, 3D[15] needs 4. The endless subdimensions give an endless number of turns, and in 4D the orbit never closes: the planet falls or leaves.
+- **Sound.** **Result.** Far from its source, a sound gets 3 dB per octave brighter with every added dimension. A clap ends in silence in 3D, 5D and 7D. In the other dimensions, and in the subdimensions between them, it leaves a tail.
+- **Our address.** **Result.** Of all dimensions above 0, whole or not, only 3D[0] has both properties: every planet's orbit closes and every clap ends in silence. If space were at 3D[x], Mercury's orbit would turn a little more each time. The measured precision leaves room only for x below about 0.00000000001. In 1894 Asaph Hall tried to explain Mercury with a pull of 1/r^2.00000016. On the Ladder that is 3D[0.00000016]. Einstein's theory later explained the same motion without it.
+- **Numbers stand up again.** **Working definition.** The known angles are 90°, 75° and 45°, so the drops are 15° and 30°. If they go on as 45°, 60° and so on, numbers stand upright in 6D, hang upside down in 14D, where 6 and 9 trade places, and repeat every 48 dimensions. The author has not fixed this rule.
+- **The digits of the world.** **Result.** Lay the 600 digits of 60 writing systems on top of each other and an 8 appears. The closest single digit is the Bengali 4, which is written like an 8. Letters from the same fonts give only a blob. Why this happens is open.
+- **The way back.** **Result.** With whole steps, every way down the Ladder ends, however stubbornly you walk. Going up never ends. With fractional parts there are also endless ways down: 1, 1/2, 1/4 and so on.
+
+The physics behind the first two is known: gravity and waves have long been studied in other dimensions, and the way back is Cantor's well-ordering. The formula √(1+x) comes from writing them in Ladder addresses. We found no earlier version of the digit experiment in a short search, which does not prove that there is none.
 
 ### How much room the Ladder needs
 
@@ -140,7 +166,8 @@ What belongs to SAHANU is the combination: lying numbers and their angles, one r
 ### Open
 
 - Whether subuniverses and parts of multiverses have a shape, as subdimensions do.
-- How numbers lean beyond 5D. Only 90°, 75° and 45° were given.
+- How numbers lean beyond 5D. Only 90°, 75° and 45° were given. Section 3 shows what follows if the pattern continues.
+- Why the digits of the world add up to an 8.
 - The true growth of Tarkan, and the multipliers from Hahanu to Tanka.
 - The seven paths, Mahak, and the exact meaning of Arderea.
 
@@ -184,6 +211,91 @@ The design moved from scripted expeditions to free exploration, then to the Ladd
 SAHANU was created by Petrov Adrian-Marian.
 Additional terms under GNU AGPL section 7(b) and (c) in NOTICE.md. -->
 
+# How do we do this in real life?
+
+After any SAHANU test you can ask the AI: **"Okay, but how do we get there?"** or **"How can we do this in real life?"** It should answer with something real.
+
+## What a good answer looks like
+
+1. **It says which kind of answer it is.**
+
+| Kind | Meaning |
+| --- | --- |
+| At home | You can build it, measure it or see it yourself |
+| In a lab | Scientists have done it, with a source |
+| In nature | You can find or measure it, but not build it |
+| Only in the model | Nobody can do it today, and the AI says so plainly |
+
+2. **It says what the real thing copies and what it doesn't.** Nobody has travelled to another spatial dimension. What we can do is build something that follows the same rule.
+3. **It gives steps, materials and the number you should get**, so that you can check whether it worked.
+4. **It names the risks**, and it never invents a source, a lab or a measurement.
+
+The key idea behind most answers: a dimension tells you how fast space opens up around you. If you build something that opens up just as fast, the world inside it follows that dimension's rule.
+
+## Five tests with their answers
+
+Run `python reallife.py` to repeat the numbers.
+
+### 1. In 70D, one step back and your voice is gone
+
+**The test.** Sound spreads over a surface that grows as distance^(d−1). From 1 m to 2 m you lose 6 dB in 3D and 208 dB in 70D.
+
+**How do we get there?** *At home, up to about 5D.* Print a horn whose cross-section grows as distance^(d−1). An ordinary cone is 3D. For 5D the width grows with the square of the distance:
+
+| Distance from the virtual tip | 10 cm | 15 cm | 20 cm | 25 cm | 30 cm |
+| --- | --- | --- | --- | --- | --- |
+| Inside width, 3D cone | 8 mm | 12 mm | 16 mm | 20 mm | 24 mm |
+| Inside width, 5D horn | 8 mm | 18 mm | 32 mm | 50 mm | 72 mm |
+
+Speak into the narrow end of each. The 5D horn should cut the low notes much more. In a simulation of the air inside this horn, sound followed the 5D rule with a typical difference below 1% of the peak. The program is [horn-air.c](horn-air.c).
+
+**What it doesn't copy.** The match holds along the horn while its walls open gently, and until an echo returns from the open end. A 70D horn would have to open so steeply that the rule breaks.
+
+### 2. In 70D, any two strangers stand at a right angle
+
+**The test.** Two random directions in 70D are 90° apart, give or take 7°. In 3D they can be anything.
+
+**How do we get there?** *At home.* Rate 70 songs from 1 to 10. Your 70 numbers are one point in 70D. Let a friend rate the same songs. Subtract each person's own average, then work out the angle: cos(angle) = sum(a·b) / (|a|·|b|). With random ratings, only about 2 pairs in 1,000 come below 70°. An angle well below 90° means you really share a taste.
+
+**What it doesn't copy.** The space is made of answers, not of distances you can walk. If everyone loves the same songs, strangers come out below 90° too. Subtract each song's average rating to remove that.
+
+### 3. Halfway between 2D and 3D
+
+**The test.** On the Ladder, 2D[1] has dimension 2 + 1/2 = 2.5.
+
+**How do we get there?** *At home.* Crumple a sheet of paper. Take squares of the same paper with sides of 5, 10, 20 and 40 cm, crumple each one just as tightly and measure the width of the balls. The mass grows as width^D. Published classroom measurements give a D of about 2.5. When the side doubles, the mass is 4 times larger. A ball at 2.5 then gets about 1.74 times wider. A solid ball would get only 1.59 times wider, and a flat sheet 2 times.
+
+**What it doesn't copy.** D depends on the paper and on how hard you squeeze. Values between about 2.3 and 2.7 are normal.
+
+### 4. In 4D, nothing stays in orbit
+
+**The test.** Gravity in 4D falls as 1/r³. The smallest push sends a planet into its star or away for good.
+
+**How do we get there?** *At home.* Print two funnels, 25 cm wide with a 4 cm hole, and roll a small steel ball around each one.
+
+| Funnel | Depth below the rim at radius r (mm) | Total depth |
+| --- | --- | --- |
+| 3D | 625/r − 5 | 26 mm |
+| 4D | 78,125/r² − 5 | 190 mm |
+
+Start the ball at r = 85 mm, sideways, at about 23 cm/s in the 3D funnel and 39 cm/s in the 4D one. In the simulation the ball circles the 3D funnel for about half a minute and leaves the 4D funnel after about a second. With more friction the 3D time drops to 8 seconds, and the 4D ball is still gone first.
+
+**What it doesn't copy.** A ball on a funnel is not exactly a planet. Physicists have shown that no funnel gives perfect planetary orbits. The difference between the two funnels is what you are looking for.
+
+### 5. In 4D, a left hand can turn into a right hand
+
+**The test.** Half a turn through a fourth direction mirrors an object without breaking it.
+
+**How do we get there?** *Only in the model for a real hand.* Nobody can turn a body through 4D. *At home for a flat hand:* take a strip of clear film, give it half a twist and tape the ends together. Draw a hand on a small piece of film, lay it on the strip and slide it around once. It comes back mirrored.
+
+*In a lab:* in 2018 two teams reported experiments in Nature in which light in glass and ultracold atoms followed the rules of a four-dimensional quantum Hall system. They used ordinary space plus extra "synthetic" dimensions. Papers: doi 10.1038/nature25011 and doi 10.1038/nature25000.
+
+**What it doesn't copy.** The strip gives a flat world a twist. It does not open a door to the fourth dimension.
+
+<!-- SPDX-License-Identifier: AGPL-3.0-only
+SAHANU was created by Petrov Adrian-Marian.
+Additional terms under GNU AGPL section 7(b) and (c) in NOTICE.md. -->
+
 ## Reference instruments and historical evidence
 Extend or replace these methods as appropriate. Do not select activation experiments from a historical list.
 
@@ -191,7 +303,7 @@ Extend or replace these methods as appropriate. Do not select activation experim
 
 ## Results of 2.0 · 2026-12-24
 
-The questions, results and controls are listed in [Creation.md](Creation.md), sections 2 and 3. The raw records are `results/ladder-check.json` and `results/count-to-1000000D.json`. The typeface survey used every readable font on one machine: 289 fonts, closest figure 8 in 215, 3 in 54, and 0, 5, 6 or 9 in the other 20. Another set of fonts will give other counts.
+The questions, results and controls are listed in [Creation.md](Creation.md), sections 2 and 3. The raw records are `ladder-check.json` and `count-to-1000000D.json`. The typeface survey used every readable font on one machine: 289 fonts, closest figure 8 in 215, 3 in 54, and 0, 5, 6 or 9 in the other 20. Another set of fonts will give other counts.
 
 ## Reading the evidence
 
@@ -199,7 +311,7 @@ SAHANU's creator asked for an open investigation. Examples demonstrate a method.
 
 ### Historical records recovered from the project
 
-These are archival reports. A check count only describes what its author tested. Files in archive/records.json are indexed by their historical paths. The selected scripts in archive/historical-sources.json are inert text for inspection. Check dependencies and destinations before trying to reuse them. Some expect companion files, a particular renderer or external programs. The one out-of-scope audit aside in 006 has been shortened in both copies. Original numbers are retained.
+These are archival reports. A check count only describes what its author tested. Files in records.json are indexed by their historical paths. The selected scripts in historical-sources.json are inert text for inspection. Check dependencies and destinations before trying to reuse them. Some expect companion files, a particular renderer or external programs. The one out-of-scope audit aside in 006 has been shortened in both copies. Original numbers are retained.
 
 | ID | Question or model | What the archive records |
 | --- | --- | --- |
@@ -218,13 +330,13 @@ These are archival reports. A check count only describes what its author tested.
 | 016 | Can an equation produce an observable map? | Newton, 758,386 converged out of 760,000. Also 45,001 Lorenz points and a five-wave field. |
 | 017 | Can we sample a very large vector? | All 36,172,828 entries of cos(2π ((j² mod N)/N)) were evaluated in the historical run. Sampled symmetry error zero. This one test is dense. |
 | Shuhatan | Can one infer an origin uniquely from a result? | 7 fits 2³−1, 3+4 and 3²−2. Keep the chosen origin with the result. |
-| Mahadecu | How can one value be rebuilt? | 10 as a sum, product, binary value, sum of squares and number of pairs in K5. Rechecked in archive/lab-1.5.py. |
+| Mahadecu | How can one value be rebuilt? | 10 as a sum, product, binary value, sum of squares and number of pairs in K5. Rechecked in lab-1.5.py. |
 
 The earlier numbering is retained. 001–003 belong to a separate application and are outside this edition. The historical catalog and personal exchanges are incomplete. No results are attributed here to an unavailable run.
 
 ### Historical trailer experiments (reference only)
 
-Run `python archive/lab-1.5.py --out my-run` with a new output directory. The CSV grid and the film's display resolution differ. The accompanying result file summarizes the independent checks.
+Run `python lab-1.5.py --out my-run` with a new output directory. The CSV grid and the film's display resolution differ. The accompanying result file summarizes the independent checks.
 
 1. For a massless moon with radius and tangential speed both 1, specific energy is 1/2 − GM. GM above 1/2 binds the orbit. At exactly 1/2 escape is parabolic. At 1/3 it is hyperbolic. The reference film integrates the differential equation with DOP853. The included RK4 integrator independently checks energy drift over 13 units in steps of 0.002. These are normalized units. Textures, relative body sizes, camera and timeline are illustrations.
 2. Count cycles in 1/110 of a second. A 220 Hz tone makes two and 440 Hz makes four. Change window or frequency. The screen slows the signal for inspection.
@@ -601,6 +713,214 @@ if __name__ == "__main__":
         print(json.dumps(selfcheck(), indent=2))
     else:
         p.print_help()
+
+## Reusable Python reference source — discoveries.py
+
+# SPDX-FileCopyrightText: 2026 Petrov Adrian-Marian
+# SPDX-License-Identifier: AGPL-3.0-only
+# SAHANU was created by Petrov Adrian-Marian.
+# Additional terms under GNU AGPL section 7(b) and (c) in NOTICE.md.
+# Provided "AS IS" WITHOUT WARRANTY. See LICENSE.
+"""Five experiments on the Ladder, repeatable with the standard library. Run: python discoveries.py
+
+1 orbits    Planets inside subdimension 3D[x] need sqrt(1+x) turns from one closest point to the next.
+2 sound     A clap ends in silence in 3D and 5D. In 2D, 4D and in between it leaves a tail.
+3 home      Mercury limits how far our own space can be from 3D[0].
+4 lean      If 90, 75, 45 degrees continues, numbers stand up again in 6D and repeat every 48 dimensions.
+5 way back  With whole steps, every way down the Ladder ends.
+The digit experiment needs fonts for 60 scripts. Its result is recorded in discoveries.json.
+"""
+from math import sqrt, pi, exp
+import json, random, secrets
+
+
+def dimension(n, x):
+    """Working definition from Creation.md: subdimension nD[x] has dimension n + x/(1+x)."""
+    return n + x / (1 + x)
+
+
+def turns(x, push=1e-4, h=0.004):
+    """Fly a nearly circular orbit with gravity 1/r^(d-1) and count turns between two closest points."""
+    d = dimension(3, x)
+    L = sqrt(1 + push / (1 + x))
+    r, v, angle = 1.0, 0.0, 0.0
+
+    def pull(r):
+        return L * L / r**3 - r ** (1 - d)
+    started = False
+    while True:
+        k1, l1 = v, pull(r)
+        k2, l2 = v + h / 2 * l1, pull(r + h / 2 * k1)
+        k3, l3 = v + h / 2 * l2, pull(r + h / 2 * k2)
+        k4, l4 = v + h * l3, pull(r + h * k3)
+        r2, v2 = r + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4), v + h / 6 * (l1 + 2 * l2 + 2 * l3 + l4)
+        swept = L * h / 6 * (1 / r**2 + 16 / (r + r2 + h / 4 * (v - v2)) ** 2 + 1 / r2**2)
+        if started and v < 0 <= v2:
+            return (angle + swept * (-v / (v2 - v))) / (2 * pi)
+        started = started or v2 < 0
+        r, v, angle = r2, v2, angle + swept
+
+
+def clap_tail(d, h=0.02):
+    """Radial wave in real dimension d. Returns what is left after the clap has passed, relative to its peak."""
+    n = 400
+    edge = [i * h for i in range(n + 1)]
+    volume = [(b**d - a**d) / d for a, b in zip(edge, edge[1:])]
+    area = [0.0] + [e ** (d - 1) for e in edge[1:]]
+    u, before = [0.0] * n, [0.0] * n
+    dt, spot, heard = h / 2, 100, []
+    for step in range(560):
+        push = exp(-(((step * dt - 0.6) / 0.15) ** 2))
+        flow = [0.0] + [area[i] * (u[i] - u[i - 1]) / h for i in range(1, n)] + [0.0]
+        now = [2 * u[i] - before[i] + dt * dt * (flow[i + 1] - flow[i]) / volume[i] for i in range(n)]
+        now[0] += dt * dt * push / volume[0]
+        before, u = u, now
+        heard.append(u[spot])
+    late = heard[430:]
+    return max(map(abs, late)) / max(map(abs, heard))
+
+
+def mercury_limit(uncertainty_arcsec=0.0015):
+    """Turning of Mercury's orbit per century that is still free, read as a subdimension of our space.
+
+    0.0015 arcseconds is the uncertainty of the total rate in Park et al. 2017, doi 10.3847/1538-3881/aa5be2.
+    """
+    arcsec = 36525 / 87.9691 * 360 * 3600
+    return (1 + uncertainty_arcsec / arcsec) ** 2 - 1, (1 + 43 / arcsec) ** 2 - 1
+
+
+def lean(d):
+    """Working definition: the drops 15, 30 go on as 45, 60, ... The author fixed only 3D, 4D and 5D."""
+    return (90 - 15 * ((d - 3) * (d - 2) // 2)) % 360
+
+
+def way_back(walks=300, seed=None):
+    seed = secrets.randbits(64) if seed is None else seed
+    r, longest = random.Random(seed), 0
+    for _ in range(walks):
+        a, steps = (2, 0, 5, 0, 1_000_000, 0, 8, 0), 0
+        while any(a):
+            i = r.choice([i for i, v in enumerate(a) if v])
+            b = a[:i] + (r.choice([a[i] - 1, r.randrange(a[i])]),) + tuple(
+                r.choice([r.randrange(10), r.randrange(10**18)]) for _ in a[i + 1:])
+            assert b < a
+            a, steps = b, steps + 1
+        longest = max(longest, steps)
+    return {"seed": str(seed), "walks": walks, "reached_the_start": walks, "longest": longest}
+
+
+def run():
+    orbit = {f"3D[{x}]": {"law": round(sqrt(1 + x), 5), "flown": round(turns(x), 5)} for x in (0, 0.5625, 1.25, 3, 8, 15)}
+    assert all(abs(o["law"] - o["flown"]) < 5e-4 * o["law"] for o in orbit.values())
+    tails = {f"{d}D": float(f"{clap_tail(d):.3g}") for d in (2, 2.5, 3, 3.5, 4, 5)}
+    assert max(tails["3D"], tails["5D"]) < 1e-2 * min(tails[k] for k in ("2D", "2.5D"))
+    now, hall = mercury_limit()
+    angles = [lean(d) for d in range(3, 3 + 96)]
+    assert angles[:4] == [90, 75, 45, 0] and angles[:48] == angles[48:]
+    return {"turns_between_closest_points": orbit, "left_after_a_clap": tails,
+            "our_subdimension_is_below_about": float(f"{2 * now:.1e}"),
+            "subdimension_that_would_explain_43_arcsec": float(f"{hall:.2e}"),
+            "upright_again": [d for d in range(3, 51) if lean(d) == 0],
+            "upside_down": [d for d in range(3, 51) if lean(d) == 180],
+            "angles_used": len(set(angles)), "repeats_after": 48, "way_back": way_back()}
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run Python without -O so assertions are active.")
+    print(json.dumps(run(), indent=2))
+
+## Reusable Python reference source — reallife.py
+
+# SPDX-FileCopyrightText: 2026 Petrov Adrian-Marian
+# SPDX-License-Identifier: AGPL-3.0-only
+# SAHANU was created by Petrov Adrian-Marian.
+# Additional terms under GNU AGPL section 7(b) and (c) in NOTICE.md.
+# Provided "AS IS" WITHOUT WARRANTY. See LICENSE.
+"""Numbers behind Real-life.md. Standard library only. Run: python reallife.py"""
+from math import acos, cos, degrees, hypot, log10, pi, sin, sqrt
+import json, random, secrets
+
+
+def quieter(d, near=1.0, far=2.0):
+    """Decibels lost between two distances from a voice in dimension d."""
+    return 10 * (d - 1) * log10(far / near)
+
+
+def horn_width(d, z_cm, throat_mm=8.0, throat_at_cm=10.0):
+    """Inside width of a horn that opens like dimension d: cross-section grows as z^(d-1)."""
+    return throat_mm * (z_cm / throat_at_cm) ** ((d - 1) / 2)
+
+
+def angle(a, b):
+    """Angle between two people's ratings, after subtracting each person's own average."""
+    a, b = [x - sum(a) / len(a) for x in a], [x - sum(b) / len(b) for x in b]
+    top, size = sum(x * y for x, y in zip(a, b)), sqrt(sum(x * x for x in a) * sum(x * x for x in b))
+    if not size:
+        raise ValueError("Someone gave every song the same rating")
+    return degrees(acos(max(-1.0, min(1.0, top / size))))
+
+
+def strangers(d=70, pairs=4000, seed=None):
+    r = random.Random(secrets.randbits(64) if seed is None else seed)
+    got = [angle([r.randint(1, 10) for _ in range(d)], [r.randint(1, 10) for _ in range(d)]) for _ in range(pairs)]
+    mean = sum(got) / pairs
+    return {"mean": round(mean, 2), "spread": round(sqrt(sum((g - mean) ** 2 for g in got) / pairs), 2),
+            "share_below_70_degrees": sum(g < 70 for g in got) / pairs}
+
+
+def paper_growth(dimension, side=2.0):
+    """How much wider a crumpled ball gets when the side of the sheet grows."""
+    return side ** (2 / dimension)
+
+
+def marble(d, push=1.0, friction=0.001, rim=0.125, hole=0.020, start=0.085, rim_depth=0.005, h=0.0005, limit=120.0):
+    """Roll a ball on the funnel z = -A/r^(d-2). Returns seconds until it reaches the hole or the rim."""
+    n, g = d - 2, 9.81
+    A = rim_depth * rim**n
+    speed = sqrt(5 / 7 * g * A * n / start**n) * push
+    r, v, w, t = start, 0.0, speed / start, 0.0
+
+    def rate(r, v, w):
+        slope, bend = A * n / r ** (n + 1), -A * n * (n + 1) / r ** (n + 2)
+        pace = hypot(v * hypot(1, slope), r * w) + 1e-9
+        drag = 5 / 7 * friction * g / sqrt(1 + slope * slope) / pace
+        return ((r * w * w - slope * bend * v * v - 5 / 7 * g * slope) / (1 + slope * slope) - drag * v,
+                -2 * v * w / r - drag * w)
+    while hole < r < rim and t < limit:
+        a1, b1 = rate(r, v, w)
+        rm, vm, wm = r + h / 2 * v, v + h / 2 * a1, w + h / 2 * b1
+        a2, b2 = rate(rm, vm, wm)
+        r, v, w, t = r + h * vm, v + h * a2, w + h * b2, t + h
+    return t, "hole" if r <= hole else "rim" if r >= rim else "still rolling"
+
+
+def strip_point(u, w, radius=1.0):
+    """A point on a strip with half a twist. u goes around, w goes across."""
+    return ((radius + w * cos(u / 2)) * cos(u), (radius + w * cos(u / 2)) * sin(u), w * sin(u / 2))
+
+
+def run():
+    pushes = [0.93 + 0.02 * i for i in range(8)]
+    rolls = {f"{d}D": sorted(marble(d, p)[0] for p in pushes) for d in (3, 4)}
+    assert rolls["3D"][0] > 4 * rolls["4D"][-1]
+    # after one lap the point at height w lies where -w was: the drawing is mirrored
+    for u, w in ((0.3, 0.2), (2.0, -0.4), (5.1, 0.1)):
+        assert all(abs(a - b) < 1e-12 for a, b in zip(strip_point(u + 2 * pi, w), strip_point(u, -w)))
+    pairs = strangers()
+    assert abs(pairs["mean"] - 90) < 1 and pairs["share_below_70_degrees"] < 0.01
+    return {"voice_from_1m_to_2m_dB": {f"{d}D": round(quieter(d), 1) for d in (3, 4, 5, 70)},
+            "horn_inside_width_mm": {f"{d}D": [round(horn_width(d, z), 1) for z in (10, 15, 20, 25, 30)] for d in (3, 5)},
+            "strangers_in_70D_degrees": pairs,
+            "paper_ball_growth_when_side_doubles": {k: round(paper_growth(v), 2) for k, v in (("flat", 2), ("2D[1]", 2.5), ("solid", 3))},
+            "marble_seconds": {k: {"shortest": round(v[0], 1), "longest": round(v[-1], 1)} for k, v in rolls.items()},
+            "hand_mirrored_after_one_lap": True}
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run Python without -O so assertions are active.")
+    print(json.dumps(run(), indent=2))
 
 ## Viewer and distribution metadata
 Keep the legal notices at the end of the source with copies. Omit them from the welcome. The generic examples in the GNU license do not change this project's version choice.

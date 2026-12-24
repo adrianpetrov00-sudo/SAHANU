@@ -1,0 +1,92 @@
+/* SPDX-License-Identifier: AGPL-3.0-only. SAHANU was created by Petrov Adrian-Marian. */
+@font-face{font-family:Besley;src:url(fonts/besley.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Hanken;src:url(fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--deep:#0a1838;--water:#12264f;--line:#36508a;--text:#eef1fb;--soft:#b9c5e4;--gold:#ffc94d;--blue:#79c1ff;--wide:72rem;--gap:clamp(1.25rem,5vw,4rem);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--deep);color:var(--text);font:400 1.0625rem/1.6 Hanken,system-ui,sans-serif}
+h1,h2,h3,.num{font-family:Besley,Georgia,serif;font-weight:600;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.3rem,1.5rem + 3.6vw,4.6rem);letter-spacing:-.018em}
+h2{font-size:clamp(1.7rem,1.3rem + 1.7vw,2.7rem);letter-spacing:-.012em}
+h3{font-size:1.3rem}
+p,ul,ol{margin:0 0 1.1rem;max-width:42rem}
+a{color:var(--gold);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+code{overflow-wrap:anywhere}
+pre{background:#060f26;padding:1rem 1.15rem;overflow:auto;margin:0 0 1.25rem;line-height:1.5}
+pre code{overflow-wrap:normal}
+img,canvas,svg{max-width:100%;height:auto}
+.wrap{max-width:var(--wide);margin:0 auto;padding:0 var(--gap)}
+.skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;background:var(--deep);padding:.5rem 1rem;z-index:9}
+header.top{position:relative;z-index:2}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:.2rem 1.5rem;align-items:baseline;padding-top:1.1rem;padding-bottom:1.1rem}
+header.top .name{font:700 1.35rem/1 Besley,serif;color:var(--text);text-decoration:none;margin-right:auto}
+header.top nav{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem}
+header.top nav a{color:var(--text);text-decoration:none;padding:.35rem 0}
+header.top nav a:hover,header.top nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px}
+.btn{display:inline-block;font:600 1.05rem/1.2 Hanken,sans-serif;padding:.85rem 1.35rem;background:var(--gold);color:#1a1300;border:2px solid var(--gold);text-decoration:none;cursor:pointer;border-radius:3px}
+.btn:hover{background:#ffd97f;border-color:#ffd97f}
+.btn.quiet{background:rgba(10,24,56,.55);color:var(--text);border-color:var(--text)}.btn.quiet:hover{background:var(--text);color:var(--deep)}
+.btn:disabled{opacity:.5;cursor:wait}
+.row{display:flex;flex-wrap:wrap;gap:.8rem}
+section{padding:clamp(3.2rem,8vw,6.5rem) 0}
+section h2{margin-bottom:1.2rem}
+.band{background:var(--water)}
+/* home */
+.sky{position:relative;min-height:min(100svh,62rem);display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.sky picture{position:absolute;inset:0;z-index:-1}.sky picture img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;display:block}
+.sky .say{margin-block:auto;width:100%;padding-top:2rem;padding-bottom:4rem}
+.sky h1{max-width:6.6em;font-size:clamp(2.4rem,1rem + 3.7vw,4.6rem)}.sky p{font-size:1.2rem;max-width:27rem;margin:1.3rem 0 1.8rem}
+@media(max-width:52rem){.sky{min-height:46rem;height:max(100svh,46rem)}.sky picture img{object-position:50% 0}.sky .say{margin-block:auto 0;padding-bottom:2.5rem}.sky h1{max-width:9em}.sky p{font-size:1.1rem;margin:.9rem 0 1.3rem}.sky::after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(transparent,rgba(8,20,48,.86) 40%);z-index:-1}}
+.trip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--gap);align-items:center}
+.figure8{display:grid;place-items:center;height:clamp(13rem,34vw,25rem);overflow:hidden}
+.figure8 b{font:800 clamp(9rem,27vw,20rem)/1 Besley,serif;background:linear-gradient(0deg,var(--gold),#fff 52%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;transition:rotate .7s cubic-bezier(.5,0,.1,1);rotate:90deg;padding:0 .08em}
+.figure8 b[data-long]{font-size:clamp(3rem,9vw,6.5rem)}
+.trip ol{list-style:none;padding:0;margin:0}
+.trip li button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:.75rem 0 .75rem 1.1rem;border-left:3px solid var(--line)}
+.trip li button:focus-visible{outline:3px solid var(--blue)}
+.trip li button:hover{border-color:var(--blue)}
+.trip li button[aria-pressed=true]{border-color:var(--gold)}
+.trip li b{display:block;font-weight:650}.trip li code{color:var(--blue);display:block}
+.trip li span{display:none;color:var(--soft)}.trip li button[aria-pressed=true] span{display:block}
+.bloom{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--gap);align-items:center}
+.bloom canvas{width:100%;aspect-ratio:1;display:block}
+input[type=range]{width:100%;accent-color:var(--gold);height:2rem;margin:0}
+.questions{list-style:none;padding:0;margin:2rem 0 0;max-width:none;border-top:1px solid var(--line)}
+.questions li{border-bottom:1px solid var(--line)}
+.questions a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:.3rem var(--gap);padding:1.25rem 0;text-decoration:none;color:var(--text);align-items:baseline}
+.questions a strong{font:600 clamp(1.25rem,1rem + 1vw,1.75rem)/1.2 Besley,serif}
+.questions a span{color:var(--soft)}.questions a:hover strong{color:var(--gold)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+@media(max-width:52rem){.trip,.bloom,.two{grid-template-columns:minmax(0,1fr)}.questions a{grid-template-columns:1fr}.figure8{height:9.5rem;position:sticky;top:0;background:var(--deep);z-index:1;margin:0 calc(-1*var(--gap))}.figure8 b{font-size:9rem}header.top nav{gap:.2rem .95rem;font-size:.97rem}.lab h2{margin-top:1.6rem!important}}
+/* pages */
+.page{padding:clamp(1.5rem,5vw,4rem) 0 5rem}
+.page h1{max-width:15em;margin-bottom:1.3rem;font-size:clamp(2.1rem,1.4rem + 2.7vw,3.7rem)}
+.page h2{margin:3rem 0 .9rem;font-size:clamp(1.45rem,1.2rem + .9vw,1.95rem)}.page h3{margin:1.8rem 0 .5rem}
+.lead{font-size:1.25rem;line-height:1.5;color:var(--text)}
+figure{margin:2rem 0}figure svg,figure img{display:block;width:100%}figcaption{color:var(--soft);margin-top:.6rem;max-width:42rem;font-size:.97rem}
+.scroll{overflow-x:auto;margin:0 0 1.4rem}
+table{border-collapse:collapse;min-width:min(100%,30rem)}th,td{text-align:left;padding:.55rem 1.6rem .55rem 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--soft);font-weight:600}
+td.n,th.n{font-variant-numeric:tabular-nums}
+.gallery{columns:20rem 3;column-gap:1.25rem}.gallery figure{margin:0 0 1.6rem;break-inside:avoid}
+.gallery video{width:100%;display:block;background:#000}
+footer{border-top:1px solid var(--line);padding:2.5rem 0 3.5rem;color:var(--soft);font-size:.98rem}footer nav{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;margin-bottom:1.2rem}footer p{margin-bottom:.4rem}
+/* lab */
+.lab{display:grid;grid-template-columns:16rem minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.lab .pick{display:flex;flex-direction:column}
+.lab .pick button{all:unset;box-sizing:border-box;cursor:pointer;padding:.5rem 0 .5rem .9rem;border-left:3px solid var(--line)}
+.lab .pick button:hover{border-color:var(--blue)}.lab .pick button:focus-visible{outline:3px solid var(--blue)}
+.lab .pick button[aria-pressed=true]{border-color:var(--gold);font-weight:650}
+.lab .pickm{display:none}
+label{display:block;font-weight:600}
+input[type=text],textarea,select{width:100%;font:inherit;color:var(--text);background:#060f26;border:1px solid #6880b8;border-radius:3px;padding:.65rem .75rem;margin-top:.3rem}
+textarea{font:.92rem/1.5 ui-monospace,Menlo,Consolas,monospace;min-height:16rem;resize:vertical}
+form .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem;margin:1.2rem 0}
+#out{margin-top:2rem}#out canvas{width:100%;max-width:38rem;display:block}
+#say{font-size:1.2rem;max-width:42rem}#say strong{font-family:Besley,serif}
+.basis{color:var(--soft)}
+details{margin:1.2rem 0}summary{cursor:pointer;color:var(--gold)}
+@media(max-width:52rem){.lab{grid-template-columns:minmax(0,1fr)}.lab .pick{display:none}.lab .pickm{display:block}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

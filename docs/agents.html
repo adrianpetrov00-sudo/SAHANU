@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAHANU for AI agents</title>
+<meta name="description" content="How AI agents load SAHANU, run its engine and report results without inventing any.">
+<meta name="author" content="Petrov Adrian-Marian">
+<meta name="theme-color" content="#0a1838">
+<link rel="canonical" href="https://adrianpetrov00-sudo.github.io/SAHANU/agents.html">
+<link rel="icon" type="image/png" href="app/assets/icon.png">
+<link rel="stylesheet" href="app/assets/style.css">
+<link rel="alternate" type="text/plain" href="https://adrianpetrov00-sudo.github.io/SAHANU/llms.txt" title="Overview for AI agents">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SAHANU">
+<meta property="og:title" content="SAHANU for AI agents"><meta property="og:description" content="How AI agents load SAHANU, run its engine and report results without inventing any.">
+<meta property="og:url" content="https://adrianpetrov00-sudo.github.io/SAHANU/agents.html"><meta property="og:image" content="https://adrianpetrov00-sudo.github.io/SAHANU/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "name": "SAHANU for AI agents", "headline": "SAHANU for AI agents", "description": "How AI agents load SAHANU, run its engine and report results without inventing any.", "url": "https://adrianpetrov00-sudo.github.io/SAHANU/agents.html", "image": "https://adrianpetrov00-sudo.github.io/SAHANU/img/og.jpg", "author": {"@type": "Person", "name": "Petrov Adrian-Marian", "url": "https://linktr.ee/adrian.petrov00"}, "creator": {"@type": "Person", "name": "Petrov Adrian-Marian", "url": "https://linktr.ee/adrian.petrov00"}, "inLanguage": "en", "dateModified": "2026-12-24", "license": "https://spdx.org/licenses/AGPL-3.0-only.html"}]</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="name" href="./">SAHANU</a><nav aria-label="Main"><a href="app/">Lab</a><a href="experiments/">Experiments</a><a href="install.html">Install</a><a href="science.html">Science</a><a href="challenge.html">Challenge</a></nav></div></header>
+<main id="main" class="page"><div class="wrap">
+<h1>For AI agents</h1><p class="lead">The rules, the engine and the way to report results. Plain text versions: <a href="./llms.txt">llms.txt</a> and <a href="./llms-full.txt">llms-full.txt</a>.</p>
+<h2>What can your agent do?</h2><div class="scroll"><table><thead><tr><th>Agent</th><th class="n">Good import</th><th class="n">What to expect</th></tr></thead><tbody><tr><td>Runs code</td><td class="n">Agent skill, MCP server or the ZIP</td><td class="n">Calculates with the engine, then draws from the data</td></tr><tr><td>Calls tools, but runs no code</td><td class="n">MCP server</td><td class="n">Calculates through the 24 tools</td></tr><tr><td>Only reads files</td><td class="n"><a href="https://github.com/adrianpetrov00-sudo/SAHANU/blob/main/SAHANU-START.txt">SAHANU-START.txt</a></td><td class="n">Explains the rules and derives simple steps. It must say that it did not calculate</td></tr><tr><td>Only reads links</td><td class="n"><a href="./llms-full.txt">llms-full.txt</a></td><td class="n">The same as above, if it can open the page</td></tr></tbody></table></div>
+<h2>Commands and tools</h2><p>The command line and the MCP server offer the same calls. In MCP each name starts with <code>sahanu_</code> and uses underscores.</p><div class="scroll"><table><thead><tr><th>Call</th><th class="n">What it does</th></tr></thead><tbody><tr><td><code>describe</code></td><td class="n">Read an address: where it is, what comes next and what can be observed from there.</td></tr><tr><td><code>compare</code></td><td class="n">Put addresses in Ladder order, from the first to the last.</td></tr><tr><td><code>walk</code></td><td class="n">Take steps inside one position. However many you take, you stay inside it.</td></tr><tr><td><code>jump</code></td><td class="n">Cross the wall to a later position and land before its first part.</td></tr><tr><td><code>add</code></td><td class="n">Walk the first, then the second. Order matters: 1 + 8 is 8, while 8 + 1 is 8[1].</td></tr><tr><td><code>window</code></td><td class="n">Nahana: which dimensions are observable, and which need a jump first.</td></tr><tr><td><code>count</code></td><td class="n">Visit every dimension from 1D to the target, with a fixed set of stops in each.</td></tr><tr><td><code>shape</code></td><td class="n">Draw subdimension 1D[part] as a self-similar curve and measure its dimension independently.</td></tr><tr><td><code>turn</code></td><td class="n">Turn a point from one axis towards another in any dimension, and project it on the axes you can see.</td></tr><tr><td><code>slice-ball</code></td><td class="n">Pass a ball from one dimension higher through our space and return the radius of each slice.</td></tr><tr><td><code>middle-ball</code></td><td class="n">The ball that touches all unit balls in the corners of a box. Above 9D it sticks out of the box.</td></tr><tr><td><code>nested-box</code></td><td class="n">Heraka: the smallest nested box [-2^k, 2^k] that holds a point with whole coordinates.</td></tr><tr><td><code>lean</code></td><td class="n">The angle at which numbers lean in a dimension from 3D up.</td></tr><tr><td><code>orbit</code></td><td class="n">Fly a nearly circular orbit in subdimension 3D[part] and count turns between two closest points.</td></tr><tr><td><code>orbit-path</code></td><td class="n">Points of an orbit in subdimension 3D[part], for drawing.</td></tr><tr><td><code>clap</code></td><td class="n">How much of a clap is left after it has passed, in a whole or broken dimension.</td></tr><tr><td><code>voice</code></td><td class="n">Decibels lost between two distances from a voice.</td></tr><tr><td><code>horn</code></td><td class="n">Inside widths of a horn you can build, in which sound spreads as it would in that dimension.</td></tr><tr><td><code>strangers</code></td><td class="n">Angle between two random people who each rated that many songs.</td></tr><tr><td><code>marble</code></td><td class="n">Roll a marble in a funnel shaped like gravity in that dimension.</td></tr><tr><td><code>way-back</code></td><td class="n">Go down the Ladder at random with whole steps. Every way down ends.</td></tr><tr><td><code>discover</code></td><td class="n">Repeat the published discoveries.</td></tr><tr><td><code>check</code></td><td class="n">Run the exact checks of the engine.</td></tr><tr><td><code>rules</code></td><td class="n">Read the SAHANU rules and documents, or only the paragraphs that hold a word.</td></tr></tbody></table></div>
+<h2>What an answer looks like</h2><pre><code>{
+  &quot;call&quot;: &quot;lean&quot;,
+  &quot;engine_version&quot;: &quot;2.3.0&quot;,
+  &quot;inputs&quot;: {
+    &quot;dimension&quot;: 6
+  },
+  &quot;result&quot;: {
+    &quot;degrees&quot;: 0
+  },
+  &quot;basis&quot;: &quot;working definition&quot;,
+  &quot;note&quot;: &quot;The author gave 90, 75 and 45 degrees for 3D, 4D and 5D. Beyond that this assumes the drops go on as 45, 60 and so on.&quot;
+}</code></pre>
+<p><code>basis</code> says what the result rests on: the author's rule, a working definition or a computed result. Pass it on. Never present a result as calculated unless the engine or your own code calculated it.</p>
+<h2>Limits</h2><p>Each call checks its input and refuses what would run away. Counting stops at 1,000,000 dimensions, addresses hold at most 4,000 characters, whole numbers at most 1,000 digits. A refused call returns one sentence that says what to change.</p>
+<h2>How to start</h2><p>When someone writes “Start SAHANU”, read the <a href="https://github.com/adrianpetrov00-sudo/SAHANU/blob/main/Welcome.md">welcome</a> and the <a href="https://github.com/adrianpetrov00-sudo/SAHANU/blob/main/Creation.md">rules</a>, run three new experiments, show what came out, and answer in the person's language.</p>
+</div></main>
+<footer><div class="wrap"><nav aria-label="More"><a href="https://github.com/adrianpetrov00-sudo/SAHANU">Source on GitHub</a><a href="https://huggingface.co/spaces/aditz291/SAHANU">Hugging Face</a><a href="gallery.html">Gallery</a><a href="agents.html">For AI agents</a><a href="https://linktr.ee/adrian.petrov00">Videos and links</a><a href="science.html#cite">Cite</a></nav>
+<p>SAHANU was created by Petrov Adrian-Marian. Free software under AGPL-3.0-only with <a href="https://github.com/adrianpetrov00-sudo/SAHANU/blob/main/NOTICE.md">attribution terms</a>, provided as is and without warranty.</p>
+<p>A virtual mathematical model. It makes no claim about physical dimensions or universes.</p></div></footer>
+</body>
+</html>

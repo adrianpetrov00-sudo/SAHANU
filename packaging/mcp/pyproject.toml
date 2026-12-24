@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sahanu-mcp"
+version = "2.3.0"
+description = "MCP server for SAHANU, a virtual mathematical world of numbers, dimensions, universes and multiverses."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE", "NOTICE.md"]
+authors = [{ name = "Petrov Adrian-Marian", email = "adrian.petrov00@gmail.com" }]
+keywords = ["mcp", "model-context-protocol", "mathematics", "dimensions", "ai-agents"]
+dependencies = ["sahanu[mcp]==2.3.0"]
+
+[project.scripts]
+sahanu-mcp = "sahanu.mcp_server:main"
+
+[project.urls]
+Homepage = "https://adrianpetrov00-sudo.github.io/SAHANU/"
+Repository = "https://github.com/adrianpetrov00-sudo/SAHANU"
+
+[tool.hatch.build.targets.wheel]
+core-metadata-version = "2.4"      # understood by every current upload tool
+packages = ["src/sahanu_mcp"]
+
+[tool.hatch.build.targets.sdist]
+core-metadata-version = "2.4"      # understood by every current upload tool

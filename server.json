@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.adrianpetrov00-sudo/sahanu",
+  "title": "SAHANU",
+  "description": "Explore a virtual mathematical world of numbers, dimensions, universes and multiverses.",
+  "repository": {
+    "url": "https://github.com/adrianpetrov00-sudo/SAHANU",
+    "source": "github"
+  },
+  "websiteUrl": "https://adrianpetrov00-sudo.github.io/SAHANU/",
+  "version": "2.3.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "sahanu-mcp",
+      "version": "2.3.0",
+      "runtimeHint": "uvx",
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "--python",
+          "value": ">=3.11",
+          "description": "The MCP server needs Python 3.11 or newer."
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+name: SAHANU Challenge result
+description: Send in a result that others can repeat
+title: "Challenge: "
+labels: [challenge]
+body:
+  - type: input
+    id: place
+    attributes: { label: Where did you go?, placeholder: "3D[19.87], universe 40, 70D" }
+    validations: { required: true }
+  - type: textarea
+    id: result
+    attributes: { label: What came out?, description: Add pictures by dropping them here. }
+    validations: { required: true }
+  - type: textarea
+    id: repeat
+    attributes: { label: How can someone repeat it?, description: The command, the code or the building steps. }
+    validations: { required: true }
+  - type: dropdown
+    id: kind
+    attributes: { label: What is it?, options: [Calculated, Built or measured, "Imagined, an illustration"] }
+    validations: { required: true }
+  - type: input
+    id: credit
+    attributes: { label: Name to credit, description: Optional. It becomes public. }

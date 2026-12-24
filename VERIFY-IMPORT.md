@@ -8,6 +8,16 @@ Attach the extracted **SAHANU-START.txt** in a fresh conversation and send Start
 
 Open the repository, ask the agent to read AGENTS.md and request an expedition. It should read SAHANU-START.txt too. The TXT embeds all core rules; a ZIP listing alone is insufficient to treat the archive as read.
 
+## What kind of agent is it?
+
+| The agent | What to give it | What it may claim |
+| --- | --- | --- |
+| Runs code | The complete ZIP, the agent skill or the MCP server | Calculated results, with the inputs and the code or command |
+| Calls tools, but runs no code | The MCP server | Results that came back from a tool call |
+| Only reads | SAHANU-START.txt | The rules, and small results derived step by step in the open. It must say that no program ran |
+
+To find out, ask: "Run `sahanu check` or the equivalent and show me the output." An agent that cannot run it has to say so. A result without inputs and without a command or derivation is a story, not a calculation.
+
 ## Language check
 
 Use your normally configured app language, or an established conversation preference, and activate with a plain repository URL or "install". The greeting, results and visual captions should follow that preference, if available to the assistant. In a separate fresh session, an explicit request in another language should override the default. English is only the fallback when no preference can be established. Test both initial activation and a later language change. Never assume that the repository or the creator's language is the user's preferred language.

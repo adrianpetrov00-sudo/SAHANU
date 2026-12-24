@@ -35,7 +35,7 @@ class LadderTest(unittest.TestCase):
     def test_recorded_count(self):
         import json
         from pathlib import Path
-        saved = json.loads((Path(__file__).resolve().parent / "results/count-to-1000000D.json").read_text())
+        saved = json.loads((Path(__file__).resolve().parent / "count-to-1000000D.json").read_text())
         now = L.count_dimensions(1_000_000)
         for key in ("stops", "jumps", "history_sha256", "model"):
             self.assertEqual(saved[key], now[key])

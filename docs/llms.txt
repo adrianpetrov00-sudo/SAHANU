@@ -1,0 +1,37 @@
+# SAHANU
+
+> A virtual mathematical world created by Petrov Adrian-Marian. Numbers, dimensions, universes and multiverses follow one rule: a whole position is full of parts that never run out, and only after all of them comes the next position. A Python engine calculates addresses, walks, jumps, shapes and experiments.
+
+SAHANU is a model. It makes no claim about physical dimensions or universes. Present a result as calculated only if the engine or your own code calculated it. License: AGPL-3.0-only with attribution terms.
+
+## Use it
+
+- [Complete import text](https://adrianpetrov00-sudo.github.io/SAHANU/llms-full.txt): rules, instructions and source of the engine in one file
+- [Agent guide](https://adrianpetrov00-sudo.github.io/SAHANU/agents.html): commands, tools, limits and how to report results
+- [Install](https://adrianpetrov00-sudo.github.io/SAHANU/install.html): `pip install sahanu`, `npx sahanu`, `uvx sahanu-mcp`, `npx skills add adrianpetrov00-sudo/SAHANU`
+- [Lab](https://adrianpetrov00-sudo.github.io/SAHANU/app/): runs the engine in a browser
+- [Source](https://github.com/adrianpetrov00-sudo/SAHANU)
+
+## Rules
+
+- [Creation](https://github.com/adrianpetrov00-sudo/SAHANU/blob/main/Creation.md): the Ladder and the rule catalog
+- [Terms](https://github.com/adrianpetrov00-sudo/SAHANU/blob/main/Terms.md): vocabulary
+- [Real life](https://github.com/adrianpetrov00-sudo/SAHANU/blob/main/Real-life.md): how to answer "How can we do this in real life?"
+
+## Experiments
+
+- [How does a planet move between 3D and 4D?](https://adrianpetrov00-sudo.github.io/SAHANU/experiments/flowers-between-3d-and-4d.html): It draws a flower. In 3D[x] it needs √(1+x) turns to come back to its closest point.
+- [Where does a clap end in silence?](https://adrianpetrov00-sudo.github.io/SAHANU/experiments/a-clap-in-every-dimension.html): In 3D, 5D and 7D. In every other dimension we tried, whole or broken, something of the sound stays.
+- [Can you count to the millionth dimension?](https://adrianpetrov00-sudo.github.io/SAHANU/experiments/counting-to-a-million-dimensions.html): Yes, if you jump. The engine visited every dimension on the way, with 999,999 jumps.
+- [Which way up is a number in 6D?](https://adrianpetrov00-sudo.github.io/SAHANU/experiments/numbers-that-lean.html): Upright again, if the pattern of the first three angles goes on.
+- [What do all the digits on Earth look like together?](https://adrianpetrov00-sudo.github.io/SAHANU/experiments/the-digits-of-the-world.html): An 8. Letters from the same fonts give only a blob.
+- [What does half a dimension look like?](https://adrianpetrov00-sudo.github.io/SAHANU/experiments/a-shape-for-every-subdimension.html): Like a coastline that gets rougher until it nearly fills the plane.
+- [How different are two strangers?](https://adrianpetrov00-sudo.github.io/SAHANU/experiments/two-strangers-in-70d.html): At a right angle. With 70 songs, two random people stand 90° apart, give or take 7°.
+- [Can a ball be too big for the box it is locked in?](https://adrianpetrov00-sudo.github.io/SAHANU/experiments/the-ball-that-escapes-its-box.html): Yes, from 10D on.
+- [How far does your voice carry in 70D?](https://adrianpetrov00-sudo.github.io/SAHANU/experiments/one-step-back.html): One step. From 1 m to 2 m it loses 208 dB.
+- [Can you walk down for ever?](https://adrianpetrov00-sudo.github.io/SAHANU/experiments/the-way-down-always-ends.html): No. With whole steps, every way down the Ladder ends.
+
+## Science
+
+- [Definitions, known mathematics and limits](https://adrianpetrov00-sudo.github.io/SAHANU/science.html)
+- [Technical paper](https://adrianpetrov00-sudo.github.io/SAHANU/paper/SAHANU-whitepaper.pdf)

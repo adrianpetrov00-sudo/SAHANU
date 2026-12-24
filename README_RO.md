@@ -1,6 +1,6 @@
 # SAHANU · Creația
 
-Versiunea 2.0.0 — Claude / ChatGPT / Codex
+Versiunea 2.2.0 — Claude / ChatGPT / Codex
 
 Aceasta este o traducere opțională a documentației. Limba răspunsurilor este aleasă după preferințele fiecărui utilizator, independent de limba documentației.
 
@@ -19,14 +19,18 @@ Regulile complete, rezultatele și întrebările deschise sunt în [Creation.md]
 
 ## Cum începi
 
-1. Descarcă [SAHANU-START.txt](SAHANU-START.txt) cu „Download raw file”.
-2. Atașează fișierul într-un chat nou, în Claude sau ChatGPT, și scrie „Pornește SAHANU” sau întrebarea ta.
+1. Descarcă [SAHANU_COMPLETE_DROP_THIS_INTO_AI_AGENT_CHAT.zip](https://github.com/adrianpetrov00-sudo/SAHANU/raw/main/SAHANU_COMPLETE_DROP_THIS_INTO_AI_AGENT_CHAT.zip). Nu îl dezarhiva.
+2. Trage fișierul direct într-un chat nou cu agentul tău AI și scrie „Pornește SAHANU” sau întrebarea ta.
 3. Agentul trebuie să inventeze și să facă trei experimente noi chiar în primul răspuns, cu rezultate calculate și imagini făcute din acele rezultate. Fiecare folosește cu adevărat o regulă a Creației. Apoi mergi unde vrei: orice dimensiune, orice număr, orice viteză.
-4. În Codex sau Claude Code, deschide repository-ul și cere-i să citească AGENTS.md și să pornească SAHANU. În chat, la Claude sau ChatGPT, ajunge fișierul TXT sau [SAHANU-AI.zip](SAHANU-AI.zip), dacă sesiunea poate despacheta arhive.
+4. În Codex sau Claude Code, deschide repository-ul și cere-i să citească AGENTS.md și să pornească SAHANU. Dacă AI-ul tău nu poate deschide arhive, dă-i [SAHANU-START.txt](SAHANU-START.txt).
 
 Fișierul transmite regulile și instrucțiunile, iar executarea depinde de uneltele din sesiune. Imaginile generate sunt ilustrații, măsurătorile vin din calcule. Agentul poate folosi [ladder.py](ladder.py), [lab.py](lab.py) și [observe.py](observe.py) sau își poate scrie propriile unelte.
 
 Rezultatele descriu modelele matematice folosite. Nu sunt dovezi fizice ale altor dimensiuni sau universuri. Istoricul este în [Experiments.md](Experiments.md).
+
+## „Ok, dar noi cum ajungem acolo?”
+
+După orice test, întreabă AI-ul cum putem face și noi asta în viața reală. Trebuie să-ți răspundă cu ceva real sau să-ți spună cinstit că nu se poate. Cinci exemple cu pași și măsuri sunt în [Real-life.md](Real-life.md).
 
 ## Licență și autor
 

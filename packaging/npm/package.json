@@ -1,0 +1,15 @@
+{
+  "name": "sahanu",
+  "version": "2.3.0",
+  "description": "Launcher for SAHANU, a virtual mathematical world of numbers, dimensions, universes and multiverses. Runs the original Python engine and its MCP server.",
+  "license": "AGPL-3.0-only",
+  "author": "Petrov Adrian-Marian <adrian.petrov00@gmail.com>",
+  "homepage": "https://adrianpetrov00-sudo.github.io/SAHANU/",
+  "repository": { "type": "git", "url": "git+https://github.com/adrianpetrov00-sudo/SAHANU.git", "directory": "packaging/npm" },
+  "bugs": "https://github.com/adrianpetrov00-sudo/SAHANU/issues",
+  "mcpName": "io.github.adrianpetrov00-sudo/sahanu",
+  "bin": { "sahanu": "bin/sahanu.js", "sahanu-mcp": "bin/sahanu-mcp.js" },
+  "files": ["bin", "wheel", "LICENSE", "NOTICE.md", "README.md"],
+  "engines": { "node": ">=18" },
+  "keywords": ["mathematics", "dimensions", "infinity", "mcp", "model-context-protocol", "ai-agents", "simulation"]
+}

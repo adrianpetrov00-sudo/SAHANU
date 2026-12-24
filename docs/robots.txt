@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://adrianpetrov00-sudo.github.io/SAHANU/sitemap.xml

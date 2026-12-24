@@ -45,7 +45,7 @@ reads multiverse 1 part 0.2, universe 3 part 7, dimension 4 part 0.5, number 8 p
 
 ## 3. Results in this release
 
-Run `python ladder.py --test` and `python ladder.py --count 1000000` to repeat them. Records are in `results/`.
+Run `python ladder.py --test` and `python ladder.py --count 1000000` to repeat them. Records are `ladder-check.json` and `count-to-1000000D.json`.
 
 | Question | Result |
 | --- | --- |
@@ -64,6 +64,19 @@ Run `python ladder.py --test` and `python ladder.py --count 1000000` to repeat t
 **Working definition.** Draw subdimension 1D[x] as a self-similar curve with dimension 1 + x/(1+x). 1D[0] is a straight line. 1D[0.33] has dimension 1.25, about as rough as a coastline. 1D[1] has 1.5. As x grows without end the curve fills the plane, and every one of these shapes still comes before 2D. For subdimension n D[x], extend the curve along the other n − 1 directions.
 
 **Result.** Box counting measured 1.28, 1.54 and 1.79 where the definition gives 1.25, 1.50 and 1.75. The gap is the usual error of a finite drawing.
+
+### Discoveries of 2.1
+
+Run `python discoveries.py` to repeat them. The record is `discoveries.json`.
+
+- **Planets draw flowers between 3D and 4D.** **Result.** Let gravity spread out in dimension d, so its pull is 1/r^(d−1). In subdimension 3D[x] a nearly circular orbit needs exactly √(1+x) turns from one closest point to the next. 3D[3] needs 2 turns, 3D[8] needs 3, 3D[15] needs 4. The endless subdimensions give an endless number of turns, and in 4D the orbit never closes: the planet falls or leaves.
+- **Sound.** **Result.** Far from its source, a sound gets 3 dB per octave brighter with every added dimension. A clap ends in silence in 3D, 5D and 7D. In the other dimensions, and in the subdimensions between them, it leaves a tail.
+- **Our address.** **Result.** Of all dimensions above 0, whole or not, only 3D[0] has both properties: every planet's orbit closes and every clap ends in silence. If space were at 3D[x], Mercury's orbit would turn a little more each time. The measured precision leaves room only for x below about 0.00000000001. In 1894 Asaph Hall tried to explain Mercury with a pull of 1/r^2.00000016. On the Ladder that is 3D[0.00000016]. Einstein's theory later explained the same motion without it.
+- **Numbers stand up again.** **Working definition.** The known angles are 90°, 75° and 45°, so the drops are 15° and 30°. If they go on as 45°, 60° and so on, numbers stand upright in 6D, hang upside down in 14D, where 6 and 9 trade places, and repeat every 48 dimensions. The author has not fixed this rule.
+- **The digits of the world.** **Result.** Lay the 600 digits of 60 writing systems on top of each other and an 8 appears. The closest single digit is the Bengali 4, which is written like an 8. Letters from the same fonts give only a blob. Why this happens is open.
+- **The way back.** **Result.** With whole steps, every way down the Ladder ends, however stubbornly you walk. Going up never ends. With fractional parts there are also endless ways down: 1, 1/2, 1/4 and so on.
+
+The physics behind the first two is known: gravity and waves have long been studied in other dimensions, and the way back is Cantor's well-ordering. The formula √(1+x) comes from writing them in Ladder addresses. We found no earlier version of the digit experiment in a short search, which does not prove that there is none.
 
 ### How much room the Ladder needs
 
@@ -85,7 +98,8 @@ What belongs to SAHANU is the combination: lying numbers and their angles, one r
 ### Open
 
 - Whether subuniverses and parts of multiverses have a shape, as subdimensions do.
-- How numbers lean beyond 5D. Only 90°, 75° and 45° were given.
+- How numbers lean beyond 5D. Only 90°, 75° and 45° were given. Section 3 shows what follows if the pattern continues.
+- Why the digits of the world add up to an 8.
 - The true growth of Tarkan, and the multipliers from Hahanu to Tanka.
 - The seven paths, Mahak, and the exact meaning of Arderea.
 

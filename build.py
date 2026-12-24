@@ -10,7 +10,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 root = Path(__file__).resolve().parent
 PORTABLE = (
     "AGENTS.md", "Welcome.md", "Creation.md", "Terms.md",
-    "Experiments.md", "ladder.py", "lab.py", "observe.py",
+    "Real-life.md", "Experiments.md", "ladder.py", "lab.py", "discoveries.py", "reallife.py", "observe.py",
     "LICENSE", "NOTICE.md",
 )
 
@@ -25,11 +25,13 @@ def build(directory=root):
     docs = [
         read("Welcome.md"),
         "## Embedded Creation rules — read before beginning any expedition",
-        read("Creation.md"), read("Terms.md"),
+        read("Creation.md"), read("Terms.md"), read("Real-life.md"),
         "## Reference instruments and historical evidence\nExtend or replace these methods as appropriate. Do not select activation experiments from a historical list.",
         read("Experiments.md"),
         "## Reusable Python reference source — ladder.py", read("ladder.py"),
         "## Reusable Python reference source — lab.py", read("lab.py"),
+        "## Reusable Python reference source — discoveries.py", read("discoveries.py"),
+        "## Reusable Python reference source — reallife.py", read("reallife.py"),
         "## Viewer and distribution metadata\nKeep the legal notices at the end of the source with copies. Omit them from the welcome. The generic examples in the GNU license do not change this project's version choice.",
         "## Optional data-derived visual renderer — observe.py (includes NOTICE.md and LICENSE in LEGAL_TEXT)", read("observe.py"),
         "## End of legal reference\nFor activation follow the expedition and response-language instructions in the opening section. Discuss licensing if requested.",
