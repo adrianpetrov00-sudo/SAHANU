@@ -26,26 +26,13 @@ class TestHandoff(unittest.TestCase):
                 for name in actual.namelist():
                     self.assertEqual(expected.read(name),actual.read(name))
 
-    def test_bootstrap_first(self):
+    def test_import_holds_the_world_and_the_engine(self):
         start=(ROOT/"SAHANU-START.txt").read_text()
-        welcome=(ROOT/"Welcome.md").read_text().strip()
-        self.assertTrue(start.startswith(welcome))
-        self.assertNotIn("Petrov",welcome)
-        self.assertIn("three NEW experiments", welcome)
-        self.assertIn("Do not repeat previous experiments", welcome)
-        self.assertIn("actual results", welcome)
-        self.assertIn("secrets.randbits",welcome)
-        self.assertIn("GPT/GBT",start)
-        self.assertIn("Neant",start)
-        self.assertIn("Heraka",start)
-        self.assertIn((ROOT/"LICENSE").read_text().strip(),start)
-        for doc in ("Creation.md","Terms.md"):
-            self.assertIn((ROOT/doc).read_text().strip(),start)
-        for phrase in ("must materially affect", "ZIP listing", "data-derived view", "text with a legend", "initialization is incomplete", "three NEW experiments", "image generation", "last resort"):
-            self.assertIn(phrase,start)
-        self.assertIn((ROOT/"observe.py").read_text().strip(),start)
+        self.assertTrue(start.startswith((ROOT/"Welcome.md").read_text().strip()))
+        for part in ("Creation.md","Terms.md","ladder.py","lab.py","observe.py","LICENSE","NOTICE.md"):
+            self.assertIn((ROOT/part).read_text().strip(),start)
         with zipfile.ZipFile(ROOT/"SAHANU-AI.zip") as z:
-            for name in ("Creation.md","Terms.md","observe.py","ladder.py","lab.py","SAHANU-START.txt"):
+            for name in build.PORTABLE+("SAHANU-START.txt",):
                 self.assertEqual(z.read(name),(ROOT/name).read_bytes())
 
     def test_gpt_only_distribution(self):
@@ -57,18 +44,6 @@ class TestHandoff(unittest.TestCase):
         with zipfile.ZipFile(ROOT/"SAHANU-AI.zip") as z:
             self.assertNotIn("GEMINI.md",z.namelist())
             self.assertNotIn("GEM-INSTRUCTIONS.txt",z.namelist())
-
-    def test_response_language_policy(self):
-        start=(ROOT/"SAHANU-START.txt").read_text()
-        policy=start.split("## Response language",1)[1].split("## Purpose",1)[0]
-        self.assertIn("explicit language request",policy)
-        self.assertIn("configured response language when it is available",policy)
-        self.assertIn("conversation's substantive language",policy)
-        self.assertIn("English as a neutral fallback",policy)
-        self.assertIn("must not override an established language preference",policy)
-        self.assertIn("visualization titles, captions, legends",policy)
-        self.assertNotIn("**SAHANU initialized — your mathematical expedition begins.**",start)
-        self.assertIn("configured response language of the app if exposed",(ROOT/"AGENTS.md").read_text())
 
     def test_readme_links(self):
         for file in ("README.md","README_RO.md"):

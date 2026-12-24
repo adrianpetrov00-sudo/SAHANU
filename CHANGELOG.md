@@ -1,5 +1,19 @@
 # SAHANU release history
 
+## 2.5.0 · 2026-12-24
+
+SAHANU was created by Petrov Adrian-Marian. Modified on 2026-12-24 at the author's direction, with AI assistance.
+
+Over time, explanations, examples and suggestions had turned into instructions for AI agents: three experiments at every start, each with pictures, each in a fixed form, with a fixed last sentence. The author never meant them as rules of SAHANU.
+
+- The texts that agents read say what SAHANU is, and no longer how to begin, what to test or how to answer. The earlier instructions are in `old-versions/v2.4-agent-texts`.
+- Creation.md keeps apart what the world is, what follows from it, what assistants assumed so that the engine could calculate, and what is open. Every rule stands next to the words of the notes.
+- New: `compute`, on the command line and as an MCP tool, runs a program of any content next to the engine.
+- The earlier experiments are all still there. They moved into the record (`record`, Experiments.md) and no longer stand between an agent and the world. The MCP server offers 19 tools instead of 28.
+- A refused input now says that the function ends there, not SAHANU.
+- `strangers` works in small dimensions too.
+- No rule and no calculation of the engine was changed.
+
 ## 2.4.1 · 2026-12-24
 
 SAHANU was created by Petrov Adrian-Marian. Modified on 2026-12-24 at the author's direction, with AI assistance.

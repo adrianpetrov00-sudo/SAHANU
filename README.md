@@ -4,7 +4,7 @@
 
 **A virtual mathematical world where infinity is only the inside of a number, and where there is no last dimension.**
 
-You drop one file into an AI chat. The AI reads the rules, travels through numbers, dimensions, universes and multiverses, calculates what is there and shows it to you.
+You drop one file into an AI chat. Your AI gets a world of numbers, dimensions, universes and multiverses, and an engine that calculates in it. Where you go, what you ask and what you make there is yours.
 
 Works with **Claude**, **ChatGPT**, **Codex** and other AI agents that can read files.
 
@@ -16,13 +16,11 @@ Works with **Claude**, **ChatGPT**, **Codex** and other AI agents that can read 
 2. **Drop it** into a new chat with your AI agent.
 3. **Write** `Start SAHANU`, or ask your own question.
 
-That's all. The ZIP is a direct import: the rules, the tools and the instructions for the AI are inside. It should answer with three new experiments of its own, with calculated results and images.
+That's all. The world and the engine are inside the ZIP. What happens next is up to you and your AI.
 
-> **Your AI can't open ZIP files?** Drop in [SAHANU-START.txt](SAHANU-START.txt) instead. It holds all the rules in one text file.
+> **Your AI can't open ZIP files?** Drop in [SAHANU-START.txt](SAHANU-START.txt) instead. It holds the world and the engine in one text file.
 >
 > **Using Codex or Claude Code?** Open this repository and ask it to read [AGENTS.md](AGENTS.md) and start SAHANU.
-
-It answers in your language.
 
 ## 🧪 Put it where you work
 
@@ -37,15 +35,15 @@ It answers in your language.
 | An MCP client | See [the install page](https://adrianpetrov00-sudo.github.io/SAHANU/install.html) |
 | Only a browser | Open the **[SAHANU Lab](https://adrianpetrov00-sudo.github.io/SAHANU/app/)** |
 
-All of them run the same engine: the files in this folder. An AI that can run code or call tools calculates with it. An AI that can only read explains the rules and has to say that it did not calculate.
+All of them run the same engine: the files in this folder. An AI that can run code or call tools calculates with it, and can run programs of its own next to it. An AI that can only read has the text.
 
 **Everything you see here and on the [website](https://adrianpetrov00-sudo.github.io/SAHANU/) is an example.** The rest you find yourself, with your own AI. Start with **[The SAHANU Challenge](https://adrianpetrov00-sudo.github.io/SAHANU/challenge.html)**, or read the **[technical paper](docs/paper/SAHANU-whitepaper.pdf)**.
 
 ## 🙋 Then ask: "How can we do this in real life?"
 
-After every test, ask the AI how *we* could get there. It has to answer with something real, or tell you honestly that nobody can.
+That is a question you can ask of any result. These are answers to five of them.
 
-| The AI tests | You ask "how do we get there?" |
+| Result | How do we get there? |
 | --- | --- |
 | In 70D, one step back and your voice is gone | Print a horn that opens with the square of its length. Inside, sound follows the 5D rule |
 | In 70D, any two strangers stand at a right angle | Rate 70 songs. You are now a point in 70D. Compare your angle with a friend's |
@@ -63,7 +61,7 @@ Steps, sizes and what to expect: **[Real-life.md](Real-life.md)**
 - *Take me to universe 40, dimension 9, number 1,000,000. What is around it?*
 - *Okay, but how do we get there in real life?*
 
-Any dimension, any number, any speed. You can also change the rules and see what happens.
+Or something nobody has thought of. The engine calculates with laws, spaces and quantities that you define, too.
 
 ## 🪜 The one rule
 
@@ -95,7 +93,7 @@ All the rules, with the full vocabulary: **[Creation.md](Creation.md)**
 | Between 1D and 2D | Endless dimensions. Between any two of them, more |
 | 3D | Where we are. Numbers lie on their side |
 | 70D, 1933D, 1,000,000D | Stops on the way. Nothing special ends here |
-| 1 quadrillion D (10^24) | Three dimensions below you can be observed, and seven more after a jump |
+| 1 quadrillion D (10^24) | A dimension with endless subdimensions, and another one right after it |
 | 1 hextilion D (3 × 10^64) | A dimension from the author's first notes. They already looked at 9 hextilions D |
 | 10^1000 D | You can jump there in one line, and then on to the next |
 | The dimension closest to infinity | Further than every dimension you can name. The next one is always closer |
@@ -111,7 +109,7 @@ Everything shown in this project is an example. None of it is a border.
 
 ## 📖 The complete rulebook
 
-Mohan, Kahan, Heraka, Hankara, Maneka, Nahana, Marahu, Neant, Arderea, Canesu, Suhana and all the others: **[every rule in plain words](Creation.md#5-the-complete-rulebook)**, with the author's original words and the command that uses it. Also as a [web page](https://adrianpetrov00-sudo.github.io/SAHANU/rules.html), or type `sahanu rule Marahu`.
+Mohan, Kahan, Heraka, Hankara, Maneka, Nahana, Marahu, Neant, Arderea, Canesu, Suhana and all the others: **[every rule in plain words](Creation.md#5-the-complete-rulebook)**, next to the words it comes from. Also as a [web page](https://adrianpetrov00-sudo.github.io/SAHANU/rules.html), or type `sahanu rule Marahu`.
 
 The versions from before this repository, with the first notes, are in **[old-versions](old-versions)**.
 
@@ -129,9 +127,9 @@ These are the first few. The next one can be yours.
 
 **Our address is 3D[0].** It is the only place on the Ladder where every orbit closes *and* every clap ends in silence. Measurements of Mercury agree to ten decimal places.
 
-**In 6D, numbers may stand up again.** They lie at 90° in 3D, 75° in 4D and 45° in 5D. If the pattern goes on, they are upright in 6D and the whole dance repeats every 48 dimensions.
+**In 6D, numbers may stand up again.** They lie at 90° in 3D, 75° in 4D and 45° in 5D. If those drops go on in the same way, they are upright in 6D and the whole dance repeats every 48 dimensions.
 
-What is proven, what is assumed and what was already known: [Creation.md](Creation.md). Repeat them with `python discoveries.py`.
+What is proven, what is assumed and what was already known: [Experiments.md](Experiments.md) and [Creation.md](Creation.md). Repeat them with `python discoveries.py`.
 
 ## 🔬 What has been tested so far
 
@@ -156,19 +154,19 @@ python reallife.py
 
 | File | What it is |
 | --- | --- |
-| [Creation.md](Creation.md) · [rulebook.json](rulebook.json) | All the rules, the results and the open questions |
-| [SAHANU-START.txt](SAHANU-START.txt) | Everything an AI needs, in one text file |
+| [Creation.md](Creation.md) · [rulebook.json](rulebook.json) | The world, what follows from it, what the engine assumes and what is open |
+| [SAHANU-START.txt](SAHANU-START.txt) | The world and the engine in one text file |
 | [ladder.py](ladder.py) | Addresses, walks, jumps, the count and the shapes |
 | [Real-life.md](Real-life.md) · [reallife.py](reallife.py) | Five tests you can try yourself |
 | [discoveries.py](discoveries.py) | The new experiments, ready to repeat |
 | [lab.py](lab.py) | Turns, projects and slices objects in any dimension |
 | [observe.py](observe.py) | Turns calculated points into a viewer you can open offline |
-| [Terms.md](Terms.md) · [Experiments.md](Experiments.md) | More vocabulary and the earlier experiments |
-| [VERIFY-IMPORT.md](VERIFY-IMPORT.md) | How to check that your AI really read the rules |
+| [Terms.md](Terms.md) · [Experiments.md](Experiments.md) | More vocabulary, and the record of what has been calculated |
+| [VERIFY-IMPORT.md](VERIFY-IMPORT.md) | What your AI can do with it |
 | [skills/sahanu](skills/sahanu) | The agent skill, with its own copy of the engine |
 | [src/sahanu](src/sahanu) · [packaging](packaging) | Command line, MCP server, PyPI, npm and Hugging Face packages |
 | [docs](docs) · [science](science) | The website, the lab, the paper and the benchmarks |
-| [old-versions](old-versions) | Versions 1.1 to 1.4 and the first notes |
+| [old-versions](old-versions) | Earlier versions, earlier instructions for AI agents and the first notes |
 | [tools](tools) | One command that rebuilds everything, one that checks it |
 
 🇷🇴 [README în română](README_RO.md)

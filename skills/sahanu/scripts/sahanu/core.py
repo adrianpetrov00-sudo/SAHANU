@@ -9,17 +9,19 @@ Every call returns the same envelope: what was asked, what came out, and how sur
 Input is limited so that no single call can run away. Nothing here changes a rule of the engine.
 """
 from fractions import Fraction
+from inspect import signature
 import json
 import math
 import re
 
-from . import ENGINE, __version__, discoveries, lab, ladder, observe, reallife
+from . import ENGINE, __version__, compute as _compute, discoveries, lab, ladder, observe, reallife
 
 RULE, WORKING, RESULT = "author's rule", "working definition", "computed result"
 MODEL = "Virtual mathematical model. Not a claim about physical dimensions or universes."
 DOCS = {"creation": "Creation.md", "terms": "Terms.md", "real-life": "Real-life.md", "experiments": "Experiments.md",
         "welcome": "Welcome.md", "license": "LICENSE", "notice": "NOTICE.md", "start": "SAHANU-START.txt"}
 LEVEL = {"M": "multiverse", "U": "universe", "D": "dimension", "N": "number"}
+REACH = "That is as far as this function calculates, not a border of SAHANU"
 MAX_TEXT, MAX_DIGITS = 40_000, 4000                # what one call can hold. SAHANU itself has no largest number
 
 
@@ -31,13 +33,13 @@ def _int(name, v, lo, hi):
     if isinstance(v, str):                                   # "10^24", "1 quadrillion", "9 hextilions"
         v = ladder.number(v, MAX_DIGITS)
     if type(v) is not int or not lo <= v <= hi:
-        raise ValueError(f"{name} must be a whole number from {lo} to {hi}" if hi < 10**9 else f"{name} must be a whole number{'' if lo < -10**9 else f' of {lo} or more'}. One call can hold {MAX_DIGITS} digits, SAHANU has no largest number")
+        raise ValueError(f"{name} goes from {lo} to {hi} in this function, in whole numbers. {REACH}" if hi < 10**9 else f"{name} must be a whole number{'' if lo < -10**9 else f' of {lo} or more'}. One call can hold {MAX_DIGITS} digits, SAHANU has no largest number")
     return v
 
 
 def _num(name, v, lo, hi):
     if type(v) not in (int, float) or not math.isfinite(v) or not lo <= v <= hi:
-        raise ValueError(f"{name} must be a number from {lo} to {hi}")
+        raise ValueError(f"{name} goes from {lo:g} to {hi:g} in this function. {REACH}")
     return float(v)
 
 
@@ -132,7 +134,8 @@ def add(first, second):
 
 def window(dimension):
     """Nahana: which dimensions are observable, and which need a jump first."""
-    return _out("window", {"dimension": dimension}, ladder.window(_int("dimension", dimension, 1, 10**MAX_DIGITS)), RULE)
+    return _out("window", {"dimension": dimension}, ladder.window(_int("dimension", dimension, 1, 10**MAX_DIGITS)), RULE,
+                "The notes speak of three behind and seven ahead. Whether that is a law of seeing or one way of exploring is not settled.")
 
 
 def count(target, finest=-6, limit=6, start=1):
@@ -238,10 +241,16 @@ def lean(dimension):
     """The angle at which numbers lean in a dimension from 3D up."""
     d = _int("dimension", dimension, 3, 10**MAX_DIGITS)
     return _out("lean", {"dimension": d}, {"degrees": discoveries.lean(d)}, RULE if d <= 5 else WORKING,
-                MODEL if d <= 5 else "The author gave 90, 75 and 45 degrees for 3D, 4D and 5D. Beyond that this assumes the drops go on as 45, 60 and so on.")
+                "The notes give 90 degrees for 3D and name 75 (4D) and 45 (5D) as examples of how numbers look different in each dimension." if d <= 5 else "The notes give no angle above 5D. This assumes that the drops go on as 45, 60 and so on. Another pattern is just as possible.")
 
 
-# ---- experiments --------------------------------------------------------------------------------
+def compute(program):
+    """Run a program of your own next to the engine. It can define any function, relation, space or quantity it needs."""
+    return _out("compute", {"program": program}, _compute.run(program), RESULT,
+                "Calculated from the definitions in the program. " + MODEL)
+
+
+# ---- the research record: calculations from earlier investigations, kept so that they can be repeated ----------
 def _orbit_part(part):
     x = float(_part("part", part)) if not isinstance(part, float) else _num("part", part, 0, 1e300)
     if not x <= 1e300:
@@ -344,6 +353,26 @@ def check(addresses=2000, seed=None):
     return _out("check", {"addresses": addresses, "seed": seed}, {"passed": True, **r}, RESULT)
 
 
+RECORD = {f.__name__: f for f in (orbit, orbit_path, clap, voice, horn, strangers, marble, way_back, slice_ball, middle_ball, discover)}
+
+
+def record(name=None, inputs=None):
+    """Earlier investigations. Without a name: what is in the record. With one: calculate it again."""
+    if name is None:
+        return _out("record", {"name": None}, {"entries": {k: (f.__doc__ or "").split("\n")[0] for k, f in RECORD.items()}}, RESULT,
+                    "What people and agents have calculated so far.")
+    f = RECORD.get(str(name).replace("-", "_"))
+    if not f:
+        raise ValueError(f"The record holds: {', '.join(RECORD)}")
+    if not isinstance(inputs or {}, dict):
+        raise ValueError("Give the inputs as names with values")
+    try:
+        signature(f).bind(**(inputs or {}))
+    except TypeError as e:
+        raise ValueError(f"{name}: {e}. Inputs: {', '.join(signature(f).parameters) or 'none'}") from None
+    return f(**(inputs or {}))
+
+
 # ---- rules and pictures -------------------------------------------------------------------------
 def rules(topic="creation", search=None):
     """Read the SAHANU rules and documents, or only the paragraphs that hold a word."""
@@ -359,11 +388,11 @@ def rules(topic="creation", search=None):
             raise ValueError("Search for at most 200 characters")
         text = "\n\n".join(p for p in re.split(r"\n\s*\n|\n(?=- )", text) if search.lower() in p.lower()) or "Nothing found."
     return _out("rules", {"topic": topic, "search": search}, {"text": text}, RULE,
-                "Labels inside the text say what is a rule, a working definition, a result or an open question.")
+                "The text marks what comes from the notes, what was assumed for the engine and what is open.")
 
 
 def rulebook():
-    """Every rule of SAHANU: the author's words, what they mean, and whether the engine calculates with them."""
+    """Every rule of SAHANU: the words of the notes, a reading of them, and whether the engine has a function for that reading."""
     return json.loads((ENGINE / "rulebook.json").read_text(encoding="utf-8"))
 
 
@@ -381,7 +410,7 @@ def rule(name=None):
     if not hit:
         raise ValueError(f"No rule is called {str(name)[:40]!r}. Names: {', '.join(r['name'] for _, r in every)}")
     return _out("rule", {"name": name}, {"rules": [{"group": t, **{k: r[k] for k in ("name", "also", "original", "meaning", "status", "how")}} for t, r in hit]}, RULE,
-                "original holds the words of the notes. meaning is a plain explanation of them.")
+                "original holds the words of the notes. meaning is a reading of them by the people and assistants who worked on this edition, and other readings are possible.")
 
 
 def picture(path, part="1", depth=6):

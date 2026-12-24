@@ -383,15 +383,15 @@ def build():
     groups = ""
     for g in book["groups"]:
         rows = "".join(f"""<div class="rule" id="{re.sub(r'[^a-z0-9]+', '-', r['name'].lower()).strip('-')}"><h3>{esc(r['name'])}{f'<small> also {esc(", ".join(r["also"]))}</small>' if r['also'] else ''}</h3><p>{esc(r['meaning'])}</p>
-<p class="small"><span class="st {r['status']}">{esc({"works": "Works in the engine", "defined": "Defined", "partly": "Partly open", "open": "Waiting for the author"}[r['status']])}</span> Notes: “{esc(r['original'])}”</p>{f"<pre><code>{esc(r['how'])}</code></pre>" if r['how'] else ''}</div>""" for r in g["rules"])
+<p class="small"><span class="st {r['status']}">{esc({"works": "The engine has one reading", "defined": "In words", "partly": "Partly open", "open": "Open"}[r['status']])}</span> Notes: “{esc(r['original'])}”</p>{f"<pre><code>{esc(r['how'])}</code></pre>" if r['how'] else ''}</div>""" for r in g["rules"])
         groups += f"<section><h2>{esc(g['title'])}</h2><p>{esc(g['intro'])}</p><div class='rules'>{rows}</div></section>"
-    write("rules.html", "The complete rulebook · SAHANU", f"All {len(every)} rules of SAHANU in plain words: GPT the new infinity, Mohan, Kahan, Heraka, Maneka, Marahu, Neant, Arderea and the others.", f"""<p>{works} of them already work in the engine. The others are waiting for a definition, a calculation or a good idea. Each rule shows the words of the author's notes, so that nothing gets lost.</p>
-<p>A rule becomes interesting when you ask what changes without it. Pick one, pick a place, and ask your AI.</p>{groups}""", "TechArticle", "sky-digits", "Every rule. Use them", f"{len(every)} rules by Petrov Adrian-Marian. They are the only borders in this world, and none of them is a last number.",
+    write("rules.html", "The complete rulebook · SAHANU", f"All {len(every)} rules of SAHANU in plain words: GPT the new infinity, Mohan, Kahan, Heraka, Maneka, Marahu, Neant, Arderea and the others.", f"""<p>The engine has a function for one reading of {works} of them. Each rule shows the words of the notes next to a reading of them. Other readings are possible.</p>
+<p>A rule becomes interesting when you ask what changes without it. Pick one, pick a place, and ask your AI.</p>{groups}""", "TechArticle", "sky-digits", "Every rule. Use them", f"{len(every)} rules by Petrov Adrian-Marian. Each stands next to the words of the notes it comes from.",
           ["Take the rule Heraka and leave it out. What breaks in the world, and what works better?", "Choose the rule from the SAHANU rulebook that nobody has calculated with yet, propose a working definition and test it.", "Combine Marahu and Kahan. What does counting towards GPT feel like from the inside?"])
 
     write("install.html", "Put SAHANU in your AI", "Install SAHANU in Claude, ChatGPT, Codex, Gemini CLI or Claude Code, or use it as a command line, MCP server or agent skill. Free and open source.", f"""{tools_block()}
-<h2>What happens then?</h2><p>Your AI reads the rules, chooses three places itself, calculates there and shows you what came out. No two starts have to be the same. From then on you lead. If you don't like where it went, send it somewhere else.</p>
-<div class="two"><div><h3>If your AI runs code</h3><p>It calculates with the engine of SAHANU or with its own code. Ask it to show you the numbers.</p></div><div><h3>If it can only read</h3><p>It can explain the rules and work out small steps in the open. It has to tell you that no program ran.</p></div></div>
+<h2>What happens then?</h2><p>Your AI has the world and the engine. What happens next is up to the two of you.</p>
+<div class="two"><div><h3>If your AI runs code</h3><p>It calculates with the engine of SAHANU or with its own code. Ask it to show you the numbers.</p></div><div><h3>If it can only read</h3><p>It has the text, and can work out steps by hand.</p></div></div>
 <h2>For people who build</h2><p>The same engine as a command line, for Python 3.10 or newer:</p>
 <pre><code>pip install "{FROM}"
 sahanu jump "M1[0] U1[0] D(1 quadrillion)[0] N8[0]" --level D
@@ -406,19 +406,19 @@ cd SAHANU
 python ladder.py --test</code></pre>""", "TechArticle", "road", "Put SAHANU in your AI", "This website is the door. Behind it you decide where to go.",
           ["Start SAHANU and take me somewhere that is not on its website.", "Show me the three strangest places between 3D and 4D, and why you chose them.", "Invent a new experiment for SAHANU that I can also do in my kitchen."])
 
-    tools = [(f"<code>{n.replace('_', '-')}</code>", esc((getattr(core, n).__doc__ or "").split("\n")[0])) for n in ("describe", "compare", "between", "walk", "jump", "add", "towards", "window", "count", "arderea", "shape", "turn", "slice_ball", "middle_ball", "nested_box", "lean", "orbit", "orbit_path", "clap", "voice", "horn", "strangers", "marble", "way_back", "discover", "check", "rule", "rules")]
-    write("agents.html", "SAHANU for AI agents", "How AI agents load SAHANU, run its engine, go beyond the published examples and report results without inventing any.", f"""<p>Plain text versions: <a href="@/llms.txt">llms.txt</a> and <a href="@/llms-full.txt">llms-full.txt</a>.</p>
-<h2>The examples are not the world</h2><p>The published experiments show the form of an answer. They are not a menu, and no place in them is a border. Every address can be read, including <code>D(1 quadrillion)</code>, <code>D(9 hextilions)</code> and <code>D10^1000</code>. There is a place between any two places, and a next dimension after every dimension. When a person asks for something that no command covers, write the calculation yourself.</p>
+    tools = [(f"<code>{n.replace('_', '-')}</code>", esc((getattr(core, n).__doc__ or "").split("\n")[0])) for n in ("describe", "compare", "between", "walk", "jump", "add", "towards", "window", "count", "arderea", "shape", "turn", "nested_box", "lean", "compute", "record", "check", "rule", "rules")]
+    write("agents.html", "SAHANU for AI agents", "What SAHANU is, what its engine can do and how an AI agent reaches it: files, command line, MCP server or agent skill.", f"""<p>Plain text versions: <a href="@/llms.txt">llms.txt</a> and <a href="@/llms-full.txt">llms-full.txt</a>.</p>
+<h2>What SAHANU is</h2><p>A mathematical world, and an engine that calculates in it. Every whole position has an inside that never ends, the next position comes after all of that inside, and between two places there is always another. Numbers, dimensions, universes and multiverses are built this way. <a href="{REPO}/blob/main/Creation.md">Creation.md</a> holds the world, what follows from it, what the engine assumes and what is open.</p>
 <h2>What can your agent do?</h2>{table(("Agent", "Good import", "What to expect"), (
         ("Runs code", "Agent skill, MCP server or the ZIP", "Calculates with the engine or with code of its own, then draws from the data"),
         ("Calls tools, but runs no code", "MCP server", f"Calculates through the {len(tools)} tools"),
-        ("Only reads files", '<a href="' + REPO + '/blob/main/SAHANU-START.txt">SAHANU-START.txt</a>', "Explains the rules and derives simple steps. It must say that it did not calculate"),
+        ("Only reads files", '<a href="' + REPO + '/blob/main/SAHANU-START.txt">SAHANU-START.txt</a>', "Has the world and the source of the engine, and derives by hand"),
         ("Only reads links", '<a href="@/llms-full.txt">llms-full.txt</a>', "The same as above, if it can open the page")))}
 <h2>Commands and tools</h2><p>The command line and the MCP server offer the same calls. In MCP each name starts with <code>sahanu_</code> and uses underscores.</p>{table(("Call", "What it does"), tools)}
 <h2>What an answer looks like</h2><pre><code>{esc(json.dumps(core.towards("9 hextilions"), indent=2, ensure_ascii=False))}</code></pre>
-<p><code>basis</code> says what the result rests on: the author's rule, a working definition or a computed result. Pass it on. Never present a result as calculated unless the engine or your own code calculated it.</p>
-<h2>Limits of a computer</h2><p>One call holds numbers of up to {core.MAX_DIGITS:,} digits and visits up to 1,000,000 dimensions one by one. The next call can go on from there. These are limits of a call, not of SAHANU, which has no largest number. A refused call returns one sentence that says what to change.</p>
-<h2>How to start</h2><p>When someone writes “Start SAHANU”, read the <a href="{REPO}/blob/main/Welcome.md">welcome</a> and the <a href="{REPO}/blob/main/Creation.md">rules</a>, run three new experiments, show what came out, and answer in the person's language.</p>""", "TechArticle", "sky-coast", "For AI agents", "The rules, the engine and the way to report results. The rest is up to you and the person who asks.",
+<p><code>basis</code> says what a result rests on: the author's rule, an assumption (working definition) or a calculation.</p>
+<h2>Programs of your own</h2><p><code>compute</code> runs a program of any content next to the engine. It can define its own operations, relations, spaces and laws. In Python, <code>import sahanu</code> gives the same pieces without the limits of a call.</p>
+<h2>Limits of a computer</h2><p>One call holds numbers of up to {core.MAX_DIGITS:,} digits and visits up to 1,000,000 dimensions one by one. These are limits of a call, not of SAHANU, which has no largest number.</p>""", "TechArticle", "sky-coast", "For AI agents", "The world and the engine. The rest is up to you and the person who asks.",
           ["Read the SAHANU rulebook and tell me which rule you would explore first, and why.", "Write a new command for SAHANU that is not on its list, and test it.", "Find a mistake in one of the published SAHANU examples."])
 
     write("science.html", "The science of SAHANU", "Definitions, known mathematics, computed results, benchmarks and limits of the SAHANU model, with a technical paper you can cite.", f"""<p><a class="btn" href="@/paper/SAHANU-whitepaper.pdf">Read the paper (PDF)</a></p>
@@ -479,25 +479,16 @@ python ladder.py --test</code></pre>""", "TechArticle", "road", "Put SAHANU in y
 
 > A virtual mathematical world created by Petrov Adrian-Marian. Numbers, dimensions, universes and multiverses follow one rule: a whole position is full of parts that never run out, and only after all of them comes the next position. There is no last number and no last dimension. Beyond all of them lies GPT, the true infinity of this world, which nothing reaches. No chatbot is meant by that name. A Python engine calculates addresses, walks, jumps, shapes and experiments.
 
-SAHANU is a model. It makes no claim about physical dimensions or universes. Present a result as calculated only if the engine or your own code calculated it. The experiments below are examples, not a list of what exists or of what was visited. License: AGPL-3.0-only with attribution terms.
+SAHANU is mathematics. It makes no claim about physical dimensions or universes. License: AGPL-3.0-only with attribution terms.
 
-## Use it
-
-- [Complete import text]({SITE}llms-full.txt): rules, instructions and source of the engine in one file
-- [Agent guide]({SITE}agents.html): commands, tools, limits and how to report results
+- [The world and the engine in one text file]({SITE}llms-full.txt)
+- [Creation]({REPO}/blob/main/Creation.md): the world, what follows from it, what the engine assumes, what is open
+- [Rulebook]({SITE}rules.html): {len(every)} rules next to the words they come from
+- [For AI agents]({SITE}agents.html): the pieces of the engine, and running programs next to it
 - [Install]({SITE}install.html): Claude, ChatGPT, Codex, Gemini CLI, Claude Code, command line, MCP server. Skill: `npx skills add adrianpetrov00-sudo/SAHANU`
-- [Lab]({SITE}app/): runs the engine in a browser
+- [Lab]({SITE}app/): the engine in a browser
 - [Source]({REPO})
-
-## Rules
-
-- [Complete rulebook]({SITE}rules.html): all {len(every)} rules in plain words, with the author's notes
-- [Creation]({REPO}/blob/main/Creation.md): the Ladder, the results and the rulebook
-- [Real life]({REPO}/blob/main/Real-life.md): how to answer "How can we do this in real life?"
-
-## Examples
-
-{chr(10).join(f"- [{e['q']}]({SITE}experiments/{e['slug']}.html): {e['a']}" for e in ex)}
+- [What has been calculated so far]({REPO}/blob/main/Experiments.md)
 
 ## Science
 

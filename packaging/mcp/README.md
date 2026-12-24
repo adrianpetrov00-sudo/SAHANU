@@ -16,8 +16,8 @@ Configuration for Claude Desktop, Cursor and other clients that read `mcpServers
 
 Claude Code: `claude mcp add sahanu -- uvx sahanu-mcp`
 
-It offers 28 tools: read, compare, walk and jump between addresses however large, find a place between any two places, look towards GPT (the true infinity of this world), count through dimensions from any start, look up every rule, draw and measure subdimensions, turn points into hidden axes, slice balls from higher dimensions, fly orbits, clap in broken dimensions, and more. The rules are available as resources, and the prompt `start_sahanu` begins with three new experiments.
+It offers 19 tools. They are pieces of the engine: places and their order, walks, jumps, places in between, turns and projections in any number of dimensions, shapes, the rules. `sahanu_compute` runs a program of any content next to them, without files, network or imports. `sahanu_record` holds what has been calculated so far. The documents are available as resources, and the prompt `start_sahanu` opens with what SAHANU is.
 
-Every answer repeats its inputs, gives the engine version and says whether it rests on the author's rule, a working definition or a calculation. It describes a virtual model, not physical universes.
+Every answer repeats its inputs, gives the engine version and says whether it rests on the author's rule, an assumption or a calculation. It describes a virtual model, not physical universes.
 
 License: AGPL-3.0-only with the attribution terms in NOTICE.md.

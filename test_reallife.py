@@ -20,13 +20,6 @@ class RealLifeTest(unittest.TestCase):
         self.assertLess(out["marble_seconds"]["4D"]["longest"], 6)
         self.assertGreater(out["marble_seconds"]["3D"]["shortest"], 20)
 
-    def test_people_are_told_they_can_ask(self):
-        for name in ("Welcome.md", "SAHANU-START.txt", "README.md", "Real-life.md"):
-            self.assertIn("How can we do this in real life?", (ROOT / name).read_text(encoding="utf-8"), name)
-        start = (ROOT / "SAHANU-START.txt").read_text(encoding="utf-8")
-        for phrase in ("At home", "In a lab", "In nature", "Only in the model", "never invent"):
-            self.assertIn(phrase, start)
-
 
 if __name__ == "__main__":
     unittest.main()

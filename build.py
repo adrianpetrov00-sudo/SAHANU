@@ -24,17 +24,11 @@ def build(directory=root):
             raise ValueError(f"Synchronize the offline LEGAL_TEXT in observe.py with {file} before building")
     docs = [
         read("Welcome.md"),
-        "## Embedded Creation rules — read before beginning any expedition",
-        read("Creation.md"), read("Terms.md"), read("Real-life.md"),
-        "## Reference instruments and historical evidence\nExtend or replace these methods as appropriate. Do not select activation experiments from a historical list.",
-        read("Experiments.md"),
-        "## Reusable Python reference source — ladder.py", read("ladder.py"),
-        "## Reusable Python reference source — lab.py", read("lab.py"),
-        "## Reusable Python reference source — discoveries.py", read("discoveries.py"),
-        "## Reusable Python reference source — reallife.py", read("reallife.py"),
-        "## Viewer and distribution metadata\nKeep the legal notices at the end of the source with copies. Omit them from the welcome. The generic examples in the GNU license do not change this project's version choice.",
-        "## Optional data-derived visual renderer — observe.py (includes NOTICE.md and LICENSE in LEGAL_TEXT)", read("observe.py"),
-        "## End of legal reference\nFor activation follow the expedition and response-language instructions in the opening section. Discuss licensing if requested.",
+        "This file holds Welcome.md, Creation.md, Terms.md and the source of the engine. The record of earlier calculations is in the ZIP and in the repository.",
+        read("Creation.md"), read("Terms.md"),
+        "# The engine: ladder.py", read("ladder.py"),
+        "# The engine: lab.py", read("lab.py"),
+        "# The viewer: observe.py\nIt contains the license and the attribution terms, which stay with every copy.", read("observe.py"),
     ]
     start = directory / "SAHANU-START.txt"
     start.write_bytes(("\n\n".join(docs) + "\n").encode("utf-8"))

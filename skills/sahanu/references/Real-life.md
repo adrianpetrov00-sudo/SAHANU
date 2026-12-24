@@ -1,25 +1,15 @@
 # How do we do this in real life?
 
-After any SAHANU test you can ask the AI: **"Okay, but how do we get there?"** or **"How can we do this in real life?"** It should answer with something real.
-
-## What a good answer looks like
-
-1. **It says which kind of answer it is.**
+Five calculated results, and the closest thing to them that people can build, measure or find. They belong to the record of what has been tried so far.
 
 | Kind | Meaning |
 | --- | --- |
 | At home | You can build it, measure it or see it yourself |
 | In a lab | Scientists have done it, with a source |
 | In nature | You can find or measure it, but not build it |
-| Only in the model | Nobody can do it today, and the AI says so plainly |
+| Only in the model | Nobody can do it today |
 
-2. **It says what the real thing copies and what it doesn't.** Nobody has travelled to another spatial dimension. What we can do is build something that follows the same rule.
-3. **It gives steps, materials and the number you should get**, so that you can check whether it worked.
-4. **It names the risks**, and it never invents a source, a lab or a measurement.
-
-The key idea behind most answers: a dimension tells you how fast space opens up around you. If you build something that opens up just as fast, the world inside it follows that dimension's rule.
-
-## Five tests with their answers
+Nobody has travelled to another spatial dimension. What these five share is that a dimension tells how fast space opens up, and a real thing that opens up just as fast can follow the same rule.
 
 Run `python reallife.py` to repeat the numbers.
 

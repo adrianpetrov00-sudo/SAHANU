@@ -1,12 +1,39 @@
 # The research record
 
-## Results of 2.0 · 2026-12-24
+What people and AI agents have calculated with SAHANU so far, with the questions they happened to ask.
 
-The questions, results and controls are listed in [Creation.md](Creation.md), sections 2 and 3. The raw records are `ladder-check.json` and `count-to-1000000D.json`. The typeface survey used every readable font on one machine: 289 fonts, closest figure 8 in 215, 3 in 54, and 0, 5, 6 or 9 in the other 20. Another set of fonts will give other counts.
+## 2.0 · 2026-12-24
 
-## Reading the evidence
+Repeat with `python ladder.py --test` and `python ladder.py --count 1000000`. Records: `ladder-check.json` and `count-to-1000000D.json`.
 
-SAHANU's creator asked for an open investigation. Examples demonstrate a method. Extend it to new questions. Treat concepts, computational results, and artistic illustrations separately. A landscape, an object or a named location needs explicit inputs for a simulation. In particular a numeric dimension alone does not determine geography.
+| Question | Result |
+| --- | --- |
+| Can you walk from 8 to 9? | No. 8[10^1000] still comes before 9. The same holds between dimensions and universes. A jump crosses at once. |
+| Is there a smallest part? | No. Halving 1,000 times always gave a smaller one. "The smallest part" names a direction. Pick a finest step before you count. |
+| Does the order hold? | 200,000 random addresses were written, read back and compared. None was lost or out of order. |
+| Count from 1D[0.000001] to 1,000,000D | Every dimension was visited, with 13 stops in each and 999,999 jumps. 12,999,988 stops, all in order. |
+| How long does that count take? | With 10^12 steps per dimension: 31.7 billion years at one step per second, 5 minutes 34 seconds at the starting speed, 0.00033 seconds with the growth above. In the last case practically all of the time is spent in 1D. |
+| Does order matter when adding? | Yes. One step and then an 8 is still 8. An 8 and then one step is the new number 8[1]. |
+| What do you see when numbers pass too fast to read? | All ten figures overlap. In 215 of 289 typefaces tested the average looks most like 8. On a seven-segment display the figures together light up exactly 8. Lying down, that looks like the infinity sign. |
+
+The typeface survey used every readable font on one machine: 289 fonts, closest figure 8 in 215, 3 in 54, and 0, 5, 6 or 9 in the other 20. Another set of fonts will give other counts.
+
+### A shape for every subdimension
+
+With the assumption that 1D[x] has dimension 1 + x/(1+x), 1D[0] is a straight line, 1D[0.33] is about as rough as a coastline and 1D[1] has 1.5. As x grows the curve fills the plane, and every one of these shapes still comes before 2D. Box counting measured 1.28, 1.54 and 1.79 where the assumption gives 1.25, 1.50 and 1.75. The gap is the usual error of a finite drawing.
+
+### Discoveries of 2.1
+
+Run `python discoveries.py` to repeat them. The record is `discoveries.json`.
+
+- **Planets draw flowers between 3D and 4D.** **Result.** Let gravity spread out in dimension d, so its pull is 1/r^(d−1). In subdimension 3D[x] a nearly circular orbit needs exactly √(1+x) turns from one closest point to the next. 3D[3] needs 2 turns, 3D[8] needs 3, 3D[15] needs 4. The endless subdimensions give an endless number of turns, and in 4D the orbit never closes: the planet falls or leaves.
+- **Sound.** **Result.** Far from its source, a sound gets 3 dB per octave brighter with every added dimension. A clap ends in silence in 3D, 5D and 7D. In the other dimensions, and in the subdimensions between them, it leaves a tail.
+- **Our address.** **Result.** Of all dimensions above 0, whole or not, only 3D[0] has both properties: every planet's orbit closes and every clap ends in silence. If space were at 3D[x], Mercury's orbit would turn a little more each time. The measured precision leaves room only for x below about 0.00000000001. In 1894 Asaph Hall tried to explain Mercury with a pull of 1/r^2.00000016. On the Ladder that is 3D[0.00000016]. Einstein's theory later explained the same motion without it.
+- **Numbers stand up again.** **Assumption.** The known angles are 90°, 75° and 45°, so the drops are 15° and 30°. If they go on as 45°, 60° and so on, numbers stand upright in 6D, hang upside down in 14D, where 6 and 9 trade places, and repeat every 48 dimensions. The notes give no angle above 5D.
+- **The digits of the world.** **Result.** Lay the 600 digits of 60 writing systems on top of each other and an 8 appears. The closest single digit is the Bengali 4, which is written like an 8. Letters from the same fonts give only a blob. Why this happens is open.
+- **The way back.** **Result.** With whole steps, every way down the Ladder ends, however stubbornly you walk. Going up never ends. With fractional parts there are also endless ways down: 1, 1/2, 1/4 and so on.
+
+The physics behind the first two is known: gravity and waves have long been studied in other dimensions, and the way back is Cantor's well-ordering. The formula √(1+x) comes from writing them in Ladder addresses. We found no earlier version of the digit experiment in a short search, which does not prove that there is none.
 
 ### Historical records recovered from the project
 
@@ -42,10 +69,6 @@ Run `python lab-1.5.py --out my-run` with a new output directory. The CSV grid a
 3. For each starting value iterate z ← z − (zⁿ−1)/(n zⁿ⁻¹). Compare powers five and six. Retain the unresolved points. Each CSV uses 129 by 129 points and tolerance 1e-8 over at most 80 updates. The film samples denser grids. Color encodes the root, brightness the iterations.
 4. In a sparse embedding use x₁=cos(t), x₂=sin(t)cos(p), x_D=sin(t)sin(p). At p=π/2, projection on the first two axes becomes a line and axes 1,D recover the circle. Squared radius stays 1. D is 10^1000 and then 10^1000+1. The model stores only active coordinates. The tunnel illustrates a change of address.
 5. The final sky is an invented two-sun Earth. Choose the top edges of the discs as 39(8−t) and 39(14−t) relative to a flat horizon at zero. One video second equals one simulated minute from 18:00. The six-minute gap follows from those inputs. This is a timed illustration, not a prediction about stellar dynamics.
-
-### Further questions
-
-Vary mass, velocity, sampling grid, observation axes, time step, starting guess or boundary. Record units, independent and fixed variables, a comparison case, the raw series, numerical error and a condition that would refute the claim. When asking for a new house, ecosystem, planet, alternate Earth or stellar system, decide which properties follow from data and which the investigator chooses. A house seen only from the front may have several compatible backs. A shared projection cannot by itself resolve that ambiguity.
 
 <!-- SPDX-License-Identifier: AGPL-3.0-only
 SAHANU was created by Petrov Adrian-Marian.

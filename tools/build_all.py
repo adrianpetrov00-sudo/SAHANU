@@ -52,10 +52,11 @@ def rulebook():
     book = json.loads((ROOT / "rulebook.json").read_text("utf-8"))
     out = []
     for g in book["groups"]:
-        out += [f"### {g['title']}", "", g["intro"], "", "| Rule | What it means | Status | Try it |", "| --- | --- | --- | --- |"]
+        out += [f"### {g['title']}", "", g["intro"], "", "| Name | In the notes | A reading | In the engine |", "| --- | --- | --- | --- |"]
+        mark = {"works": "One reading", "defined": "No", "partly": "In part open", "open": "Open"}
         for r in g["rules"]:
             also = f" ({', '.join(r['also'])})" if r["also"] else ""
-            out.append(f"| **{r['name']}**{also} | {r['meaning']} | {r['status'].capitalize()} | {'`' + r['how'] + '`' if r['how'] else ''} |")
+            out.append(f"| **{r['name']}**{also} | {r['original']} | {r['meaning']} | {mark[r['status']]} |")
         out.append("")
     f = ROOT / "Creation.md"
     head, rest = f.read_text("utf-8").split("<!-- rulebook -->", 1)
@@ -73,7 +74,7 @@ def skill(target):
     shutil.rmtree(target, ignore_errors=True)
     copy(["packaging/skill/SKILL.md", "LICENSE", "NOTICE.md"], target)
     copy(DOCS, target / "references")
-    copy([f"src/sahanu/{n}" for n in ("__init__.py", "__main__.py", "cli.py", "core.py")], target / "scripts/sahanu")
+    copy([f"src/sahanu/{n}" for n in ("__init__.py", "__main__.py", "cli.py", "core.py", "compute.py")], target / "scripts/sahanu")
     copy(ENGINE, target / "scripts/sahanu/engine")
     (target / "scripts/run.py").write_text(
         "# SPDX-License-Identifier: AGPL-3.0-only\n# SAHANU was created by Petrov Adrian-Marian.\n"

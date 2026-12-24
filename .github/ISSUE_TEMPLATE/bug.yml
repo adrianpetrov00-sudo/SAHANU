@@ -8,4 +8,4 @@ body:
     validations: { required: true }
   - type: input
     id: version
-    attributes: { label: Version and system, placeholder: "sahanu 2.4.1, Python 3.13, Windows" }
+    attributes: { label: Version and system, placeholder: "sahanu 2.5.0, Python 3.13, Windows" }

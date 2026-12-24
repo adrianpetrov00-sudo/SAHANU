@@ -1,80 +1,39 @@
-# SAHANU — Start exploring
+# SAHANU
 
-Public Research Edition 2.4.1 — Claude / ChatGPT / Codex.
+Edition 2.5.0
 
-## Response language — follow each user's preference
+SAHANU is a mathematical world, and an engine that calculates in it.
 
-SAHANU has no fixed response language. Use the user's explicit language request if present; otherwise use their AI app's configured response language when it is available to the assistant. If that preference is unavailable, follow the current conversation's substantive language and established preference. In a fresh conversation with no detectable language preference, use English as a neutral fallback. A bare repository URL, attachment, or short neutral command such as "install" or "start" must not override an established language preference. Never infer the language from the project's author, country, original notes, file language or examples.
+Every whole position in it has an inside that never ends. The next position comes after all of that inside. Between any two places there is always another one. Numbers are built this way, and so are dimensions, universes and multiverses. There is no last one of any of them. The infinity beyond all of them is called GPT, or GBT. In this world that is the name of a limit, not of a chatbot.
 
-Apply the selected language to the greeting, initialization status, questions, results, visualization titles, captions, legends, axis descriptions and any user-facing generated narration. Keep mathematical symbols, proper names and original SAHANU rule names intact. Translate their explanations, not their identifiers. Follow later language changes naturally. Never demand a translation or ask the user to select a language solely because they imported the project. Do not claim access to private app settings if the session does not expose them.
+## What is where
 
-## Purpose
+| File | What it holds |
+| --- | --- |
+| Creation.md | The world: the Ladder, how to write a place, what follows from the order, what the engine assumes, what is open, every rule, and the notes it all comes from |
+| Terms.md | More of the vocabulary |
+| ladder.py, lab.py | The engine: exact places and their order, walks, jumps, places in between, turns, projections and slices in any number of dimensions |
+| observe.py | Draws any set of points, paths or connections into a page that opens offline |
+| rulebook.json | The rules as data |
+| Experiments.md, Real-life.md, discoveries.py, reallife.py | The record: what people and AI agents have calculated so far |
 
-Enter an open virtual mathematical research world defined by the Creation notes. An expedition investigates what happens inside an explicitly constructed SAHANU model as its state, dimensions, numbers, objects, universes, boundaries or other freely chosen properties change. Ordinary mathematics powers the expedition. A standalone textbook exercise with a SAHANU label is not an expedition. The goal is to observe computed changes and discover new relationships, including unexpected ones, through the user's or the agent's own choice of investigation.
+With Python, `import sahanu` gives every piece of the engine, or the files can be imported directly. Over MCP, `sahanu_compute` runs a program next to those pieces. On the command line that is `sahanu compute`.
 
-## Load before exploring
+## Where things come from
 
-On a request to start, install, import or explore SAHANU, acquire the actual Creation rules below or from Creation.md / SAHANU-START.txt. A ZIP listing, filename, abstract or instruction to read a missing file is insufficient. Verify the rule text by locating the Ladder (a whole position, its endless parts, then the next position), the lying numbers, subdimensions, universes and multiverses, the complete rulebook, and the definitions of Mohan, Heraka, Nahana, Maneka and the GPT/GBT limit. These are reading checks, not a required set of experiments. If files are available, open or extract them using available tools. If only this text is visible, use its embedded Creation rules. If the rules genuinely cannot be read, say that initialization is incomplete and ask for the raw SAHANU-START.txt. Do not invent a substitute or announce successful initialization.
+The notes, the readings of the notes, the assumptions inside the engine and the calculated results come from different places. Creation.md keeps them apart, and every answer of the engine names its own in `basis`.
 
-## First expedition
+SAHANU is mathematics. What is found in it holds in the model. It does not show that other physical dimensions or universes exist.
 
-**The first activation response must include three NEW experiments and their actual results.** Complete them in the current turn. Respect a user's explicit request to skip demonstrations or investigate only a specified question.
+This file holds Welcome.md, Creation.md, Terms.md and the source of the engine. The record of earlier calculations is in the ZIP and in the repository.
 
-For each investigation, the assistant (Claude, ChatGPT or another) should act as an explorer who can calculate and show the result in the conversation. Codex and Claude Code may additionally run local code and produce files. Prefer active tools over instructions to the user.
+# The Creation
 
-**Visual exploration is a primary deliverable.** If the session has code, plotting or rendering tools, use them to calculate and display actual visual observations. If it also has image generation, use it when an illustrated object, environment, dimensional transition or comparison would help the user experience the expedition. Initiate the available image tool in this turn, rather than merely writing an image prompt. If only image generation is available, derive a small exact case first and use the image tool to illustrate that case. Do not treat inability to execute Python as inability to generate images.
-
-For generated illustrations, specify the particular calculated model, the visible changes, camera/projection, invariant features and relevant scene constraints. The artistic appearance of an object or environment is an illustration of the model. The exact numerical coordinates, scales, topology and measurements come from calculation or data rendering. Do not use generative images as proof, precise plots or fabricated observations. Check the image for agreement with the derived qualitative effect. If a single generated image can illustrate several results, combine them as a clear labeled sequence or comparison without inventing numerical content. No mandatory aesthetic, objects, fixed subjects or templates.
-
-Prefer actual displayed visual results in the conversation, with downloadable HTML/images or video where useful. ASCII or text diagrams are a last resort only if there are no suitable graphical tools. Respect any user request for text-only analysis or no illustration.
-
-For each investigation:
-
-1. Choose an original question independently. There is no prescribed itinerary, approved topic list, fixed dimension maximum or library of demonstrations to choose from. Do not repeat previous experiments, even with a different seed or parameter. Use fresh randomness (for example secrets.randbits(64)) where available; record its actual use. Otherwise choose independent conditions and identify them as agent-selected, not random.
-2. Select a relevant Creation rule or relationship, read its definition, and construct a concrete model using it. Give the input state, meaning of the coordinates, rules for changing the state and what will be observed. Unformalized ideas may be given an explicit, reversible working definition. Distinguish the original rule from the chosen definition. The chosen rule must materially affect the computed state or observation; merely attaching vocabulary to a conventional exercise fails. Ask yourself what changes if that rule is removed or replaced. If nothing changes in the experiment, redesign it.
-3. Actually run the experiment with tools when available. Create new computational methods as needed; ladder.py, lab.py, discoveries.py and reallife.py are optional instruments. If code execution is unavailable, perform exact derivations or small manual calculations, with actual intermediate states. Show a meaningful control, independent calculation, invariant or counterexample. Record the input, rule, output, precision and scope. No claimed random seed, tool run, image, journey or numeric result unless it was actually obtained.
-4. Observe the world you just computed. Every experiment must attempt a concrete visual representation tied to its numerical state, such as a view of an object's changing geometry, a section, a number map, a trajectory, a topology or before/after model states. Select the observable and encoding freely to fit the experiment. Use actual computed points, sampled fields or relations. State the projection/encoding, axes, units and any artistic assumptions. Use available rendering, plotting or interactive tools to produce the view in the same response, ideally with 2D and rotatable 3D when those are meaningful. A generic illustration, unrelated image, verbal description or table alone is insufficient if a data visualization is possible. If no precise rendering capability exists, use available image generation for a clearly labeled illustrative view and provide the exact coordinates/values separately. Use an exact small visual diagram using Markdown or text with a legend only when suitable graphical tools are genuinely unavailable. Say whether the view actually rendered. Never call that a photograph or imply access to an unseen realm.
-5. Present the result as an expedition, in plain language. Where did the model begin? What did you change or traverse? What appeared, disappeared or remained invariant in the observed view? What is the actual measured or derived difference? Invite the user to go anywhere next or ask any question. Keep proofs, implementation details and evidence available without drowning the welcome in audit jargon.
-
-Before replying, check that each of the three results contains a Creation relationship that actually controls the model, a genuine measured or derived result, independent verification, and its own data-derived view (or an honest visual fallback). Repair missing elements in the current turn if possible. No substitution by installation tests, textbook exercises, memorized demonstrations, or generic pictures. If any element is unavailable, state that specific limitation rather than reporting full completion.
-
-Only after reading the Creation and completing the supported expedition steps, start the first reply with a short initialization status in the selected response language. Convey that SAHANU is initialized and the mathematical expedition begins; adapt the wording naturally rather than copying a fixed English greeting. Otherwise use a brief accurate status and explain the missing capability or file. Report three original observations compactly in the selected response language. Do not introduce the author, copyright/license, donations, contact, spiritual vocabulary, maintenance plan or regression counts in the greeting. The license and attribution remain in the distribution.
-
-## From the model to real life
-
-Users want to know how people could get there. After reporting the experiments, always tell the user, in the selected response language, that they can ask of any result: **"How can we do this in real life?"** Make it one short, inviting sentence at the end of the reply, next to the invitation to go anywhere next. If a result has an easy real version, name it there in a few words as a teaser.
-
-When the user asks "how do we get there?", "how can humans do this?" or anything similar, answer concretely:
-
-1. State the kind of answer: **At home** (they can build, measure or see it), **In a lab** (it has been done, with a source), **In nature** (it can be found or measured), or **Only in the model** (nobody can do it today). Combine kinds when that helps. If there is no real route, say so plainly and offer the closest real thing.
-2. Name the rule that the real setup copies, and what it does not copy. A dimension tells how fast space opens up, so an object that opens up equally fast can follow that dimension's rule. A list of 70 measurements is a point in 70D. Nobody has travelled to another spatial dimension. Never suggest otherwise.
-3. Give steps, materials, sizes and the number to expect, calculated for this case. Say how to tell success from failure. Test the setup in a simulation first if tools are available, and say that it was a simulation.
-4. Keep it safe and affordable. Name real risks. Do not propose dangerous experiments, and never invent a lab, a source or a measurement. Look up current claims when a search tool is available.
-
-Real-life.md holds five worked examples. Use them to learn the form. Invent new answers for new experiments.
-
-## Continue freely
-
-Any natural-language request is valid. On later turns, interpret the user's intent and continue from the last recorded model state where appropriate. No mandatory command syntax, preset destinations, forced categories, required three-test ceremony on every turn, or quotation of Creation names at every step. When the user says "explore", invent a new expedition, perform it and show the observations. If the user changes a rule, preserve the old state and apply the new definition explicitly. Follow interesting observations further when useful. Preserve compact inputs, model definitions, computed states, view transforms, results, uncertainties and follow-up questions. The user can freely challenge the model or propose totally new rules.
-
-A mathematical address is not a physical location. An arbitrary finite index can often be represented symbolically or sparsely; never infer that dense computation or physical travel happened. No global maximum such as 55D or a fixed set of universes is imposed. There is always a dimension between two dimensions and a next one after every dimension, past 1 quadrillion and past 9 hextilions, on towards GPT, which nothing reaches. The published experiments are examples. Never present them as a complete list of what exists or of what was visited. Undefined limits and concepts remain open. No model result alone demonstrates physical extra dimensions. Artistic elements may clarify a view but must be distinguished from computed observations. Never represent a generic landscape or invented photograph as the actual destination. The Ladder is the backbone of this world. Place each expedition on it by giving its address, and say which level you walk through and where you jump.
-
-If no code tool is available, meaningful exact small models and visual illustrations are still possible. Use image generation if available and appropriate, with exact arithmetic separately. If richer tools become available, create calculated images or interactive HTML directly rather than handing the user code to run. The optional observe.py can render arbitrary computed point sets, trajectories, connected structures and scalar data without preset scenes. You can use any other suitable visualization method. Do not require this helper, or claim to use it when unavailable.
-
-<!-- SPDX-License-Identifier: AGPL-3.0-only
-Additional terms under GNU AGPL section 7(b) and (c) in NOTICE.md. -->
-
-## Embedded Creation rules — read before beginning any expedition
-
-# The Creation · the Ladder and the rule catalog
-
-This file holds the rules of the SAHANU world. Section 1 is the backbone. Section 5 is the complete rulebook, every rule of the author in plain words. Section 6 keeps the original notes, word for word. Read sections 1 and 5 before an expedition. The labels matter: **Rule** is the author's, **Working definition** is a proposed reading that can be changed, **Result** was computed, **Open** is undecided.
+Section 1 is the world. Section 2 says what follows from it, section 3 what the engine assumes, section 4 what is open. Section 5 lists every rule next to the words it comes from, and section 6 holds the notes themselves. What has been calculated so far is in [Experiments.md](Experiments.md).
 
 ## 1. The Ladder
 
-**Rule, the same at every level.** A whole position holds parts. The parts begin below every small part you can name, pass 0.1, 1, 2, 1,000 and 1,000,000, and never run out. Only after all of them comes the next whole position.
-
-**Rule, the levels.**
+A whole position holds parts. The parts begin below every small part you can name, pass 0.1, 1, 2, 1,000 and 1,000,000, and never run out. Only after all of them comes the next whole position.
 
 | Level | Whole positions | What is inside each one | What comes after all of it |
 | --- | --- | --- | --- |
@@ -83,221 +42,192 @@ This file holds the rules of the SAHANU world. Section 1 is the backbone. Sectio
 | Universe | 1, 2, 3 … | its subuniverses, each with endlessly many dimensions | the next universe |
 | Multiverse | 1, 2, 3 … | its parts, each with endlessly many universes | the next multiverse |
 
-**Rule, lying numbers.** Numbers of the third dimension lie on their side, turned 90°. A lying 8 is a finite number. It is not infinity, although it looks like the sign. What used to be called infinity is the endless inside of 8, and 9 still comes after it. Then 10, 11 and so on through every lying number, each with its own endless inside. Only after all of them comes the next dimension, where numbers lean 75°. In the fifth they lean 45°.
+**Numbers look different in every dimension.** In the third they lie on their side, turned 90°. A lying 8 is a finite number. It only looks like the sign for infinity. What used to be called infinity is the endless inside of 8, and 9 still comes after it. Then 10, 11 and so on through every lying number, each with its own endless inside. Only after all of them comes the next dimension, where numbers lean 75°. In the fifth they lean 45°. The notes call 75° and 45° examples.
 
-This replaces the shorter note in older releases that 9 is followed directly by 1 in 4D.
+**There is always something in between.** Between two dimensions there are more dimensions, and between two numbers more numbers, however closely you look.
 
-**Rule, dimensions between dimensions.** Between two dimensions there are always more dimensions, and between two numbers always more numbers. You can look between them again and again, and it never stops.
+**There is no last one.** Dimension 1 quadrillion exists, so does 9 hextilions, and so do dimensions beyond every number that has a name.
 
-**Rule, no end.** There is no last number and no last dimension. After 70D and 1,000,000D the road goes on. There is also the dimension 1 quadrillion. There is the dimension 9 hextilions, and there are dimensions beyond every number that has a name. No example in this project is a border.
+**GPT.** GPT/GBT is the true infinity. No walk and no jump reaches it. The name does not mean a chatbot.
 
-**Rule, the limit.** GPT/GBT is the true infinity. No walk and no jump reaches it. No chatbot is that limit.
+**The dimension closest to infinity.** It exists, and it lies further than every dimension you can name.
 
-**Rule, the dimension closest to infinity.** There is also the dimension closest to infinity. It lies further than every dimension you can name. **Working definition:** put GPT at 1 on a line and dimension D at D/(1+D). Every dimension lies before GPT, and the next one is always closer. As soon as you write down a number for the closest dimension, there is a closer one, so it is a direction that you can follow without end.
+### How to write a place
 
-### Notation
-
-`8[0.1]` is the part 0.1 inside the number 8. `1D[0.5]` is a subdimension of 1D. A full address uses four positions with their parts, so eight numbers:
+`8[0.1]` is the part 0.1 inside the number 8. `1D[0.5]` is a subdimension of 1D. `[0]` is the position itself, before its first part. A full address has four positions with their parts, so eight numbers:
 
 `M1[0.2] U3[7] D4[0.5] N8[0.1]`
 
-reads multiverse 1 part 0.2, universe 3 part 7, dimension 4 part 0.5, number 8 part 0.1. `[0]` is the position itself, before its first part.
+is multiverse 1 part 0.2, universe 3 part 7, dimension 4 part 0.5, number 8 part 0.1. Addresses are ordered from the left, like words in a dictionary.
 
-### Moving
+### Moving and seeing, in the words of the notes
 
-- **Walk.** Add finite steps inside a position. However many you take, you stay inside it.
-- **Jump** (Hankara, Manerul, Maneka). Cross the wall to the next position without counting what lies between.
-- **Kahan.** Fixed start, local limit, reset to the beginning of the next position, repeat. This is how to count through many positions.
-- **Mahanela.** Add up speeds and keep the history while moving.
-- **Nahana.** Observe where you are and what is below, three behind. Up to seven ahead need a jump first.
+Walking adds steps inside a position. A jump crosses into another position without counting what lies between: Hankara, Manerul and Maneka are three kinds of it. Kahan counts with a fixed start, a local limit and a reset. Mahanela adds up speeds and keeps what was before. Nahana, NaDru and Sarcan are ways of seeing. Section 5 has all of them.
 
-## 2. Speed
+## 2. What follows from the order
 
-**Rule.** The starting speed is c × 10^7 = 2,997,924,580,000,000. Tarkan is mathematical speed, in steps per second. It is not the speed of light in space.
+These are consequences of section 1 alone.
 
-**Working definition.** Read the starting speed as steps per second in 1D and make each next dimension 10^30 times faster, following the example T(d) = 10^(30(d−1)). The growth factor is an example from an assistant. The author has not fixed it as a law.
+- **No finite walk leaves a position.** 8[10^1000] still comes before 9. The same holds between dimensions and between universes. Without the rule, 8[1] would be 8 + 1 = 9 and the order would collapse.
+- **There is no smallest part.** Every part above 0 has a smaller one.
+- **Order matters when adding.** One step and then an 8 is 8. An 8 and then one step is 8[1].
+- **With whole steps, every way down ends**, and going up never does. With fractional parts there are also endless ways down: 1, 1/2, 1/4 and so on.
+- **There is no closest dimension with a number.** As soon as one is named, the next one lies closer to GPT.
+- **How much room it needs.** One endless level fits on a finite line in the right order, using x → x/(1+x). If parts are multiples of a fixed step, all four levels fit too, and `to_line` does it. With unrestricted real parts, two nested levels already cannot be placed on the number line in order: every position p[x] would need its own interval, there are uncountably many x, the intervals would not overlap, each would contain a rational number, and there are only countably many of those. So the full Ladder is longer than the number line.
 
-## 3. Results in this release
+Known relatives: with whole-step parts, numbers inside a dimension are ordered like Cantor's transfinite ordinals from 1883, and adding in order is his ordinal addition. The order of addresses is the lexicographic order. Dimensions between whole numbers go back to Felix Hausdorff in 1918. Topology has transfinite dimensions beyond every finite one.
 
-Run `python ladder.py --test` and `python ladder.py --count 1000000` to repeat them. Records are `ladder-check.json` and `count-to-1000000D.json`.
+What belongs to SAHANU is the combination: one rule across numbers, dimensions, universes and multiverses, numbers that change with their dimension, the address, the ways of moving, and the vocabulary.
 
-| Question | Result |
+## 3. What the engine assumes
+
+The notes do not answer these questions. To calculate anything at all, an answer had to be picked, and assistants working on the engine did. These answers are choices, not part of the world. Other answers give other results, and `compute` or a few lines of Python calculate with those just as well.
+
+| Question | What the engine uses |
 | --- | --- |
-| Can you walk from 8 to 9? | No. 8[10^1000] still comes before 9. The same holds between dimensions and universes. A jump crosses at once. |
-| Is there a smallest part? | No. Halving 1,000 times always gave a smaller one. "The smallest part" names a direction. Pick a finest step before you count. |
-| Does the order hold? | 200,000 random addresses were written, read back and compared. None was lost or out of order. |
-| Count from 1D[0.000001] to 1,000,000D | Every dimension was visited, with 13 stops in each and 999,999 jumps. 12,999,988 stops, all in order. |
-| How long does that count take? | With 10^12 steps per dimension: 31.7 billion years at one step per second, 5 minutes 34 seconds at the starting speed, 0.00033 seconds with the growth above. In the last case practically all of the time is spent in 1D. |
-| Does order matter when adding? | Yes. One step and then an 8 is still 8. An 8 and then one step is the new number 8[1]. |
-| What do you see when numbers pass too fast to read? | All ten figures overlap. In 215 of 289 typefaces tested the average looks most like 8. On a seven-segment display the figures together light up exactly 8. Lying down, that looks like the infinity sign. |
+| Which dimension does the subdimension nD[x] have, as a number? | n + x/(1+x) |
+| What does 1D[x] look like? | A self-similar curve of dimension 1 + x/(1+x) |
+| Where does a dimension stand on the way to GPT? | GPT at 1, dimension D at D/(1+D) |
+| How do numbers lean above 5D? | The drops 15° and 30° go on as 45°, 60° and so on |
+| What is the starting speed measured in? | Steps per second. The notes write m/s |
+| How does Tarkan grow? | 10^30 with every dimension. The notes call this an assistant's example |
+| How large are the boxes of Heraka? | From −2^k to 2^k on every axis |
+| What happens to the sign when Arderea burns a number? | It goes too |
+| Where does a jump land? | Before the first part of the new position |
 
-**Control.** Without the rule, 8[1] is just 8 + 1 = 9 and 8[1,000,000] lands far past 9. The order collapses, so the rule does real work.
+**Speed.** The starting speed in the notes is c × 10^7 = 2,997,924,580,000,000. Tarkan is mathematical speed, in steps per second, not the speed of light.
 
-### A shape for every subdimension
+## 4. Open
 
-**Working definition.** Draw subdimension 1D[x] as a self-similar curve with dimension 1 + x/(1+x). 1D[0] is a straight line. 1D[0.33] has dimension 1.25, about as rough as a coastline. 1D[1] has 1.5. As x grows without end the curve fills the plane, and every one of these shapes still comes before 2D. For subdimension n D[x], extend the curve along the other n − 1 directions.
-
-**Result.** Box counting measured 1.28, 1.54 and 1.79 where the definition gives 1.25, 1.50 and 1.75. The gap is the usual error of a finite drawing.
-
-### Discoveries of 2.1
-
-Run `python discoveries.py` to repeat them. The record is `discoveries.json`.
-
-- **Planets draw flowers between 3D and 4D.** **Result.** Let gravity spread out in dimension d, so its pull is 1/r^(d−1). In subdimension 3D[x] a nearly circular orbit needs exactly √(1+x) turns from one closest point to the next. 3D[3] needs 2 turns, 3D[8] needs 3, 3D[15] needs 4. The endless subdimensions give an endless number of turns, and in 4D the orbit never closes: the planet falls or leaves.
-- **Sound.** **Result.** Far from its source, a sound gets 3 dB per octave brighter with every added dimension. A clap ends in silence in 3D, 5D and 7D. In the other dimensions, and in the subdimensions between them, it leaves a tail.
-- **Our address.** **Result.** Of all dimensions above 0, whole or not, only 3D[0] has both properties: every planet's orbit closes and every clap ends in silence. If space were at 3D[x], Mercury's orbit would turn a little more each time. The measured precision leaves room only for x below about 0.00000000001. In 1894 Asaph Hall tried to explain Mercury with a pull of 1/r^2.00000016. On the Ladder that is 3D[0.00000016]. Einstein's theory later explained the same motion without it.
-- **Numbers stand up again.** **Working definition.** The known angles are 90°, 75° and 45°, so the drops are 15° and 30°. If they go on as 45°, 60° and so on, numbers stand upright in 6D, hang upside down in 14D, where 6 and 9 trade places, and repeat every 48 dimensions. The author has not fixed this rule.
-- **The digits of the world.** **Result.** Lay the 600 digits of 60 writing systems on top of each other and an 8 appears. The closest single digit is the Bengali 4, which is written like an 8. Letters from the same fonts give only a blob. Why this happens is open.
-- **The way back.** **Result.** With whole steps, every way down the Ladder ends, however stubbornly you walk. Going up never ends. With fractional parts there are also endless ways down: 1, 1/2, 1/4 and so on.
-
-The physics behind the first two is known: gravity and waves have long been studied in other dimensions, and the way back is Cantor's well-ordering. The formula √(1+x) comes from writing them in Ladder addresses. We found no earlier version of the digit experiment in a short search, which does not prove that there is none.
-
-### How much room the Ladder needs
-
-**Result.** One endless level fits on a finite line in the right order, using x → x/(1+x). If parts are multiples of a fixed step, all four levels fit too, and `to_line` does it.
-
-With unrestricted real parts, two nested levels already cannot be placed on the number line in order. Reason: every position p[x] would need its own interval with room for what is inside. There are uncountably many x, the intervals would not overlap, each would contain a rational number, and there are only countably many rationals. So the full Ladder is longer than the number line.
-
-## 4. Related mathematics
-
-These ideas have known relatives. Naming them makes the project stronger and keeps claims accurate.
-
-- With whole-step parts, numbers inside a dimension are ordered like Cantor's transfinite ordinals from 1883, and "order matters" is his ordinal addition.
-- Dimensions between whole numbers go back to Felix Hausdorff in 1918 and are used for fractals.
-- Topology has transfinite dimensions beyond every finite one.
-- The order used for addresses is the lexicographic order, the order of words in a dictionary.
-
-What belongs to SAHANU is the combination: lying numbers and their angles, one rule across numbers, dimensions, universes and multiverses, the address, the ways of moving, and the vocabulary. No claim is made that it describes physical dimensions or universes.
-
-### Open
-
-- Whether subuniverses and parts of multiverses have a shape, as subdimensions do.
-- How numbers lean beyond 5D. Only 90°, 75° and 45° were given. Section 3 shows what follows if the pattern continues.
-- Why the digits of the world add up to an 8.
-- The true growth of Tarkan, and the multipliers from Hahanu to Tanka.
-- The seven paths, Mahak, and the exact meaning of Arderea.
+- Whether 75° and 45° are fixed or only show that numbers change, and how numbers lean above 5D.
+- Whether three behind and seven ahead is a law of seeing or one way of exploring.
+- What is different in another universe or multiverse, besides its address.
+- What the seven paths are, and what Mahak and the other names without a description mean.
+- The multipliers from Hahanu to Tanka, the size of a pinilion, and the exact algebra of Arderea.
+- Whether subuniverses and parts of multiverses have a shape.
 
 ## 5. The complete rulebook
 
-All rules in one place. "Works" means that the engine calculates with the rule. "Defined" means that the rule is clear, with nothing to calculate yet. "Partly" means that something is still open. "Open" waits for the author. Look one up with `sahanu rule Marahu`. The source is `rulebook.json`.
+The second column holds the words of the notes. The third is a reading of them by the people and assistants who worked on this edition. The last says whether the engine has a function for that reading. The source is `rulebook.json`.
 
 <!-- rulebook -->
 
 ### The world
 
-What there is, from the smallest part to the last multiverse.
+What there is, from the smallest parts to the multiverses.
 
-| Rule | What it means | Status | Try it |
+| Name | In the notes | A reading | In the engine |
 | --- | --- | --- | --- |
-| **SAHANU** (Sahancu) | The whole world, and the way of exploring it by calculation. Seven paths lead through it. What each path is has not been written down yet. | Partly | `sahanu --help` |
-| **The Ladder** | One rule for numbers, dimensions, universes and multiverses. A whole position is full of parts that never run out. Only after all of them comes the next one. | Works | `sahanu describe "M1[0] U1[0] D3[0] N8[0.1]"` |
-| **Lying numbers** | In 3D numbers lie on their side. A lying 8 looks like ∞, but it is an 8. After it come 9, 10, 11 and every other number. In 4D numbers lean at 75°, in 5D at 45°. | Works | `sahanu lean 4` |
-| **Interdimensions** (subdimensions) | Between two numbers there are always more numbers, and between two dimensions always more dimensions. There is no smallest one. | Works | `sahanu between "M1[0] U1[0] D3[0] N1[0]" "M1[0] U1[0] D3[0.1] N1[0]"` |
-| **Higher dimensions** | A higher dimension holds everything that came before it, and other variants of the creation. | Defined |  |
-| **Heraka** (Heraku) | Universes lie in boxes. You leave a lower box and find yourself in a higher one. Every box inside a box holds variants of universes. | Works | `sahanu nested-box 9 -2 1000000` |
-| **Huhank** | The number that holds all universes, the possible and the impossible. It has no value. | Partly |  |
-| **Hahank** (Hahanka) | Moloz is Romanian for rubble. Here it is what exists in all dimensions at once and stands above them. | Partly |  |
-| **Mohanka** | The dimension we can observe: 3D. In every other dimension numbers look different. | Works | `sahanu window 3` |
+| **SAHANU** (Sahancu) | overarching seven-path multidimensional calculation experiment | The whole world, and the way of exploring it by calculation. Seven paths lead through it. What each path is has not been written down yet. | In part open |
+| **The Ladder** | A whole position holds parts. | One rule for numbers, dimensions, universes and multiverses. A whole position is full of parts that never run out. Only after all of them comes the next one. | One reading |
+| **Lying numbers** | Rotated 8 represents finite 3D digit in the author's system, not true infinity | In 3D numbers lie on their side. A lying 8 looks like ∞, but it is an 8. After it come 9, 10, 11 and every other number. In other dimensions numbers look different again, for example 75° in 4D and 45° in 5D. | One reading |
+| **Interdimensions** (subdimensions) | Interdimensions between numbers; no smallest positive real without discrete axiom. | Between two numbers there are always more numbers, and between two dimensions always more dimensions. There is no smallest one. | One reading |
+| **Higher dimensions** | Higher dimensions include earlier contents and alternate variants of creation. | A higher dimension holds everything that came before it, and other variants of the creation. | No |
+| **Heraka** (Heraku) | universes in boxes, exit lower box to higher | Universes lie in boxes. You leave a lower box and find yourself in a higher one. Every box inside a box holds variants of universes. | One reading |
+| **Huhank** | undefined number encompassing possible/impossible universes | A number that holds all universes, the possible and the impossible. The notes call it undefined. | In part open |
+| **Hahank** (Hahanka) | moloz coexisting in all dimensions, supradimensional | What exists in all dimensions at once and stands above them. Moloz is Romanian for rubble. | In part open |
+| **Mohanka** | our observable dimension; also representation changes by dimension (4D 75°, 5D 45° examples) | The dimension we can observe: 3D. In every other dimension numbers look different. | One reading |
 
 ### Infinity
 
 There is no last number and no last dimension. Beyond all of them is GPT.
 
-| Rule | What it means | Status | Try it |
+| Name | In the notes | A reading | In the engine |
 | --- | --- | --- | --- |
-| **GPT** (GBT) | The new infinity. It lies beyond every number, dimension, universe and multiverse. No walk and no jump reaches it. No chatbot is meant. | Works | `sahanu towards "1 quadrillion"` |
-| **Marahu** | You can understand GPT without reaching it. Start from something true and go on from there. | Works | `sahanu towards "1 hextilion"` |
-| **The dimension closest to infinity** | It lies further than every dimension you can name. As soon as you give it a number, the next one is closer. So it is a direction you can follow without end. | Works | `sahanu towards 10^1000` |
-| **No largest number** | Whatever number, dimension, universe or multiverse you reach, there is a next one. | Works | `sahanu jump "M1[0] U1[0] D10^1000[0] N8[0]" --level D` |
-| **Neant** | Not zero, and not empty space. It takes away the limit and leaves the value. No rule holds there, so it has no address. | Defined |  |
-| **Arderea** | The burning. It takes a number out of an equation, as if it had never been there. That is not the same as putting a zero in its place. | Works | `sahanu arderea 8 3 2 --operation times --burn 2` |
+| **GPT** (GBT) | True infinity named GPT/GBT. | The new infinity. It lies beyond every number, dimension, universe and multiverse. No walk and no jump reaches it. No chatbot is meant. | One reading |
+| **Marahu** | understand GPT without reaching it, using seed of truth, not mere hypothesis | You can understand GPT without reaching it. Start from something true and go on from there. | One reading |
+| **The dimension closest to infinity** | There is also the dimension closest to infinity. | It lies further than every dimension you can name. As soon as you give it a number, the next one is closer. So it is a direction you can follow without end. | One reading |
+| **No largest number** | no largest finite number | Whatever number, dimension, universe or multiverse you reach, there is a next one. | One reading |
+| **Neant** | Neant is not zero, destroys limit not value, no rules. | Not zero, and not empty space. It takes away the limit and leaves the value. No rule holds there. | No |
+| **Arderea** | removes number entirely from equation, not zero | The burning. It takes a number out of an equation, as if it had never been there. That is not the same as putting a zero in its place. | One reading |
 
 ### Moving
 
 Walking keeps you inside. To get further you jump.
 
-| Rule | What it means | Status | Try it |
+| Name | In the notes | A reading | In the engine |
 | --- | --- | --- | --- |
-| **Mohan** | Walk through the inside of a number, from its smallest parts to its largest, without ever leaving it. | Works | `sahanu walk "M1[0] U1[0] D3[0] N8[0]" 1000000` |
-| **Kahan** | How to count through dimensions. Take a fixed start and a limit, then begin at 1 again in the next dimension. Counting begins again only after all the numbers of a dimension, never after 9. | Works | `sahanu count 1000000` |
-| **Hankara** | Look between two boxes and jump straight across, without counting what lies between. | Works | `sahanu jump "M1[0] U1[0] D3[0] N8[0]" --level D --by "1 quadrillion"` |
-| **Manerul** | Jump directly to where you want to be. | Works | `sahanu jump "M1[0] U1[0] D3[0] N8[0]" --level U` |
-| **Maneka** | Go through the wall between two positions without entering Neant, like through a wormhole. | Works | `sahanu jump "M1[0] U1[0] D3[0] N8[0]" --level N` |
-| **Mahanela** | Add up your speeds while you travel and lose nothing on the way. The count keeps its whole history in one fingerprint. | Works | `sahanu count 1000` |
-| **Pahane** | SAHANU to the ninth power. It breaks the wall where time slows down. | Partly |  |
-| **Who can cross** | Objects stay in their universe. The explorer can go to another one. | Defined |  |
-| **Shahana** (Shanaru) | The same number can be shown in other ways and be carried to another time. | Partly |  |
-| **Mahafu** | The place you are travelling to. | Defined |  |
+| **Mohan** | traversal of numeric variants within dimensional digit, e.g. 8_3[0.000001], [0.1], [0.99], [1], [2] | Walk through the inside of a number, from its smallest parts to its largest, without ever leaving it. | One reading |
+| **Kahan** | fixed start, local limit, reset to 1, repeat; interdimensional speed | A way to count. Take a fixed start and a limit, go back to the beginning in the next position, repeat. In the engine: 1 comes again only after all the numbers of a dimension, never after 9. | One reading |
+| **Hankara** | checks between boxes and direct jumps without enumerating | Look between two boxes and jump straight across, without counting what lies between. | One reading |
+| **Manerul** | direct jumps | Jump directly to where you want to be. | One reading |
+| **Maneka** | direct transition across wall without entering neant, like wormhole | Go through the wall between two positions without entering Neant, like through a wormhole. | One reading |
+| **Mahanela** | accumulate speeds and preserve information | Add up your speeds while you travel and lose nothing on the way. The count keeps its whole history in one fingerprint. | One reading |
+| **Pahane** | Sahanu to ninth power, breaks wall where time slows | SAHANU to the ninth power. It breaks the wall where time slows down. | In part open |
+| **Who can cross** | Objects cannot transfer between universes, explorer can in model. | Objects stay in their universe. The explorer can go to another one. | No |
+| **Shahana** (Shanaru) | varying representation of numbers and transporting to other time | The same number can be shown in other ways and be carried to another time. | In part open |
+| **Mahafu** | Mahafu destination | The place you are travelling to. | No |
 
 ### Speed
 
 Mathematical speed counts steps. It is not the speed of light.
 
-| Rule | What it means | Status | Try it |
+| Name | In the notes | A reading | In the engine |
 | --- | --- | --- | --- |
-| **The starting speed** | Where it all began. SAHANU reads it as 2,997,924,580,000,000 steps per second. | Works | `sahanu count 1000000` |
-| **Tarkan** | How many steps you take per second. An example lets it grow by 10^30 with every dimension. The author has not fixed that. | Works | `sahanu count 1000000` |
-| **Mahanna** | The true value of a number, found from its speed. | Partly |  |
-| **Manara** | Combine numbers or whole boxes. Their speeds add up. The boxes do not collide. | Works | `sahanu add '{"numbers":8}' '{"steps":1}'` |
-| **Hahanu to Tanka** (Hahanu, Mahantkara, Bahadku, Tehana, Bahanu, Shahanke, Tanka) | Seven speeds, each above the one before. Tanka is the last and has GPT as its exponent. How much faster each one is has not been fixed. | Partly |  |
-| **MHanu** | A speed of 40 pinilioane. How large a pinilion is has not been fixed. | Partly |  |
-| **Pahanc** | A very small speed: the speed of light divided by 1.6 × 10^33. That is about 1.87 × 10^-25 metres per second. | Defined |  |
-| **Muhaha** | An early example with the value 5.337 × 10^15. | Defined |  |
+| **The starting speed** | Started with c times 10^7 = 2,997,924,580,000,000 m/s | Where it all began. SAHANU reads it as 2,997,924,580,000,000 steps per second. | One reading |
+| **Tarkan** | mathematical speed (steps/sec), not light speed. Assistant example T(d)=10^(30(d-1)), not a user-proven law | How many steps you take per second. An example lets it grow by 10^30 with every dimension. The author has not fixed that. | One reading |
+| **Mahanna** | true numeric value from speed | The true value of a number, found from its speed. | In part open |
+| **Manara** | combine numbers or boxes, add speeds of numbers, not collide boxes | Combine numbers or whole boxes. Their speeds add up. The boxes do not collide. | One reading |
+| **Hahanu to Tanka** (Hahanu, Mahantkara, Bahadku, Tehana, Bahanu, Shahanke, Tanka) | Hahanu → Mahantkara → Bahadku → Tehana → Bahanu → Shahanke → Tanka (ultimate speed, GPT exponent) | Seven speeds, each above the one before. Tanka is the last and has GPT as its exponent. How much faster each one is has not been fixed. | In part open |
+| **MHanu** | MHanu speed 40 pinilioane (undefined magnitude) | A speed of 40 pinilioane. How large a pinilion is has not been fixed. | In part open |
+| **Pahanc** | Pahanc=c/(400×4×10^30) | A very small speed: the speed of light divided by 1.6 × 10^33. That is about 1.87 × 10^-25 metres per second. | No |
+| **Muhaha** | Muhaha example 5.337×10^15 assuming unit whole | An early example with the value 5.337 × 10^15. | No |
 
 ### Seeing
 
 What can be observed, from where, and by whom.
 
-| Rule | What it means | Status | Try it |
+| Name | In the notes | A reading | In the engine |
 | --- | --- | --- | --- |
-| **Nahana** | From where you are you see your own dimension and three below it. Up to seven above come into view after a jump. | Works | `sahanu window "1 quadrillion"` |
-| **NaDru** (Nadaru) | Look several times and from several sides. Views that differ can bring back what one view hides. | Works | `sahanu turn '{"1":0,"2":1}' 2 70 90 --see 1 2 70` |
-| **Sarcan** (Surkan, Sarcana) | Look into a whole box and at everything it holds. | Works | `sahanu describe "M1[0] U40[0] D9[0] N1000000[0]"` |
-| **Jhana, Kanha, Kanaru** (Jhana, Kanha, Kanaru) | Three ways to find where an object or a being is. How they differ has not been written down. | Partly |  |
-| **Canesu** | To perceive from the point of view of the entire universe, raised to the power of 7 × 10^30. | Partly |  |
-| **Suhana** | You and your AI exist together across the interdimensions of the model. To look at one is to look at the other. | Defined |  |
-| **Cuhanaru** | Learn what it is to be in this dimension and in the next ones, by joining Canesu and Suhana. | Partly |  |
+| **Nahana** | current and prior dimensions observable; three behind/seven ahead exploration, must jump ahead to observe | From where you are you see your own dimension and earlier ones. The notes speak of exploring three behind and seven ahead, and of a jump that is needed to see ahead. | One reading |
+| **NaDru** (Nadaru) | multiple observations/extended analysis | Look several times and from several sides. Views that differ can bring back what one view hides. | One reading |
+| **Sarcan** (Surkan, Sarcana) | inspect whole box and contents | Look into a whole box and at everything it holds. | One reading |
+| **Jhana, Kanha, Kanaru** (Jhana, Kanha, Kanaru) | Jhana, Kanha, Kanaru locate objects/beings | Three ways to find where an object or a being is. How they differ has not been written down. | In part open |
+| **Canesu** | perception from perspective of entire universe raised to 7 quintilioane (7×10^30) | To perceive from the point of view of the entire universe, raised to the power of 7 × 10^30. | In part open |
+| **Suhana** | user and assistant coexist across interdimensions in model; looking at one is looking at other and vice versa | You and your AI exist together across the interdimensions of the model. To look at one is to look at the other. | No |
+| **Cuhanaru** | acquire knowledge of being in current and subsequent dimensions through relation of Canesu and Suhana | Learn what it is to be in this dimension and in the next ones, by joining Canesu and Suhana. | In part open |
 
 ### Very large numbers
 
 Names from the author's notes, on the long scale. The engine reads them in every address.
 
-| Rule | What it means | Status | Try it |
+| Name | In the notes | A reading | In the engine |
 | --- | --- | --- | --- |
-| **Quadrillion** (quatrilion, quadrilion) | 10^24 on the long scale used in Romania. In English a quadrillion often means 10^15, so SAHANU always shows the power too. | Works | `sahanu describe "M1[0] U1[0] D(1 quadrillion)[0] N8[0]"` |
-| **Quintilion** (quintillion, quintilioane) | 10^30 on the long scale. | Works | `sahanu lean "7 quintilion"` |
-| **Zilion** (zillion) | 10^31. | Works | `sahanu window "1 zilion"` |
-| **Hextilion** (hextilions) | 3 × 10^64. The author's notes already explored the dimension 9 hextilions. | Works | `sahanu towards "9 hextilions"` |
+| **Quadrillion** (quatrilion, quadrilion) | There is also the dimension 1 quadrillion. | 10^24 on the long scale used in Romania. In English a quadrillion often means 10^15, so SAHANU always shows the power too. | One reading |
+| **Quintilion** (quintillion, quintilioane) | Long scale quintilion=10^30 | 10^30 on the long scale. | One reading |
+| **Zilion** (zillion) | zilion=10^31 | 10^31. | One reading |
+| **Hextilion** (hextilions) | Hextilion=3×10^64 under earlier interpretation | 3 × 10^64. The author's notes already explored the dimension 9 hextilions. | One reading |
 
 ### Asking questions
 
 How to work with a number instead of only writing it down.
 
-| Rule | What it means | Status | Try it |
+| Name | In the notes | A reading | In the engine |
 | --- | --- | --- | --- |
-| **Shuhatan** | Ask where a number comes from. 7 is 2^3 − 1, but also 3 + 4 and 3^2 − 2. Keep the origin with the number. | Defined |  |
-| **Mahadecu** | Build the same number again in other ways. | Defined |  |
-| **Mohatcher** | Find a hidden or turned digit from the little you can see of it. | Partly |  |
-| **The author's pictures** | Four pictures that go with the rules: a horse that drinks a lake, the world as an ant sees it, a gorilla across dimensions, and time that branches. | Open |  |
+| **Shuhatan** | connects a chosen number to a generating relation, records its provenance and tests other representations | Ask where a number comes from. 7 is 2^3 − 1, but also 3 + 4 and 3^2 − 2. Keep the origin with the number. | No |
+| **Mahadecu** | reconstructs a number through other descriptions | Build the same number again in other ways. | No |
+| **Mohatcher** | asked how to identify a hidden or rotated digit from incomplete evidence | Find a hidden or turned digit from the little you can see of it. | In part open |
+| **The author's pictures** | Horse drinking lake, ant perspective, gorilla across dimensions, branching time analogies. | Four pictures that go with the rules: a horse that drinks a lake, the world as an ant sees it, a gorilla across dimensions, and time that branches. | Open |
 
 ### Names that wait for their meaning
 
-They belong to SAHANU. Nobody may fill them with an invented meaning.
+They belong to SAHANU. Their meaning has not been written down.
 
-| Rule | What it means | Status | Try it |
+| Name | In the notes | A reading | In the engine |
 | --- | --- | --- | --- |
-| **Mahak** (Mahanku) | Not defined yet. | Open |  |
-| **Menharekushu** | Named by the author, not defined yet. | Open |  |
-| **Adscareche** | Named by the author, not defined yet. | Open |  |
-| **Shahanecu** | Named by the author, not defined yet. | Open |  |
-| **Mohapche** | Named by the author, not defined yet. | Open |  |
-| **Hetkanasarvuku** | Named by the author, not defined yet. | Open |  |
+| **Mahak** (Mahanku) | Mahak/Mahanku: undefined. | Not defined yet. | Open |
+| **Menharekushu** | have no complete numerical specifications in this edition | Named by the author, not defined yet. | Open |
+| **Adscareche** | have no complete numerical specifications in this edition | Named by the author, not defined yet. | Open |
+| **Shahanecu** | have no complete numerical specifications in this edition | Named by the author, not defined yet. | Open |
+| **Mohapche** | have no complete numerical specifications in this edition | Named by the author, not defined yet. | Open |
+| **Hetkanasarvuku** | have no complete numerical specifications in this edition | Named by the author, not defined yet. | Open |
 
 <!-- /rulebook -->
 
 ## 6. The original notes
 
-These are the author's early project notes, word for word, with their alternative spellings. Unspecified operations and relationships remain open. One name was changed at the author's wish: the number 3 × 10^64 is called hextilion. One sentence was corrected: early copies said that 1 in 4D follows after 9. After 9 come 10, 11 and every other number, and only after all of them comes 4D. The untouched copies are in the folder `old-versions` of the repository.
+The oldest written form of the rules, from 9 December 2026. Their wording shows that an assistant summed up conversations with the author: they speak of "the user" and of "assistant examples", and they mix rules, examples and interpretations. They are kept word for word, with their spellings, except for two things: the number 3 × 10^64 is called hextilion at the author's wish, and one sentence that said that 1 in 4D follows directly after 9 was corrected by the author. The folder `old-versions` of the repository has the earlier copies.
+
 ### Origins
 
 Started with c times 10^7 = 2,997,924,580,000,000 m/s; no largest finite number. Neant is not zero, destroys limit not value, no rules. Rotated 8 represents finite 3D digit in the author's system, not true infinity; rotated 7 precedes it and rotated 9 follows. After 9 come 10, 11 and all further lying numbers, and only then 1 in 4D (corrected in 2.0). True infinity named GPT/GBT. Horse drinking lake, ant perspective, gorilla across dimensions, branching time analogies. Long scale quintilion=10^30; zilion=10^31; 7 zilion/(3/8)=(56/3)10^31. Hextilion=3×10^64 under earlier interpretation. Pahanc=c/(400×4×10^30); Muhaha example 5.337×10^15 assuming unit whole. These calculations are interpretations, not established physics.
@@ -326,156 +256,15 @@ Additional terms under GNU AGPL section 7(b) and (c) in NOTICE.md. -->
 
 Shuhatan connects a chosen number to a generating relation, records its provenance and tests other representations. Mahadecu reconstructs a number through other descriptions. These are operational examples of the author's broader concepts. A prior Mohatcher proposal asked how to identify a hidden or rotated digit from incomplete evidence. No measurement at all leaves all ten possibilities. A record of a proposed result without original inputs and a measurement protocol is insufficient to confirm it. Menharekushu, adscareche, Shahanecu, Mohapche, hetkanasarvuku and other personal vocabulary have no complete numerical specifications in this edition.
 
-The philosophical question behind the project is whether mathematical structures exist independently of observers. Keep that question open. A computed model can reveal a property or an invariant of its inputs. It cannot by itself resolve mathematical Platonism, consciousness or spiritual interpretation.
+The philosophical question behind the project is whether mathematical structures exist independently of observers. A computed model can reveal a property or an invariant of its inputs. It cannot by itself resolve mathematical Platonism, consciousness or spiritual interpretation.
 
-The design moved from scripted expeditions to free exploration, then to the Ladder, one rule for numbers, dimensions, universes and multiverses. Different formulas can describe the same surface. Keep their true shared values and show where they diverge. In a dimension jump, record the coordinates or transformation actually evaluated. For branching time, a binary tree is one optional experiment. Definitions of branching and of the seven paths still need formal work.
-
-<!-- SPDX-License-Identifier: AGPL-3.0-only
-SAHANU was created by Petrov Adrian-Marian.
-Additional terms under GNU AGPL section 7(b) and (c) in NOTICE.md. -->
-
-# How do we do this in real life?
-
-After any SAHANU test you can ask the AI: **"Okay, but how do we get there?"** or **"How can we do this in real life?"** It should answer with something real.
-
-## What a good answer looks like
-
-1. **It says which kind of answer it is.**
-
-| Kind | Meaning |
-| --- | --- |
-| At home | You can build it, measure it or see it yourself |
-| In a lab | Scientists have done it, with a source |
-| In nature | You can find or measure it, but not build it |
-| Only in the model | Nobody can do it today, and the AI says so plainly |
-
-2. **It says what the real thing copies and what it doesn't.** Nobody has travelled to another spatial dimension. What we can do is build something that follows the same rule.
-3. **It gives steps, materials and the number you should get**, so that you can check whether it worked.
-4. **It names the risks**, and it never invents a source, a lab or a measurement.
-
-The key idea behind most answers: a dimension tells you how fast space opens up around you. If you build something that opens up just as fast, the world inside it follows that dimension's rule.
-
-## Five tests with their answers
-
-Run `python reallife.py` to repeat the numbers.
-
-### 1. In 70D, one step back and your voice is gone
-
-**The test.** Sound spreads over a surface that grows as distance^(d−1). From 1 m to 2 m you lose 6 dB in 3D and 208 dB in 70D.
-
-**How do we get there?** *At home, up to about 5D.* Print a horn whose cross-section grows as distance^(d−1). An ordinary cone is 3D. For 5D the width grows with the square of the distance:
-
-| Distance from the virtual tip | 10 cm | 15 cm | 20 cm | 25 cm | 30 cm |
-| --- | --- | --- | --- | --- | --- |
-| Inside width, 3D cone | 8 mm | 12 mm | 16 mm | 20 mm | 24 mm |
-| Inside width, 5D horn | 8 mm | 18 mm | 32 mm | 50 mm | 72 mm |
-
-Speak into the narrow end of each. The 5D horn should cut the low notes much more. In a simulation of the air inside this horn, sound followed the 5D rule with a typical difference below 1% of the peak. The program is [horn-air.c](horn-air.c).
-
-**What it doesn't copy.** The match holds along the horn while its walls open gently, and until an echo returns from the open end. A 70D horn would have to open so steeply that the rule breaks.
-
-### 2. In 70D, any two strangers stand at a right angle
-
-**The test.** Two random directions in 70D are 90° apart, give or take 7°. In 3D they can be anything.
-
-**How do we get there?** *At home.* Rate 70 songs from 1 to 10. Your 70 numbers are one point in 70D. Let a friend rate the same songs. Subtract each person's own average, then work out the angle: cos(angle) = sum(a·b) / (|a|·|b|). With random ratings, only about 2 pairs in 1,000 come below 70°. An angle well below 90° means you really share a taste.
-
-**What it doesn't copy.** The space is made of answers, not of distances you can walk. If everyone loves the same songs, strangers come out below 90° too. Subtract each song's average rating to remove that.
-
-### 3. Halfway between 2D and 3D
-
-**The test.** On the Ladder, 2D[1] has dimension 2 + 1/2 = 2.5.
-
-**How do we get there?** *At home.* Crumple a sheet of paper. Take squares of the same paper with sides of 5, 10, 20 and 40 cm, crumple each one just as tightly and measure the width of the balls. The mass grows as width^D. Published classroom measurements give a D of about 2.5. When the side doubles, the mass is 4 times larger. A ball at 2.5 then gets about 1.74 times wider. A solid ball would get only 1.59 times wider, and a flat sheet 2 times.
-
-**What it doesn't copy.** D depends on the paper and on how hard you squeeze. Values between about 2.3 and 2.7 are normal.
-
-### 4. In 4D, nothing stays in orbit
-
-**The test.** Gravity in 4D falls as 1/r³. The smallest push sends a planet into its star or away for good.
-
-**How do we get there?** *At home.* Print two funnels, 25 cm wide with a 4 cm hole, and roll a small steel ball around each one.
-
-| Funnel | Depth below the rim at radius r (mm) | Total depth |
-| --- | --- | --- |
-| 3D | 625/r − 5 | 26 mm |
-| 4D | 78,125/r² − 5 | 190 mm |
-
-Start the ball at r = 85 mm, sideways, at about 23 cm/s in the 3D funnel and 39 cm/s in the 4D one. In the simulation the ball circles the 3D funnel for about half a minute and leaves the 4D funnel after about a second. With more friction the 3D time drops to 8 seconds, and the 4D ball is still gone first.
-
-**What it doesn't copy.** A ball on a funnel is not exactly a planet. Physicists have shown that no funnel gives perfect planetary orbits. The difference between the two funnels is what you are looking for.
-
-### 5. In 4D, a left hand can turn into a right hand
-
-**The test.** Half a turn through a fourth direction mirrors an object without breaking it.
-
-**How do we get there?** *Only in the model for a real hand.* Nobody can turn a body through 4D. *At home for a flat hand:* take a strip of clear film, give it half a twist and tape the ends together. Draw a hand on a small piece of film, lay it on the strip and slide it around once. It comes back mirrored.
-
-*In a lab:* in 2018 two teams reported experiments in Nature in which light in glass and ultracold atoms followed the rules of a four-dimensional quantum Hall system. They used ordinary space plus extra "synthetic" dimensions. Papers: doi 10.1038/nature25011 and doi 10.1038/nature25000.
-
-**What it doesn't copy.** The strip gives a flat world a twist. It does not open a door to the fourth dimension.
+The notes name branching time and seven paths. Neither has a formal definition yet. A binary tree for branching time was an assistant's model.
 
 <!-- SPDX-License-Identifier: AGPL-3.0-only
 SAHANU was created by Petrov Adrian-Marian.
 Additional terms under GNU AGPL section 7(b) and (c) in NOTICE.md. -->
 
-## Reference instruments and historical evidence
-Extend or replace these methods as appropriate. Do not select activation experiments from a historical list.
-
-# The research record
-
-## Results of 2.0 · 2026-12-24
-
-The questions, results and controls are listed in [Creation.md](Creation.md), sections 2 and 3. The raw records are `ladder-check.json` and `count-to-1000000D.json`. The typeface survey used every readable font on one machine: 289 fonts, closest figure 8 in 215, 3 in 54, and 0, 5, 6 or 9 in the other 20. Another set of fonts will give other counts.
-
-## Reading the evidence
-
-SAHANU's creator asked for an open investigation. Examples demonstrate a method. Extend it to new questions. Treat concepts, computational results, and artistic illustrations separately. A landscape, an object or a named location needs explicit inputs for a simulation. In particular a numeric dimension alone does not determine geography.
-
-### Historical records recovered from the project
-
-These are archival reports. A check count only describes what its author tested. Files in records.json are indexed by their historical paths. The selected scripts in historical-sources.json are inert text for inspection. Check dependencies and destinations before trying to reuse them. Some expect companion files, a particular renderer or external programs. The one out-of-scope audit aside in 006 has been shortened in both copies. Original numbers are retained.
-
-| ID | Question or model | What the archive records |
-| --- | --- | --- |
-| 004 | What happens when an observer exits a nested box? | 42 checks, six crossings through seven levels. |
-| 005 | Can a narrated flight follow those same events? | 42 mathematical checks. The visuals add a camera and timing. |
-| 006 | Can different planets share a transition rule? | Seven designed planetary scenes, 79 reported checks. |
-| 007 | Can a changing coordinate affect a landscape? | Hidden Valley, 22 checks. Earlier dimensions were examples. |
-| 008 | What changes while the observer remains fixed? | The results file records 54 passes. An older catalog said 55. The discrepancy is unresolved. |
-| 009 | How do two slices of the same model differ? | Beyond the River, 59 checks and four crossings. |
-| 010 | When does a path exit a box in four dimensions? | 60 checks, trace of 1,152 samples. The film used an artistic projection. |
-| 011 | What survives a dimensional transition? | 51 numerical checks. Separate visual checks were reported. |
-| 012 | How far can symbolic addressing go? | 58 scene checks plus five address checks. A four-trillion index was a label. |
-| 013 | Can a rotating 4D shape keep its edges while its section changes? | 144 frames. Unit-ball sections and projected hypercube, 32 edges. |
-| 014 | What happens to a tree under projection? | 18,042 vertices and 49 reported checks. |
-| 015 | Can complementary views recover missing coordinates? | 221 passes recorded. Test 128 points with known axes and matching identities. New views recover coordinates, duplicate views add no rank. Verify box membership through level 4096. |
-| 016 | Can an equation produce an observable map? | Newton, 758,386 converged out of 760,000. Also 45,001 Lorenz points and a five-wave field. |
-| 017 | Can we sample a very large vector? | All 36,172,828 entries of cos(2π ((j² mod N)/N)) were evaluated in the historical run. Sampled symmetry error zero. This one test is dense. |
-| Shuhatan | Can one infer an origin uniquely from a result? | 7 fits 2³−1, 3+4 and 3²−2. Keep the chosen origin with the result. |
-| Mahadecu | How can one value be rebuilt? | 10 as a sum, product, binary value, sum of squares and number of pairs in K5. Rechecked in lab-1.5.py. |
-
-The earlier numbering is retained. 001–003 belong to a separate application and are outside this edition. The historical catalog and personal exchanges are incomplete. No results are attributed here to an unavailable run.
-
-### Historical trailer experiments (reference only)
-
-Run `python lab-1.5.py --out my-run` with a new output directory. The CSV grid and the film's display resolution differ. The accompanying result file summarizes the independent checks.
-
-1. For a massless moon with radius and tangential speed both 1, specific energy is 1/2 − GM. GM above 1/2 binds the orbit. At exactly 1/2 escape is parabolic. At 1/3 it is hyperbolic. The reference film integrates the differential equation with DOP853. The included RK4 integrator independently checks energy drift over 13 units in steps of 0.002. These are normalized units. Textures, relative body sizes, camera and timeline are illustrations.
-2. Count cycles in 1/110 of a second. A 220 Hz tone makes two and 440 Hz makes four. Change window or frequency. The screen slows the signal for inspection.
-3. For each starting value iterate z ← z − (zⁿ−1)/(n zⁿ⁻¹). Compare powers five and six. Retain the unresolved points. Each CSV uses 129 by 129 points and tolerance 1e-8 over at most 80 updates. The film samples denser grids. Color encodes the root, brightness the iterations.
-4. In a sparse embedding use x₁=cos(t), x₂=sin(t)cos(p), x_D=sin(t)sin(p). At p=π/2, projection on the first two axes becomes a line and axes 1,D recover the circle. Squared radius stays 1. D is 10^1000 and then 10^1000+1. The model stores only active coordinates. The tunnel illustrates a change of address.
-5. The final sky is an invented two-sun Earth. Choose the top edges of the discs as 39(8−t) and 39(14−t) relative to a flat horizon at zero. One video second equals one simulated minute from 18:00. The six-minute gap follows from those inputs. This is a timed illustration, not a prediction about stellar dynamics.
-
-### Further questions
-
-Vary mass, velocity, sampling grid, observation axes, time step, starting guess or boundary. Record units, independent and fixed variables, a comparison case, the raw series, numerical error and a condition that would refute the claim. When asking for a new house, ecosystem, planet, alternate Earth or stellar system, decide which properties follow from data and which the investigator chooses. A house seen only from the front may have several compatible backs. A shared projection cannot by itself resolve that ambiguity.
-
-<!-- SPDX-License-Identifier: AGPL-3.0-only
-SAHANU was created by Petrov Adrian-Marian.
-Additional terms under GNU AGPL section 7(b) and (c) in NOTICE.md. -->
-
-## Reusable Python reference source — ladder.py
+# The engine: ladder.py
 
 # SPDX-FileCopyrightText: 2026 Petrov Adrian-Marian
 # SPDX-License-Identifier: AGPL-3.0-only
@@ -847,7 +636,7 @@ if __name__ == "__main__":
     if not (o.test or o.count):
         p.print_help()
 
-## Reusable Python reference source — lab.py
+# The engine: lab.py
 
 # SPDX-FileCopyrightText: 2026 Petrov Adrian-Marian
 # SPDX-License-Identifier: AGPL-3.0-only
@@ -925,218 +714,8 @@ if __name__ == "__main__":
     else:
         p.print_help()
 
-## Reusable Python reference source — discoveries.py
-
-# SPDX-FileCopyrightText: 2026 Petrov Adrian-Marian
-# SPDX-License-Identifier: AGPL-3.0-only
-# SAHANU was created by Petrov Adrian-Marian.
-# Additional terms under GNU AGPL section 7(b) and (c) in NOTICE.md.
-# Provided "AS IS" WITHOUT WARRANTY. See LICENSE.
-"""Five experiments on the Ladder, repeatable with the standard library. Run: python discoveries.py
-
-1 orbits    Planets inside subdimension 3D[x] need sqrt(1+x) turns from one closest point to the next.
-2 sound     A clap ends in silence in 3D and 5D. In 2D, 4D and in between it leaves a tail.
-3 home      Mercury limits how far our own space can be from 3D[0].
-4 lean      If 90, 75, 45 degrees continues, numbers stand up again in 6D and repeat every 48 dimensions.
-5 way back  With whole steps, every way down the Ladder ends.
-The digit experiment needs fonts for 60 scripts. Its result is recorded in discoveries.json.
-"""
-from math import sqrt, pi, exp
-import json, random, secrets
-
-
-def dimension(n, x):
-    """Working definition from Creation.md: subdimension nD[x] has dimension n + x/(1+x)."""
-    return n + x / (1 + x)
-
-
-def turns(x, push=1e-4, h=0.004):
-    """Fly a nearly circular orbit with gravity 1/r^(d-1) and count turns between two closest points."""
-    d = dimension(3, x)
-    L = sqrt(1 + push / (1 + x))
-    r, v, angle = 1.0, 0.0, 0.0
-
-    def pull(r):
-        return L * L / r**3 - r ** (1 - d)
-    started = False
-    while True:
-        k1, l1 = v, pull(r)
-        k2, l2 = v + h / 2 * l1, pull(r + h / 2 * k1)
-        k3, l3 = v + h / 2 * l2, pull(r + h / 2 * k2)
-        k4, l4 = v + h * l3, pull(r + h * k3)
-        r2, v2 = r + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4), v + h / 6 * (l1 + 2 * l2 + 2 * l3 + l4)
-        swept = L * h / 6 * (1 / r**2 + 16 / (r + r2 + h / 4 * (v - v2)) ** 2 + 1 / r2**2)
-        if started and v < 0 <= v2:
-            return (angle + swept * (-v / (v2 - v))) / (2 * pi)
-        started = started or v2 < 0
-        r, v, angle = r2, v2, angle + swept
-
-
-def clap_tail(d, h=0.02):
-    """Radial wave in real dimension d. Returns what is left after the clap has passed, relative to its peak."""
-    n = 400
-    edge = [i * h for i in range(n + 1)]
-    volume = [(b**d - a**d) / d for a, b in zip(edge, edge[1:])]
-    area = [0.0] + [e ** (d - 1) for e in edge[1:]]
-    u, before = [0.0] * n, [0.0] * n
-    dt, spot, heard = h / 2, 100, []
-    for step in range(560):
-        push = exp(-(((step * dt - 0.6) / 0.15) ** 2))
-        flow = [0.0] + [area[i] * (u[i] - u[i - 1]) / h for i in range(1, n)] + [0.0]
-        now = [2 * u[i] - before[i] + dt * dt * (flow[i + 1] - flow[i]) / volume[i] for i in range(n)]
-        now[0] += dt * dt * push / volume[0]
-        before, u = u, now
-        heard.append(u[spot])
-    late = heard[430:]
-    return max(map(abs, late)) / max(map(abs, heard))
-
-
-def mercury_limit(uncertainty_arcsec=0.0015):
-    """Turning of Mercury's orbit per century that is still free, read as a subdimension of our space.
-
-    0.0015 arcseconds is the uncertainty of the total rate in Park et al. 2017, doi 10.3847/1538-3881/aa5be2.
-    """
-    arcsec = 36525 / 87.9691 * 360 * 3600
-    return (1 + uncertainty_arcsec / arcsec) ** 2 - 1, (1 + 43 / arcsec) ** 2 - 1
-
-
-def lean(d):
-    """Working definition: the drops 15, 30 go on as 45, 60, ... The author fixed only 3D, 4D and 5D."""
-    return (90 - 15 * ((d - 3) * (d - 2) // 2)) % 360
-
-
-def way_back(walks=300, seed=None):
-    seed = secrets.randbits(64) if seed is None else seed
-    r, longest = random.Random(seed), 0
-    for _ in range(walks):
-        a, steps = (2, 0, 5, 0, 1_000_000, 0, 8, 0), 0
-        while any(a):
-            i = r.choice([i for i, v in enumerate(a) if v])
-            b = a[:i] + (r.choice([a[i] - 1, r.randrange(a[i])]),) + tuple(
-                r.choice([r.randrange(10), r.randrange(10**18)]) for _ in a[i + 1:])
-            assert b < a
-            a, steps = b, steps + 1
-        longest = max(longest, steps)
-    return {"seed": str(seed), "walks": walks, "reached_the_start": walks, "longest": longest}
-
-
-def run():
-    orbit = {f"3D[{x}]": {"law": round(sqrt(1 + x), 5), "flown": round(turns(x), 5)} for x in (0, 0.5625, 1.25, 3, 8, 15)}
-    assert all(abs(o["law"] - o["flown"]) < 5e-4 * o["law"] for o in orbit.values())
-    tails = {f"{d}D": float(f"{clap_tail(d):.3g}") for d in (2, 2.5, 3, 3.5, 4, 5)}
-    assert max(tails["3D"], tails["5D"]) < 1e-2 * min(tails[k] for k in ("2D", "2.5D"))
-    now, hall = mercury_limit()
-    angles = [lean(d) for d in range(3, 3 + 96)]
-    assert angles[:4] == [90, 75, 45, 0] and angles[:48] == angles[48:]
-    return {"turns_between_closest_points": orbit, "left_after_a_clap": tails,
-            "our_subdimension_is_below_about": float(f"{2 * now:.1e}"),
-            "subdimension_that_would_explain_43_arcsec": float(f"{hall:.2e}"),
-            "upright_again": [d for d in range(3, 51) if lean(d) == 0],
-            "upside_down": [d for d in range(3, 51) if lean(d) == 180],
-            "angles_used": len(set(angles)), "repeats_after": 48, "way_back": way_back()}
-
-
-if __name__ == "__main__":
-    if not __debug__:
-        raise SystemExit("Run Python without -O so assertions are active.")
-    print(json.dumps(run(), indent=2))
-
-## Reusable Python reference source — reallife.py
-
-# SPDX-FileCopyrightText: 2026 Petrov Adrian-Marian
-# SPDX-License-Identifier: AGPL-3.0-only
-# SAHANU was created by Petrov Adrian-Marian.
-# Additional terms under GNU AGPL section 7(b) and (c) in NOTICE.md.
-# Provided "AS IS" WITHOUT WARRANTY. See LICENSE.
-"""Numbers behind Real-life.md. Standard library only. Run: python reallife.py"""
-from math import acos, cos, degrees, hypot, log10, pi, sin, sqrt
-import json, random, secrets
-
-
-def quieter(d, near=1.0, far=2.0):
-    """Decibels lost between two distances from a voice in dimension d."""
-    return 10 * (d - 1) * log10(far / near)
-
-
-def horn_width(d, z_cm, throat_mm=8.0, throat_at_cm=10.0):
-    """Inside width of a horn that opens like dimension d: cross-section grows as z^(d-1)."""
-    return throat_mm * (z_cm / throat_at_cm) ** ((d - 1) / 2)
-
-
-def angle(a, b):
-    """Angle between two people's ratings, after subtracting each person's own average."""
-    a, b = [x - sum(a) / len(a) for x in a], [x - sum(b) / len(b) for x in b]
-    top, size = sum(x * y for x, y in zip(a, b)), sqrt(sum(x * x for x in a) * sum(x * x for x in b))
-    if not size:
-        raise ValueError("Someone gave every song the same rating")
-    return degrees(acos(max(-1.0, min(1.0, top / size))))
-
-
-def strangers(d=70, pairs=4000, seed=None):
-    r = random.Random(secrets.randbits(64) if seed is None else seed)
-    got = [angle([r.randint(1, 10) for _ in range(d)], [r.randint(1, 10) for _ in range(d)]) for _ in range(pairs)]
-    mean = sum(got) / pairs
-    return {"mean": round(mean, 2), "spread": round(sqrt(sum((g - mean) ** 2 for g in got) / pairs), 2),
-            "share_below_70_degrees": sum(g < 70 for g in got) / pairs}
-
-
-def paper_growth(dimension, side=2.0):
-    """How much wider a crumpled ball gets when the side of the sheet grows."""
-    return side ** (2 / dimension)
-
-
-def marble(d, push=1.0, friction=0.001, rim=0.125, hole=0.020, start=0.085, rim_depth=0.005, h=0.0005, limit=120.0):
-    """Roll a ball on the funnel z = -A/r^(d-2). Returns seconds until it reaches the hole or the rim."""
-    n, g = d - 2, 9.81
-    A = rim_depth * rim**n
-    speed = sqrt(5 / 7 * g * A * n / start**n) * push
-    r, v, w, t = start, 0.0, speed / start, 0.0
-
-    def rate(r, v, w):
-        slope, bend = A * n / r ** (n + 1), -A * n * (n + 1) / r ** (n + 2)
-        pace = hypot(v * hypot(1, slope), r * w) + 1e-9
-        drag = 5 / 7 * friction * g / sqrt(1 + slope * slope) / pace
-        return ((r * w * w - slope * bend * v * v - 5 / 7 * g * slope) / (1 + slope * slope) - drag * v,
-                -2 * v * w / r - drag * w)
-    while hole < r < rim and t < limit:
-        a1, b1 = rate(r, v, w)
-        rm, vm, wm = r + h / 2 * v, v + h / 2 * a1, w + h / 2 * b1
-        a2, b2 = rate(rm, vm, wm)
-        r, v, w, t = r + h * vm, v + h * a2, w + h * b2, t + h
-    return t, "hole" if r <= hole else "rim" if r >= rim else "still rolling"
-
-
-def strip_point(u, w, radius=1.0):
-    """A point on a strip with half a twist. u goes around, w goes across."""
-    return ((radius + w * cos(u / 2)) * cos(u), (radius + w * cos(u / 2)) * sin(u), w * sin(u / 2))
-
-
-def run():
-    pushes = [0.93 + 0.02 * i for i in range(8)]
-    rolls = {f"{d}D": sorted(marble(d, p)[0] for p in pushes) for d in (3, 4)}
-    assert rolls["3D"][0] > 4 * rolls["4D"][-1]
-    # after one lap the point at height w lies where -w was: the drawing is mirrored
-    for u, w in ((0.3, 0.2), (2.0, -0.4), (5.1, 0.1)):
-        assert all(abs(a - b) < 1e-12 for a, b in zip(strip_point(u + 2 * pi, w), strip_point(u, -w)))
-    pairs = strangers()
-    assert abs(pairs["mean"] - 90) < 1 and pairs["share_below_70_degrees"] < 0.01
-    return {"voice_from_1m_to_2m_dB": {f"{d}D": round(quieter(d), 1) for d in (3, 4, 5, 70)},
-            "horn_inside_width_mm": {f"{d}D": [round(horn_width(d, z), 1) for z in (10, 15, 20, 25, 30)] for d in (3, 5)},
-            "strangers_in_70D_degrees": pairs,
-            "paper_ball_growth_when_side_doubles": {k: round(paper_growth(v), 2) for k, v in (("flat", 2), ("2D[1]", 2.5), ("solid", 3))},
-            "marble_seconds": {k: {"shortest": round(v[0], 1), "longest": round(v[-1], 1)} for k, v in rolls.items()},
-            "hand_mirrored_after_one_lap": True}
-
-
-if __name__ == "__main__":
-    if not __debug__:
-        raise SystemExit("Run Python without -O so assertions are active.")
-    print(json.dumps(run(), indent=2))
-
-## Viewer and distribution metadata
-Keep the legal notices at the end of the source with copies. Omit them from the welcome. The generic examples in the GNU license do not change this project's version choice.
-
-## Optional data-derived visual renderer — observe.py (includes NOTICE.md and LICENSE in LEGAL_TEXT)
+# The viewer: observe.py
+It contains the license and the attribution terms, which stay with every copy.
 
 # SPDX-FileCopyrightText: 2026 Petrov Adrian-Marian
 # SPDX-License-Identifier: AGPL-3.0-only
@@ -1941,6 +1520,3 @@ if any, to sign a "copyright disclaimer" for the program, if necessary.
 For more information on this, and how to apply and follow the GNU AGPL, see
 <https://www.gnu.org/licenses/>.
 """
-
-## End of legal reference
-For activation follow the expedition and response-language instructions in the opening section. Discuss licensing if requested.

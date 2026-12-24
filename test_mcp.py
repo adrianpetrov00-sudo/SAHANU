@@ -13,10 +13,11 @@ CALLS = {"describe": {"address": A}, "compare": {"addresses": [A, "M1[0] U1[0] D
          "rule": {"name": "hextilion"}, "walk": {"address": A, "steps": "1" + "0" * 900},
          "jump": {"address": A}, "add": {"first": {"steps": 1}, "second": {"numbers": 8}}, "window": {"dimension": 10}, "count": {"target": 1000},
          "shape": {"part": "1", "points": True}, "turn": {"point": {"1": 0, "2": 1}, "from_axis": 2, "to_axis": 70, "degrees": 90},
-         "slice_ball": {"radius": 1}, "middle_ball": {"dimension": 10}, "nested_box": {"point": [9, -2]}, "lean": {"dimension": 5}, "orbit": {"part": 3},
-         "orbit_path": {"part": 3}, "clap": {"dimension": 3}, "voice": {"dimension": 70}, "horn": {"dimension": 5}, "strangers": {"seed": 1, "pairs": 100},
-         "marble": {"dimension": 4}, "way_back": {"walks": 5, "seed": 1}, "discover": {}, "check": {"addresses": 50, "seed": 1}, "rules": {"search": "Kahan"}}
-BAD = [("describe", {"address": "8"}), ("count", {"target": 10**9}), ("towards", {"dimension": "pinilion"}), ("rules", {"topic": "../LICENSE"}), ("shape", {"part": "x"}), ("jump", {"address": A, "by": "-1"})]
+         "nested_box": {"point": [9, -2]}, "lean": {"dimension": 5},
+        
+         "check": {"addresses": 50, "seed": 1}, "rules": {"search": "Kahan"},
+         "compute": {"program": "place('M1[0] U1[0] D3[0] N8[0]') < jump(place('M1[0] U1[0] D3[0] N8[0]'), 'D'), 10**24 + 1"}, "record": {}}
+BAD = [("describe", {"address": "8"}), ("count", {"target": 10**9}), ("towards", {"dimension": "pinilion"}), ("rules", {"topic": "../LICENSE"}), ("shape", {"part": "x"}), ("jump", {"address": A, "by": "-1"}), ("compute", {"program": "import os"}), ("record", {"name": "nothing"})]
 
 
 async def main():

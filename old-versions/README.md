@@ -13,6 +13,8 @@ SAHANU before this repository, kept by its author, Petrov Adrian-Marian. The fil
 | [2.0](https://github.com/adrianpetrov00-sudo/SAHANU/tree/a674ec58475904cc4cc514711e24bb7024e3aeec) | 24 December 2026 | The Ladder. After 9 come 10, 11 and all the others |
 | [2.3](https://github.com/adrianpetrov00-sudo/SAHANU/tree/5ebc3e4edab0020c92714c6c2ace70641b252803) | 24 December 2026 | Website, lab, command line, MCP server, agent skill, paper |
 
+The folder [v2.4-agent-texts](v2.4-agent-texts) holds the instructions that told AI agents how to begin, what to test and how to answer, up to version 2.4.
+
 ## What was changed in these copies
 
 The license, and one name. Versions 1.1 to 1.4 were written with an MIT license file and are published here for the first time in this repository, under the license of the current version: AGPL-3.0-only with the terms in NOTICE.md. So LICENSE, NOTICE.md, the license line in the Python files and the two import files that contain them differ from the author's originals. At the author's wish the number 3 × 10^64 is called hextilion here too. The other rules, texts, tools and records are the same.

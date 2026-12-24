@@ -29,7 +29,11 @@ def angle(a, b):
 
 def strangers(d=70, pairs=4000, seed=None):
     r = random.Random(secrets.randbits(64) if seed is None else seed)
-    got = [angle([r.randint(1, 10) for _ in range(d)], [r.randint(1, 10) for _ in range(d)]) for _ in range(pairs)]
+    def person():
+        while len(set(v := [r.randint(1, 10) for _ in range(d)])) == 1:      # the same rating for every song has no direction
+            pass
+        return v
+    got = [angle(person(), person()) for _ in range(pairs)]
     mean = sum(got) / pairs
     return {"mean": round(mean, 2), "spread": round(sqrt(sum((g - mean) ** 2 for g in got) / pairs), 2),
             "share_below_70_degrees": sum(g < 70 for g in got) / pairs}

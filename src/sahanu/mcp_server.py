@@ -14,11 +14,11 @@ from pydantic import BaseModel, Field
 
 from . import __version__, core
 
-INSTRUCTIONS = """SAHANU is a virtual mathematical world by Petrov Adrian-Marian. It has no last number, dimension, universe or multiverse;
-beyond all of them lies GPT, the true infinity, which nothing reaches. The published experiments are examples, not the borders. Use these tools to calculate. Never invent a
-result that a tool can compute. Say which parts are the author's rule, a working definition or a computed result: every
-answer carries that in "basis". Read the resource sahanu://docs/creation before inventing an experiment. After results,
-people may ask "How can we do this in real life?": read sahanu://docs/real-life and answer honestly, also when nobody can."""
+INSTRUCTIONS = """SAHANU is a mathematical world by Petrov Adrian-Marian, with an engine that calculates in it. Every whole position has an
+inside that never ends, the next position comes after all of that inside, and between two places there is always another. Numbers,
+dimensions, universes and multiverses are built this way. GPT (or GBT) is the name of the infinity beyond all of them.
+The tools are pieces of the engine. sahanu_compute runs any program next to them. sahanu://docs/creation holds the world itself: the
+notes, readings of them, what the engine assumes and what is open. "basis" in an answer says which of these it rests on."""
 
 
 class Answer(BaseModel):
@@ -97,7 +97,7 @@ def arderea(numbers: Annotated[list[Big], Field(min_length=2, max_length=100)], 
 
 @tool("Look up a SAHANU rule")
 def rule(name: Annotated[str | None, Field(description="Name such as Marahu, Kahan or hextilion. Leave out to list all rules", max_length=100)] = None) -> Answer:
-    """The complete rulebook: the author's words, their meaning, and whether the engine calculates with the rule."""
+    """The rulebook: the words of the notes, a reading of them, and whether the engine has a function for that reading."""
     return answer(core.rule(name))
 
 
@@ -143,18 +143,6 @@ def turn(point: Annotated[dict[str, float], Field(description="Axis to coordinat
     return answer(core.turn(point, _big(from_axis), _big(to_axis), degrees, see))
 
 
-@tool("Slice a ball from a higher dimension")
-def slice_ball(radius: Annotated[float, Field(ge=0)], steps: Annotated[int, Field(ge=2, le=2001)] = 21) -> Answer:
-    """Pass a ball from one dimension higher through our space and list the radius of each slice."""
-    return answer(core.slice_ball(radius, steps))
-
-
-@tool("The ball that outgrows its box")
-def middle_ball(dimension: Annotated[int, Field(ge=1)]) -> Answer:
-    """Radius of the ball between unit balls in the corners of a box of half-width 2. Above 9D it sticks out."""
-    return answer(core.middle_ball(dimension))
-
-
 @tool("Nested box of a point")
 def nested_box(point: Annotated[list[int], Field(min_length=1, max_length=10_000)]) -> Answer:
     """Heraka: smallest k for which the box [-2^k, 2^k] holds a point with whole coordinates."""
@@ -163,62 +151,24 @@ def nested_box(point: Annotated[list[int], Field(min_length=1, max_length=10_000
 
 @tool("Angle of numbers")
 def lean(dimension: Big) -> Answer:
-    """Angle at which numbers lean in a dimension from 3D up. Beyond 5D it is a working definition."""
+    """Angle at which numbers lean in a dimension from 3D up. Above 5D the notes give none and a pattern is assumed."""
     return answer(core.lean(_big(dimension)))
 
 
-@tool("Orbit in a subdimension")
-def orbit(part: Annotated[str | float, Field(description="Part x of 3D[x]: any number from 0, such as 0.5, 19.87 or 1 quadrillion")]) -> Answer:
-    """Fly an orbit in subdimension 3D[x] and compare the counted turns with the formula sqrt(1+x)."""
-    return answer(core.orbit(part))
+@tool("Run a program of your own")
+def compute(program: Annotated[str, Field(max_length=40_000, description="Python-like text: functions, loops, lists, dictionaries, comprehensions, exact integers and fractions, complex numbers. The value of the last line and everything printed come back.")]) -> Answer:
+    """Calculate anything you can define: new operations, relations, spaces, laws or quantities. Runs without files, network or imports.
+
+    From the engine: place(text) or place(M,m,U,u,D,d,N,n), numbers(place), jump, walk, between, squeeze, add_in_order, number(text), short,
+    fraction, rotate(point, i, j, angle), project(point, axes), norm2, slice(radius, height), box. Places and tuples compare with < and >.
+    Also the usual functions of math, c-versions for complex numbers (cexp, clog, csqrt, phase, i), and random(seed, n)."""
+    return answer(core.compute(program))
 
 
-@tool("Path of an orbit")
-def orbit_path(part: Annotated[str | float, Field(description="Part x of 3D[x]: any number from 0, such as 0.5, 19.87 or 1 quadrillion")], push: Annotated[float, Field(ge=0.001, le=0.8)] = 0.35, turns: Annotated[int, Field(ge=1, le=12)] = 4) -> Answer:
-    """Points of an orbit in subdimension 3D[x], for drawing."""
-    return answer(core.orbit_path(part, push, turns))
-
-
-@tool("Silence after a clap")
-def clap(dimension: Annotated[float, Field(ge=1, le=12)]) -> Answer:
-    """Simulate a clap in a whole or broken dimension and return how much sound is left after it has passed."""
-    return answer(core.clap(dimension))
-
-
-@tool("Loudness and distance")
-def voice(dimension: Annotated[float, Field(ge=1, le=1e6)], near: float = 1.0, far: float = 2.0) -> Answer:
-    """Decibels lost between two distances from a voice in a dimension."""
-    return answer(core.voice(dimension, near, far))
-
-
-@tool("Build a horn")
-def horn(dimension: Annotated[float, Field(ge=1, le=12)], length_cm: float = 30.0, throat_mm: float = 8.0, start_cm: float = 10.0, rows: Annotated[int, Field(ge=2, le=200)] = 9) -> Answer:
-    """Inside widths of a real horn in which sound spreads as in the given dimension."""
-    return answer(core.horn(dimension, length_cm, throat_mm, start_cm, rows))
-
-
-@tool("Angle between strangers")
-def strangers(dimension: Annotated[int, Field(ge=2, le=2000)] = 70, pairs: Annotated[int, Field(ge=10, le=20_000)] = 4000, seed: Seed = None) -> Answer:
-    """Angle between random people who each rated that many songs. In high dimensions it is close to 90 degrees."""
-    return answer(core.strangers(dimension, pairs, seed))
-
-
-@tool("Marble in a funnel")
-def marble(dimension: Annotated[float, Field(ge=2.1, le=8)], push: Annotated[float, Field(ge=0.5, le=1.5)] = 1.0) -> Answer:
-    """Roll a marble in a funnel shaped like gravity in the given dimension and time it."""
-    return answer(core.marble(dimension, push))
-
-
-@tool("Walk back down the Ladder")
-def way_back(walks: Annotated[int, Field(ge=1, le=5000)] = 300, seed: Seed = None) -> Answer:
-    """Go down the Ladder at random with whole steps and record the longest way."""
-    return answer(core.way_back(walks, seed))
-
-
-@tool("Repeat the discoveries")
-def discover() -> Answer:
-    """Repeat the published discoveries: orbits, claps, our address, leaning numbers and the way back."""
-    return answer(core.discover())
+@tool("Earlier investigations")
+def record(name: Annotated[str | None, Field(description="An entry of the record. Leave out to see what it holds", max_length=100)] = None, inputs: Annotated[dict[str, Any] | None, Field(description="Inputs of that entry")] = None) -> Answer:
+    """What people and agents have calculated so far. Lists the entries, or calculates one again."""
+    return answer(core.record(name, inputs))
 
 
 @tool("Verify the engine")
@@ -244,10 +194,10 @@ for _t in ("creation", "terms", "real-life", "experiments", "welcome", "license"
     _document(_t)
 
 
-@app.prompt(name="start_sahanu", title="Start SAHANU", description="Begin with three new experiments")
+@app.prompt(name="start_sahanu", title="Start SAHANU", description="What SAHANU is and what is in it")
 def start_sahanu() -> str:
-    """The author's activation text."""
-    return core.rules("welcome")["result"]["text"] + "\n\nThe Creation rules are in the resource sahanu://docs/creation. Read them first. Start SAHANU."
+    """The opening text."""
+    return core.rules("welcome")["result"]["text"] + "\n\nCreation.md is the resource sahanu://docs/creation.\n\nStart SAHANU."
 
 
 def main():

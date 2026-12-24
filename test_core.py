@@ -62,6 +62,32 @@ class CoreTest(unittest.TestCase):
         r = core.arderea([8, 3, 2], "times", 2)["result"]
         self.assertEqual([r[k]["value"] for k in ("before", "burned", "with_zero_instead")], [48, 16, 0])
 
+    def test_compute_carries_other_laws(self):
+        # a space the author never described: its dimension depends on the place, and so does its pull
+        r = core.compute("""
+def dim(r): return 2 + r
+def pull(r): return r ** (1 - dim(r))
+here, wall = place("M1[0] U1[0] D3[0] N8[0]"), place("M1[0] U1[0] D4[0] N1[0]")
+path = [here]
+for k in range(20): path.append(between(path[-1], wall))
+[all(a < b < wall for a, b in zip(path, path[1:])), round(pull(2), 4), fraction("1/3") * 3, 10**24 + 1 > 10**24, jump(here, "D") == wall]
+""")["result"]
+        self.assertEqual(r["value"], [True, 0.125, "1", True, True])
+        with self.assertRaises(ValueError):
+            core.compute("x = 1\nassert x == 2")
+
+    def test_compute_stays_inside(self):
+        for p in ("import os", "open('x')", "().__class__", "'a'.__class__.__mro__", "2 ** 10 ** 9", "1 << 10 ** 9", "'a' * 10 ** 10", "x = [1]\nwhile True: x = x + x", "x = 3\nwhile True: x = x * x",
+                  "list(range(10 ** 12))", "f = lambda n: f(n + 1)\nf(0)", "round(5, -10 ** 9)", "'%999999999d' % 1", "f'{1:999999999}'", "factorial(10 ** 8)", "while True: pass", "(" * 3000, "", "class A: pass", "x = []\nx.append(x)\nx"):
+            with self.subTest(program=p[:40]), self.assertRaises(ValueError):
+                core.compute(p)
+
+    def test_record_keeps_every_earlier_calculation(self):
+        names = set(core.record()["result"]["entries"])
+        self.assertEqual(names, {"orbit", "orbit_path", "clap", "voice", "horn", "strangers", "marble", "way_back", "slice_ball", "middle_ball", "discover"})
+        self.assertEqual(core.record("orbit", {"part": 3}), core.orbit(3))
+        self.assertEqual(core.strangers(2, 200, 1)["result"]["mean"], core.strangers(2, 200, 1)["result"]["mean"])
+
     def test_rulebook(self):
         book = core.rulebook()
         for g in book["groups"]:
@@ -89,7 +115,7 @@ class CoreTest(unittest.TestCase):
     def test_command_line(self):
         for args in (["describe", A], ["walk", A, "5"], ["jump", A], ["add", '{"steps":1}', '{"numbers":8}'], ["window", "10"], ["count", "100"], ["between", A, "M1[0] U1[0] D4[0] N1[0]"], ["towards", "1 hextilion"], ["arderea", "8", "3"], ["rule"], ["rule", "Marahu"],
                      ["shape", "1/3", "--depth", "4"], ["turn", '{"1":0,"2":1}', "2", "70", "90"], ["slice-ball", "1"], ["middle-ball", "10"],
-                     ["nested-box", "9", "-2"], ["lean", "4"], ["orbit", "3"], ["orbit-path", "3"], ["clap", "3"], ["voice", "70"], ["horn", "5"],
+                     ["nested-box", "9", "-2"], ["lean", "4"], ["record"], ["record", "orbit", '{"part":3}'], ["orbit", "3"], ["orbit-path", "3"], ["clap", "3"], ["voice", "70"], ["horn", "5"],
                      ["strangers", "--pairs", "50"], ["marble", "4"], ["way-back", "--walks", "5"], ["check", "--addresses", "50"], ["compare", A, A]):
             out = io.StringIO()
             with redirect_stdout(out):

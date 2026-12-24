@@ -1,6 +1,6 @@
 # SAHANU: a lexicographic model of numbers, dimensions, universes and multiverses
 
-**Petrov Adrian-Marian** · Technical whitepaper for version 2.4.1 · 24 December 2026
+**Petrov Adrian-Marian** · Technical whitepaper for version 2.5.0 · 24 December 2026
 
 *Prepared with AI assistance at the author's direction. Not peer reviewed. Code and data: github.com/adrianpetrov00-sudo/SAHANU, AGPL-3.0-only with attribution terms.*
 

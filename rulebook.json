@@ -3,15 +3,15 @@
  "author": "Petrov Adrian-Marian",
  "license": "AGPL-3.0-only with the terms in NOTICE.md",
  "status": {
-  "works": "The engine calculates with it",
-  "defined": "The rule is clear, there is nothing to calculate yet",
-  "partly": "Named and described, but something is still open",
-  "open": "Waiting for the author"
+  "works": "The engine has a function for one reading of it",
+  "defined": "Described in words. The engine has no function for it",
+  "partly": "A part of it is not written down",
+  "open": "Named, without a description"
  },
  "groups": [
   {
    "title": "The world",
-   "intro": "What there is, from the smallest part to the last multiverse.",
+   "intro": "What there is, from the smallest parts to the multiverses.",
    "rules": [
     {
      "name": "SAHANU",
@@ -37,7 +37,7 @@
      "name": "Lying numbers",
      "also": [],
      "original": "Rotated 8 represents finite 3D digit in the author's system, not true infinity",
-     "meaning": "In 3D numbers lie on their side. A lying 8 looks like ∞, but it is an 8. After it come 9, 10, 11 and every other number. In 4D numbers lean at 75°, in 5D at 45°.",
+     "meaning": "In 3D numbers lie on their side. A lying 8 looks like ∞, but it is an 8. After it come 9, 10, 11 and every other number. In other dimensions numbers look different again, for example 75° in 4D and 45° in 5D.",
      "status": "works",
      "how": "sahanu lean 4",
      "source": "notes"
@@ -77,7 +77,7 @@
      "name": "Huhank",
      "also": [],
      "original": "undefined number encompassing possible/impossible universes",
-     "meaning": "The number that holds all universes, the possible and the impossible. It has no value.",
+     "meaning": "A number that holds all universes, the possible and the impossible. The notes call it undefined.",
      "status": "partly",
      "how": "",
      "source": "notes"
@@ -88,7 +88,7 @@
       "Hahanka"
      ],
      "original": "moloz coexisting in all dimensions, supradimensional",
-     "meaning": "Moloz is Romanian for rubble. Here it is what exists in all dimensions at once and stands above them.",
+     "meaning": "What exists in all dimensions at once and stands above them. Moloz is Romanian for rubble.",
      "status": "partly",
      "how": "",
      "source": "notes"
@@ -96,7 +96,7 @@
     {
      "name": "Mohanka",
      "also": [],
-     "original": "our observable dimension",
+     "original": "our observable dimension; also representation changes by dimension (4D 75°, 5D 45° examples)",
      "meaning": "The dimension we can observe: 3D. In every other dimension numbers look different.",
      "status": "works",
      "how": "sahanu window 3",
@@ -150,7 +150,7 @@
      "name": "Neant",
      "also": [],
      "original": "Neant is not zero, destroys limit not value, no rules.",
-     "meaning": "Not zero, and not empty space. It takes away the limit and leaves the value. No rule holds there, so it has no address.",
+     "meaning": "Not zero, and not empty space. It takes away the limit and leaves the value. No rule holds there.",
      "status": "defined",
      "how": "",
      "source": "notes"
@@ -183,7 +183,7 @@
      "name": "Kahan",
      "also": [],
      "original": "fixed start, local limit, reset to 1, repeat; interdimensional speed",
-     "meaning": "How to count through dimensions. Take a fixed start and a limit, then begin at 1 again in the next dimension. Counting begins again only after all the numbers of a dimension, never after 9.",
+     "meaning": "A way to count. Take a fixed start and a limit, go back to the beginning in the next position, repeat. In the engine: 1 comes again only after all the numbers of a dimension, never after 9.",
      "status": "works",
      "how": "sahanu count 1000000",
      "source": "notes"
@@ -280,7 +280,7 @@
     {
      "name": "Tarkan",
      "also": [],
-     "original": "mathematical speed (steps/sec), not light speed",
+     "original": "mathematical speed (steps/sec), not light speed. Assistant example T(d)=10^(30(d-1)), not a user-proven law",
      "meaning": "How many steps you take per second. An example lets it grow by 10^30 with every dimension. The author has not fixed that.",
      "status": "works",
      "how": "sahanu count 1000000",
@@ -358,7 +358,7 @@
      "name": "Nahana",
      "also": [],
      "original": "current and prior dimensions observable; three behind/seven ahead exploration, must jump ahead to observe",
-     "meaning": "From where you are you see your own dimension and three below it. Up to seven above come into view after a jump.",
+     "meaning": "From where you are you see your own dimension and earlier ones. The notes speak of exploring three behind and seven ahead, and of a jump that is needed to see ahead.",
      "status": "works",
      "how": "sahanu window \"1 quadrillion\"",
      "source": "notes"
@@ -524,7 +524,7 @@
   },
   {
    "title": "Names that wait for their meaning",
-   "intro": "They belong to SAHANU. Nobody may fill them with an invented meaning.",
+   "intro": "They belong to SAHANU. Their meaning has not been written down.",
    "rules": [
     {
      "name": "Mahak",

@@ -7,6 +7,7 @@
 import argparse
 import json
 import sys
+from pathlib import Path
 
 from . import __version__, core
 
@@ -18,7 +19,9 @@ def main(argv=None):
     s = p.add_subparsers(dest="cmd", metavar="command")
 
     def cmd(name, fn, *args):
-        q = s.add_parser(name, help=(fn.__doc__ or "").strip().split("\n")[0], description=fn.__doc__)
+        doc = fn.__doc__ or core.compute.__doc__
+        listed = {} if name.replace("-", "_") in core.RECORD else {"help": doc.strip().split("\n")[0]}
+        q = s.add_parser(name, description=doc, **listed)
         for flags, kw in args:
             q.add_argument(*flags.split(), **kw)
         q.set_defaults(fn=fn)
@@ -35,6 +38,8 @@ def main(argv=None):
     cmd("shape", core.shape, ("part", {}), ("--depth", {"type": int, "default": 6}), ("--no-points", {"dest": "points", "action": "store_false"}))
     cmd("turn", core.turn, ("point", {"type": json.loads, "help": "JSON, for example '{\"1\": 0, \"2\": 1}'"}), ("from_axis", {}), ("to_axis", {}),
         ("degrees", {"type": float}), ("--see", {"type": int, "nargs": "+", "default": [1, 2, 3]}))
+    cmd("compute", lambda file: core.compute(sys.stdin.read() if file == "-" else Path(file).read_text(encoding="utf-8")), ("file", {"help": "a program in a file, or - to read it from standard input"}))
+    cmd("record", core.record, ("name", {"nargs": "?"}), ("inputs", {"nargs": "?", "type": json.loads, "help": "JSON with the inputs"}))
     cmd("slice-ball", core.slice_ball, ("radius", {"type": float}), ("--steps", {"type": int, "default": 21}))
     cmd("middle-ball", core.middle_ball, ("dimension", {"type": int}))
     cmd("nested-box", core.nested_box, ("point", {"type": int, "nargs": "+"}))
@@ -76,7 +81,7 @@ def main(argv=None):
         else:
             utf8 = (sys.stdout.encoding or "").lower().replace("-", "") == "utf8"
             print(json.dumps(fn(**o), indent=2, ensure_ascii=not utf8))
-    except (ValueError, OverflowError) as e:
+    except (ValueError, OverflowError, OSError) as e:
         print(f"sahanu: {e}", file=sys.stderr)
         return 2
     except BrokenPipeError:

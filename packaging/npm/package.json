@@ -1,6 +1,6 @@
 {
   "name": "sahanu",
-  "version": "2.4.1",
+  "version": "2.5.0",
   "description": "Launcher for SAHANU, a virtual mathematical world of numbers, dimensions, universes and multiverses. Runs the original Python engine and its MCP server.",
   "license": "AGPL-3.0-only",
   "author": "Petrov Adrian-Marian <adrian.petrov00@gmail.com>",

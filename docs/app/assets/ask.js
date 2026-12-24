@@ -5,7 +5,7 @@
 "use strict";
 window.SAHANU_ASK = (() => {
   const SITE = "https://adrianpetrov00-sudo.github.io/SAHANU/";
-  const prompt = (q) => `Start SAHANU. If you don't have it yet, read ${SITE}llms-full.txt or the SAHANU file I attached.\n\n${q.trim()}\n\nCalculate it with the SAHANU engine if you can run code or tools, and tell me if you can't. Show me a picture made from the result. Say what is calculated and what is imagined. Then tell me: how can we do this in real life?`;
+  const prompt = (q) => `${q.trim()}\n\nThis is about SAHANU. The world and its engine are here: ${SITE}llms-full.txt`;
   const copy = async (text, b) => {
     const old = b.dataset.label ??= b.textContent;
     try { await navigator.clipboard.writeText(text); b.textContent = "Copied. Paste it into your AI"; }
